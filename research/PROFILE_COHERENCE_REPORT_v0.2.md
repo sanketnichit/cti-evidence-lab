@@ -104,6 +104,10 @@ On the post both reviewers found assessable, 16 actions aligned one to one. The 
 
 The reviewers gave the same known ATT&CK parent label to 11 aligned actions. Four had an unresolved label in one return, and one was unresolved in both. At least one label remained unresolved in one of the two returns for each shared sequence, leaving zero shared fully mapped witnesses. These descriptive counts apply to the submitted evidence and the one-to-one alignment. A larger sample with verified source snapshots would be needed to estimate reliability.
 
+After freezing the reviewer comparison, we checked the original exploratory sequence against both returns. Both retained its two ordering links. They supplied the same parent label for two actions, and one return withheld the third label. The original technique query was supported in one return and unresolved in the other.
+
+With the original two-label vocabulary, pooling added no witnesses across the eight ordered queries. Using the other reviewer's label as a conditional bound removed one possible witness admitted by open completion and left the original query unresolved in the return with the withheld mapping.
+
 ## Artifact and limitations
 
 The comparison command records each profile's answer, the profiles that support a sequence, the conflicting facts, the source citations and the case hash. The verifier recomputes the export. The results depend on which ordering links the case retains, how it aligns actions and which labels it allows for withheld mappings. The controlled tests establish where pooling can fail. Independent source review of the primary profile groups and analyst outcomes remain pending.
