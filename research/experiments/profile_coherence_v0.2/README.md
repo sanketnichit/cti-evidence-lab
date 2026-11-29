@@ -200,6 +200,18 @@ python -m examples.profile_ordering_stress
 
 Full reproduction checks and includes `profile_ordering_stress.json`.
 
+### Minimum conflicts in controlled changes
+
+Count each pooled-only witness once per intervention and record the size of its smallest incompatible set of facts. The JSON also counts each tied minimum by its fact types, so those totals can exceed the witness count. Profile numbers in explanations refer to the order in the enclosing result.
+
+| Experiment and witness type | Two facts suffice | Three facts required |
+|---|---:|---:|
+| Single-label substitution, known | 183 | 2 |
+| Single-row withdrawal, known | 6 | 1 |
+| Single-row withdrawal, possible | 57 | 0 |
+
+All three instances requiring three facts came from controlled changes to the RDP profiles. In the ordering example, the first edge, the second edge and the cleanup label each occur in several profiles. Every pair occurs together somewhere, while the three never coexist in one profile. The mapping substitution changes which facts conflict and also produces three-fact explanations. These cases use the supplied RDP graph as a base and count only the declared interventions. [Ordering examples](ordering_stress_results.json) · [Mapping examples](mapping_stress_results.json)
+
 In the offline investigator, select **NetSupport intrusion** and expand **Replay the NetSupport B14 withdrawal** under **Compare interpretations**. The replay shows the unsupported individual-profile answer, the supported pooled answer and the two links that cannot coexist in one profile. Download the withdrawal record and pass it to `python scripts/compare_sequence_profiles.py --verify`. The verifier rebuilds the named withdrawal from the recorded profiles. Full reproduction packages the same record as `netsupport_ordering_withdrawal.json`.
 
 ## Open mapping uncertainty

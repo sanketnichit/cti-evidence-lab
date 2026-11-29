@@ -110,6 +110,15 @@
         "replacement": "T1021"
       }
     },
+    "known_conflicts": {
+      "fact_types": {
+        "before + label": 16,
+        "label + label": 48
+      },
+      "minimum_sizes": {
+        "2": 44
+      }
+    },
     "mapping_withdrawals": {
       "counts": {
         "with_pooled_only_possible_witness": 5,
@@ -349,6 +358,14 @@
         "replacement": "T1570"
       }
     },
+    "known_conflicts": {
+      "fact_types": {
+        "before + label": 126
+      },
+      "minimum_sizes": {
+        "2": 126
+      }
+    },
     "mapping_withdrawals": {
       "counts": {
         "with_pooled_only_possible_witness": 8,
@@ -431,6 +448,92 @@
       "with_pooled_only_witness": 10
     },
     "examples": {
+      "higher_order_conflict": {
+        "action": "rdp_attempt_1",
+        "conflict": {
+          "facts": [
+            {
+              "arguments": [
+                "rdp_attempt_1",
+                "rdp_attempt_2"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_2",
+                "account_removal_2"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_1",
+                "T1021"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_2",
+                "T1021"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "account_removal_2",
+                "T1070"
+              ],
+              "kind": "label",
+              "profiles": [
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "minimum_conflicts": [
+            [
+              1,
+              3,
+              5
+            ]
+          ],
+          "minimum_size": 3
+        },
+        "occurrences": [
+          "rdp_attempt_1",
+          "rdp_attempt_2",
+          "account_removal_2"
+        ],
+        "original": "T1021",
+        "profile": "proposed_cleanup_full_edges",
+        "query": [
+          "T1021",
+          "T1021",
+          "T1070"
+        ],
+        "replacement": "T1070"
+      },
       "pooled_only_query": {
         "action": "rdp_attempt_1",
         "conflict": {
@@ -599,6 +702,17 @@
           "T1070"
         ],
         "replacement": "T1070"
+      }
+    },
+    "known_conflicts": {
+      "fact_types": {
+        "before + label": 12,
+        "before + label + label": 2,
+        "label + label": 12
+      },
+      "minimum_sizes": {
+        "2": 13,
+        "3": 2
       }
     },
     "mapping_withdrawals": {

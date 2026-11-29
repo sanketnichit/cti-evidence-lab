@@ -6,7 +6,7 @@ from itertools import product
 from pathlib import Path
 
 from examples.profile_coherence import ROOT, compare, witness_masks
-from examples.profile_conflicts import explain
+from examples.profile_conflicts import count_conflicts, explain
 from examples.profile_uncertainty import compare as compare_uncertainty, enumerated_reference_ranks, labels_for_action
 from scripts.compare_sequence_profiles import GROUPS, comparison_context
 
@@ -75,6 +75,7 @@ def evaluate(profiles):
     counts = {"substitutions": 0, "with_pooled_only_witness": 0, "with_pooled_only_query": 0,
               "pooled_only_witness_instances": 0, "pooled_only_query_instances": 0}
     examples = {}
+    sizes, fact_types = Counter(), Counter()
     for index, (mappings, edges) in enumerate(graphs):
         for action, labels in sorted(mappings.items()):
             if len(labels) != 1:
@@ -92,6 +93,13 @@ def evaluate(profiles):
                 counts["with_pooled_only_query"] += bool(false_queries)
                 counts["pooled_only_witness_instances"] += false_witnesses
                 counts["pooled_only_query_instances"] += len(false_queries)
+                if false_witnesses:
+                    higher_order = count_conflicts(modified, sizes, fact_types)
+                    if higher_order:
+                        examples.setdefault("higher_order_conflict", {
+                            "profile": names[index], "action": action, "replacement": replacement,
+                            "original": next(iter(labels)), **higher_order,
+                        })
                 category = "pooled_only_query" if false_queries else "pooled_only_witness_without_query_change"
                 if false_witnesses and category not in examples:
                     path, query = min(
@@ -103,7 +111,10 @@ def evaluate(profiles):
                         "original": next(iter(labels)), "occurrences": list(path), "query": list(query),
                         "conflict": explain(modified, path, query),
                     }
+    if sum(sizes.values()) != counts["pooled_only_witness_instances"]:
+        raise AssertionError("The conflict audit must account for every pooled-only known witness")
     return {"baseline": baseline, "profiles": names, "vocabulary": vocabulary, "counts": counts, "examples": examples,
+            "known_conflicts": {"minimum_sizes": dict(sizes), "fact_types": dict(fact_types)},
             "mapping_withdrawals": mapping_withdrawals(names, graphs, vocabulary)}
 
 

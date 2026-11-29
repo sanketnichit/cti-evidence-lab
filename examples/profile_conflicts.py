@@ -40,6 +40,22 @@ def explain(profiles, path, query):
     raise AssertionError("An incompatible full witness must contain a conflict")
 
 
+def count_conflicts(profiles, sizes, fact_types):
+    """Tally one size per pooled-only witness and one type per minimum conflict."""
+    higher_order = None
+    for (path, query), mask in sorted(witness_masks(profiles).items()):
+        if mask:
+            continue
+        conflict = explain(profiles, path, query)
+        sizes[str(conflict["minimum_size"])] += 1
+        if conflict["minimum_size"] > 2 and higher_order is None:
+            higher_order = {"occurrences": list(path), "query": list(query), "conflict": conflict}
+        for indices in conflict["minimum_conflicts"]:
+            kinds = sorted(conflict["facts"][index - 1]["kind"] for index in indices)
+            fact_types[" + ".join(kinds)] += 1
+    return higher_order
+
+
 def finite_check():
     counts = Counter()
     for profiles in combinations_with_replacement(finite_profiles(), 2):

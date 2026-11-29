@@ -78,6 +78,8 @@ Bounding each newly withheld action by the labels for the same action in the rem
 
 Applying the same bounds to the originally withheld mappings makes two RDP and eight domain-controller queries unsupported under the stated assumptions. They were unresolved under open completion. The 15 supported queries keep their status. Neither rule yields a pooled status promotion in the recorded profiles. The verified RDP export records the labels used as bounds and the candidates excluded by them. [Recorded-profile application](experiments/profile_coherence_v0.2/README.md#applying-the-rule-to-the-recorded-withheld-mappings)
 
+Across the controlled mapping substitutions and ordering withdrawals, three pooled-only known witness instances require a three-fact explanation. All three arise from the RDP profiles. In the ordering case, each pair drawn from the two required edges and the cleanup label occurs in some profile. Their joint intersection is empty. Thus a pairwise check would accept this witness under the controlled withdrawal. [Conflict sizes and worked examples](experiments/profile_coherence_v0.2/README.md#minimum-conflicts-in-controlled-changes)
+
 ## Computational cost and storage
 
 For a single query, the focused evaluator tests the three requested labels on each candidate path and avoids enumerating every label combination. Across five workloads with four labels per mapped action, it matched the exhaustive mask results and was 1.5–3.3 times as fast, with 17–18% of the peak Python allocations. At one label per mapped action, the speed difference was small. These figures are from one Windows machine with CPython 3.12.14 and exclude input construction, file I/O and serialization.

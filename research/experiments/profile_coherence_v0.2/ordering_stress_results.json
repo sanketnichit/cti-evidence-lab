@@ -24,6 +24,24 @@
         }
       }
     },
+    "conflicts": {
+      "known": {
+        "fact_types": {
+          "before + label": 4
+        },
+        "minimum_sizes": {
+          "2": 4
+        }
+      },
+      "possible": {
+        "fact_types": {
+          "before + label": 16
+        },
+        "minimum_sizes": {
+          "2": 16
+        }
+      }
+    },
     "counts": {
       "with_pooled_only_known_witness": 3,
       "with_pooled_only_possible_witness": 3,
@@ -204,6 +222,12 @@
         "removed_relation": "B3"
       }
     },
+    "higher_order_examples": {},
+    "profiles": [
+      "core_transfer_execution",
+      "extended_script_sequence",
+      "archive_mapping_withheld"
+    ],
     "promotion_instances": {
       "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 16,
       "UNRESOLVED_MAPPING -> SUPPORTED": 4
@@ -231,6 +255,24 @@
         "possible": {
           "pooled": 1013,
           "pooled_only": 0
+        }
+      }
+    },
+    "conflicts": {
+      "known": {
+        "fact_types": {
+          "before + before": 1
+        },
+        "minimum_sizes": {
+          "2": 1
+        }
+      },
+      "possible": {
+        "fact_types": {
+          "before + before": 31
+        },
+        "minimum_sizes": {
+          "2": 31
         }
       }
     },
@@ -331,6 +373,12 @@
         "removed_relation": "B14"
       }
     },
+    "higher_order_examples": {},
+    "profiles": [
+      "recorded",
+      "omit_summary_edge",
+      "co_referent_execution"
+    ],
     "promotion_instances": {
       "NOT_SUPPORTED -> SUPPORTED": 1
     }
@@ -357,6 +405,26 @@
         "possible": {
           "pooled": 8,
           "pooled_only": 0
+        }
+      }
+    },
+    "conflicts": {
+      "known": {
+        "fact_types": {
+          "before + before + label": 1,
+          "before + label": 1
+        },
+        "minimum_sizes": {
+          "2": 1,
+          "3": 1
+        }
+      },
+      "possible": {
+        "fact_types": {
+          "before + label": 12
+        },
+        "minimum_sizes": {
+          "2": 10
         }
       }
     },
@@ -548,6 +616,98 @@
         "removed_relation": "attempt_order"
       }
     },
+    "higher_order_examples": {
+      "known": {
+        "conflict": {
+          "facts": [
+            {
+              "arguments": [
+                "rdp_attempt_1",
+                "rdp_attempt_2"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_2",
+                "account_removal_2"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_1",
+                "T1021"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_2",
+                "T1021"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "account_removal_2",
+                "T1070"
+              ],
+              "kind": "label",
+              "profiles": [
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "minimum_conflicts": [
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "minimum_size": 3
+        },
+        "occurrences": [
+          "rdp_attempt_1",
+          "rdp_attempt_2",
+          "account_removal_2"
+        ],
+        "profile": "proposed_cleanup_full_edges",
+        "query": [
+          "T1021",
+          "T1021",
+          "T1070"
+        ],
+        "removed_relation": "second_attempt_to_removal"
+      }
+    },
+    "profiles": [
+      "unresolved_cleanup",
+      "proposed_cleanup_full_edges",
+      "proposed_cleanup_local_edges",
+      "reported_completed_actions"
+    ],
     "promotion_instances": {
       "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 2,
       "UNRESOLVED_MAPPING -> SUPPORTED": 2

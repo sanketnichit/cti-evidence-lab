@@ -7,6 +7,7 @@ from itertools import product
 from pathlib import Path
 
 from examples.profile_coherence import ROOT
+from examples.profile_conflicts import count_conflicts
 from examples.profile_uncertainty import compare, enumerated_reference_ranks
 from scripts.compare_sequence_profiles import GROUPS, compare_query, comparison_context
 
@@ -27,6 +28,9 @@ def evaluate(profiles):
                      with_pooled_only_possible_witness=0)
     promotions = Counter()
     examples = {}
+    sizes = {kind: Counter() for kind in ("known", "possible")}
+    fact_types = {kind: Counter() for kind in sizes}
+    higher_order_examples = {}
     for index, (name, (mappings, relations)) in enumerate(profiles.items()):
         for removed in relations:
             relation_id = removed["relation_id"]
@@ -41,6 +45,15 @@ def evaluate(profiles):
             counts["with_promotions"] += bool(result["promotions"])
             for kind in ("known", "possible"):
                 counts[f"with_pooled_only_{kind}_witness"] += bool(result["witness_counts"][kind]["pooled_only"])
+                if result["witness_counts"][kind]["pooled_only"]:
+                    inputs = modified if kind == "known" else [
+                        ({node: labels or vocabulary for node, labels in m.items()}, e) for m, e in modified
+                    ]
+                    higher_order = count_conflicts(inputs, sizes[kind], fact_types[kind])
+                    if higher_order:
+                        higher_order_examples.setdefault(kind, {
+                            "profile": name, "removed_relation": relation_id, **higher_order,
+                        })
             for status, row in result["promotions"].items():
                 promotions[status] += row["count"]
                 if status not in examples:
@@ -58,7 +71,12 @@ def evaluate(profiles):
                             if not witness["supporting_profiles"]
                         ],
                     }
-    return {"baseline": baseline, "counts": dict(counts), "promotion_instances": dict(promotions), "examples": examples}
+    return {
+        "baseline": baseline, "profiles": list(profiles), "counts": dict(counts),
+        "promotion_instances": dict(promotions), "examples": examples,
+        "conflicts": {kind: {"minimum_sizes": dict(sizes[kind]), "fact_types": dict(fact_types[kind])} for kind in sizes},
+        "higher_order_examples": higher_order_examples,
+    }
 
 
 def run():
