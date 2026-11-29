@@ -45,7 +45,8 @@ from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS,
 from examples.profile_coherence_summary import verify_table as verify_profile_table
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
-from scripts.compare_sequence_profiles import GROUPS, NETSUPPORT_WITHDRAWAL, compare_completion_rules
+from scripts.compare_sequence_profiles import GROUPS, NETSUPPORT_WITHDRAWAL, RDP_WITHDRAWAL
+from scripts.compare_sequence_profiles import compare_completion_rules, ordering_replay
 from scripts.compare_sequence_profiles import export as profile_export, verify as verify_profile_export
 from scripts.investigate_sequence import certificate as investigation_certificate, load_case as load_investigation_case
 from scripts.evaluate_incident_holdout import DIRECTORY as HOLDOUT, run as run_holdout
@@ -253,10 +254,14 @@ def main():
     profile_example = profile_export("netsupport-identity", ["T1562", "T1047", "T1053"])
     verify_profile_export(profile_example)
     write_json(destination / "profile_comparison_example.json", profile_example)
-    withdrawal_example = profile_export("netsupport-identity", ["T1562", "T1047", "T1053"],
-                                        summary_only=True, scenario=NETSUPPORT_WITHDRAWAL)
-    verify_profile_export(withdrawal_example)
-    write_json(destination / "netsupport_ordering_withdrawal.json", withdrawal_example)
+    withdrawal_examples = {
+        "netsupport_ordering_withdrawal.json": NETSUPPORT_WITHDRAWAL,
+        "rdp_ordering_withdrawal.json": RDP_WITHDRAWAL,
+    }
+    for filename, scenario in withdrawal_examples.items():
+        withdrawal_example = ordering_replay(scenario)
+        verify_profile_export(withdrawal_example)
+        write_json(destination / filename, withdrawal_example)
     bounded_example = profile_export("rdp", ["T1021", "T1021", "T1021"], summary_only=True, bound_withheld=True)
     verify_profile_export(bounded_example)
     write_json(destination / "bounded_profile_example.json", bounded_example)
@@ -295,7 +300,7 @@ def main():
                        "profile_comparison_example.json", "ordering_evidence_sensitivity.json",
                        "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json",
                        "profile_mapping_stress.json", "profile_ordering_stress.json", "bounded_profile_example.json",
-                       "recorded_profile_completion_rules.json", "netsupport_ordering_withdrawal.json"]
+                       "recorded_profile_completion_rules.json", *withdrawal_examples]
     if args.pdf or args.profile_pdf:
         from scripts.build_report_pdf import REPORTS, build
         for version, requested in (("0.1", args.pdf), ("0.2", args.profile_pdf)):

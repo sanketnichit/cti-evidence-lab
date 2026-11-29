@@ -212,6 +212,8 @@ Count each pooled-only witness once per intervention and record the size of its 
 
 All three instances requiring three facts came from controlled changes to the RDP profiles. In the ordering example, the first edge, the second edge and the cleanup label each occur in several profiles. Every pair occurs together somewhere, while the three never coexist in one profile. The mapping substitution changes which facts conflict and also produces three-fact explanations. These cases use the supplied RDP graph as a base and count only the declared interventions. [Ordering examples](ordering_stress_results.json) · [Mapping examples](mapping_stress_results.json)
 
+Select **Repeated RDP attempts** and expand **Replay the RDP three-fact conflict** in the offline investigator. The panel shows the unresolved answer within one profile, the supported answer after pooling and the three incompatible facts. The download identifies the withdrawn row and can be checked with the same `--verify` command as the NetSupport replay. Full reproduction includes `rdp_ordering_withdrawal.json`.
+
 In the offline investigator, select **NetSupport intrusion** and expand **Replay the NetSupport B14 withdrawal** under **Compare interpretations**. The replay shows the unsupported individual-profile answer, the supported pooled answer and the two links that cannot coexist in one profile. Download the withdrawal record and pass it to `python scripts/compare_sequence_profiles.py --verify`. The verifier rebuilds the named withdrawal from the recorded profiles. Full reproduction packages the same record as `netsupport_ordering_withdrawal.json`.
 
 ## Open mapping uncertainty

@@ -145,7 +145,20 @@ async function checkWidth(browser, width) {
             await download.saveAs(path.join(output, `${prefix}-withdrawal-export.json`));
         }
         await page.locator('#case').selectOption('rdp');
-        assert.ok(await replay.isHidden());
+        await replay.getByText('Replay the RDP three-fact conflict', {exact: true}).click();
+        assert.deepEqual(await replay.locator('.comparison-verdicts strong').allTextContents(),
+                         ['Mapping unresolved', 'Supported']);
+        assert.match(await replay.textContent(), /Every pair of required facts appears together/);
+        await replay.getByText('Show minimum conflicts', {exact: true}).click();
+        assert.equal(await replay.locator('li').count(), 3);
+        await assertLayout(page);
+        if (width === 1280) {
+            const [download] = await Promise.all([
+                page.waitForEvent('download'), replay.getByRole('button', {name: 'Download withdrawal record'}).click(),
+            ]);
+            await download.saveAs(path.join(output, `${prefix}-rdp-withdrawal-export.json`));
+        }
+        await replay.getByText('Replay the RDP three-fact conflict', {exact: true}).click();
         for (const id of ['q0', 'q1', 'q2']) await page.locator('#' + id).selectOption('T1021');
         const verdicts = comparison.locator('#profile-comparison .comparison-verdicts');
         assert.match(await verdicts.textContent(), /Mapping unresolved/);
@@ -167,6 +180,7 @@ async function checkWidth(browser, width) {
         await bound.uncheck();
         assert.match(await verdicts.textContent(), /Mapping unresolved/);
         await page.locator('#case').selectOption('cisa-former-account');
+        assert.ok(await replay.isHidden());
         assert.equal(await verdict.textContent(), 'Sequence comparison unassessed');
         for (const id of ['q0', 'q1', 'q2', 'download']) {
             assert.ok(await page.locator('#' + id).isDisabled());

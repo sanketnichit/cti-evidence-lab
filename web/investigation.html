@@ -22,7 +22,7 @@
 <div id="sensitivity" class="scroll"></div>
 <div id="comparison-actions" class="actions comparison-actions" hidden><button class="secondary" id="identity-example" hidden>Show the WMI identity example</button><button class="secondary" id="comparison-download">Download comparison record</button></div>
 <div id="profile-comparison"></div>
-<details id="ordering-replay" hidden><summary>Replay the NetSupport B14 withdrawal</summary><p class="small">This controlled change removes B14 from the same-execution profile only. The other profiles retain their recorded relations.</p><div id="replay-comparison"></div><button class="secondary" id="replay-download">Download withdrawal record</button></details>
+<details id="ordering-replay" hidden><summary id="replay-title"></summary><p id="replay-description" class="small"></p><div id="replay-comparison"></div><button class="secondary" id="replay-download">Download withdrawal record</button></details>
 <details id="pooling-control"><summary>How pooling can create an unsupported witness</summary><p class="small">Constructed example. The first reading supplies only the first edge, and the second reading supplies only the second edge. Both agree on the three labels.</p><div id="control-comparison"></div></details></section>
 <section class="panel full"><h2>Source and interpretation</h2><div id="source"></div><details id="local-source"><summary>Read matching source passages locally</summary><p class="small">Choose the saved publisher HTML. Text stays in this page and is displayed only if its canonical paragraph hash matches the case record. No file is uploaded. Original source reports are not bundled.</p><input type="file" id="sourcefile" accept=".html,.htm,text/html" aria-label="Matching publisher HTML"><p id="sourceState" class="small" role="status"></p></details><div id="caveats"></div></section></div>
 <footer id="footer"></footer></main>
@@ -34,7 +34,7 @@ const names={recorded_parent_profile:'Recorded parent labels',core_transfer_exec
 const statuses={SUPPORTED:'Supported in this interpretation',UNRESOLVED_MAPPING:'Unresolved mapping could change the answer',NOT_SUPPORTED:'No supporting sequence in the retained graph'};
 const shortStatus={SUPPORTED:'Supported',UNRESOLVED_MAPPING:'Mapping unresolved',NOT_SUPPORTED:'No supporting sequence'};
 const texts={SUPPORTED:'At least one three-occurrence chain supports this query. The interpretation and its mappings still require scrutiny.',UNRESOLVED_MAPPING:'A retained occurrence path could support this query if the listed unknown mappings were resolved accordingly. It is not a negative answer.',NOT_SUPPORTED:'No retained occurrence path supports this query, including paths with unknown mappings under the stated completion rule. This does not prove the activity absent from the intrusion.'};
-const loadedSources=new Map(); let current, comparisonRecord;
+const loadedSources=new Map(); let current, comparisonRecord, replayRecord;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function option(value,text){const n=el('option',text);n.value=value;return n;}
 function selectedCase(){return data.cases.find(c=>c.key===$('case').value);}
@@ -70,6 +70,10 @@ function comparisonWitness(witness, answer, record){
   box.append(el('h3',path.join(' → '),'comparison-path'));
   if(witness.conflict){
     box.append(el('p','No profile supplies all facts for this witness.','warning'));
+    if(witness.conflict.minimum_size>2){
+      box.append(el('p','Every pair of required facts appears together in some profile. At least '+
+        witness.conflict.minimum_size+' facts are needed to show the conflict.','small'));
+    }
     const details=el('details');details.append(el('summary','Show minimum conflicts'));
     for(const conflict of witness.conflict.minimum_conflicts){
       const list=el('ul');
@@ -118,6 +122,21 @@ function showPooling(host,answer,record){
     for(const witness of items)host.append(comparisonWitness(witness,answer,record));
   }
 }
+function renderOrderingReplay(group){
+  const record=data.ordering_replays[group];
+  const details=$('ordering-replay');
+  details.hidden=!record;
+  if(record===replayRecord)return;
+  replayRecord=record;
+  details.open=false;
+  if(!record)return;
+  const rdp=group==='rdp';
+  $('replay-title').textContent=rdp?'Replay the RDP three-fact conflict':'Replay the NetSupport B14 withdrawal';
+  $('replay-description').textContent=rdp
+    ?'This controlled change removes the link from the second RDP attempt to cleanup in the full-ordering profile.'
+    :'This controlled change removes B14 from the same-execution profile only. The other profiles retain their recorded relations.';
+  showPooling($('replay-comparison'),record.answer,record);
+}
 function renderComparison(profile,query){
   const group=selectedCase().comparison;
   const available=group&&profile.level==='parent'&&query;
@@ -139,7 +158,7 @@ function renderComparison(profile,query){
   }
   $('comparison-actions').hidden=!comparisonRecord;
   $('identity-example').hidden=group?.context.profile_group!=='netsupport-identity';
-  $('ordering-replay').hidden=!comparisonRecord||group.context.profile_group!=='netsupport-identity';
+  renderOrderingReplay(comparisonRecord?.profile_group);
   $('pooling-control').hidden=!query;
   const host=$('profile-comparison');host.replaceChildren();
   if(comparisonRecord){
@@ -177,8 +196,8 @@ function downloadRecord(record,filename){const url=URL.createObjectURL(new Blob(
 $('download').onclick=()=>downloadRecord(current,'sequence-answer.json');
 $('identity-example').onclick=()=>setQuery(['T1562','T1047','T1053']);
 $('comparison-download').onclick=()=>downloadRecord(comparisonRecord,'profile-comparison.json');
-$('replay-download').onclick=()=>downloadRecord(data.ordering_replay,'netsupport-ordering-withdrawal.json');
-showPooling($('replay-comparison'),data.ordering_replay.answer,data.ordering_replay);
+$('replay-download').onclick=()=>downloadRecord(replayRecord,
+  replayRecord.profile_group==='rdp'?'rdp-ordering-withdrawal.json':'netsupport-ordering-withdrawal.json');
 $('bound-withheld').onchange=render;
 showPooling($('control-comparison'),data.pooling_control);
 $('sourcefile').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;const expected=current.source.paragraph_text_sha256;try{const raw=await file.arrayBuffer(),html=new TextDecoder('utf-8',{fatal:true}).decode(raw),template=document.createElement('template');template.innerHTML=html;const paragraphs=[...template.content.querySelectorAll('p')].map(p=>{p.querySelectorAll('script,style').forEach(x=>x.remove());p.querySelectorAll('br').forEach(x=>x.replaceWith(document.createTextNode(' ')));return p.textContent.replace(/[\s\u0085\u001c-\u001f]+/g,' ').trim();}).filter(Boolean);const text=paragraphs.join('\n')+'\n';const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==expected)throw Error('Source snapshot does not match. No passages were loaded.');loadedSources.set(expected,text);render();}catch(error){$('sourceState').textContent=error.message;}});

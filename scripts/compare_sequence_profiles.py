@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from examples.netsupport_identity_sensitivity import identity_profiles
+from examples.netsupport_identity_sensitivity import QUERIES, identity_profiles
 from examples.profile_coherence import witness_masks
 from examples.profile_conflicts import explain
 from examples.profile_uncertainty import STATUSES, compare as compare_uncertainty, labels_for_action
@@ -19,6 +19,11 @@ from src.sequence_investigation import investigate
 GROUPS = ("domain-controller", "rdp", "netsupport-identity")
 OTHER_PROFILE_RULE = "observed_labels_in_other_profiles"
 NETSUPPORT_WITHDRAWAL = "netsupport-b14-withdrawal"
+RDP_WITHDRAWAL = "rdp-second-attempt-ordering-withdrawal"
+ORDERING_WITHDRAWALS = {
+    NETSUPPORT_WITHDRAWAL: ("netsupport-identity", "co_referent_execution", "B14", QUERIES["wmi_identity"]),
+    RDP_WITHDRAWAL: ("rdp", "proposed_cleanup_full_edges", "second_attempt_to_removal", ("T1021", "T1021", "T1070")),
+}
 
 
 def other_profile_domains(profiles):
@@ -116,13 +121,13 @@ def comparison_context(group, case=None):
 def export(group, query, *, summary_only=False, bound_withheld=False, scenario=None):
     record, profiles = comparison_context(group)
     if scenario is not None:
-        if scenario != NETSUPPORT_WITHDRAWAL or group != "netsupport-identity":
-            raise ValueError("The B14 withdrawal applies to the NetSupport comparison")
-        name, relation_id = "co_referent_execution", "B14"
+        if scenario not in ORDERING_WITHDRAWALS or group != ORDERING_WITHDRAWALS[scenario][0]:
+            raise ValueError("The withdrawal scenario does not apply to this comparison group")
+        _, name, relation_id, _ = ORDERING_WITHDRAWALS[scenario]
         mappings, relations = profiles[name]
         retained = [row for row in relations if row["relation_id"] != relation_id]
         if len(relations) - len(retained) != 1:
-            raise ValueError("Expected exactly one B14 ordering row in the co-referent profile")
+            raise ValueError(f"Expected exactly one {relation_id} ordering row in {name}")
         profiles[name] = (mappings, retained)
         record["relations"][name] = retained
         record["scenario"] = {"id": scenario, "profile": name, "withdrawn_relation": relation_id}
@@ -134,6 +139,11 @@ def export(group, query, *, summary_only=False, bound_withheld=False, scenario=N
     if summary_only:
         record["detail"] = "summary"
     return record
+
+
+def ordering_replay(scenario):
+    group, _, _, query = ORDERING_WITHDRAWALS[scenario]
+    return export(group, query, summary_only=True, scenario=scenario)
 
 
 def verify(value):
@@ -157,8 +167,7 @@ def main():
     parser.add_argument("--summary-only", action="store_true", help="Count per-profile details without listing them")
     parser.add_argument("--bound-withheld", action="store_true",
                         help="Bound withheld actions by known labels for the same ID in other profiles")
-    parser.add_argument("--scenario", choices=[NETSUPPORT_WITHDRAWAL],
-                        help="Apply one controlled withdrawal to the NetSupport comparison")
+    parser.add_argument("--scenario", choices=ORDERING_WITHDRAWALS, help="Apply a controlled ordering withdrawal")
     args = parser.parse_args()
     if args.verify:
         if args.group or args.output or args.summary_only or args.bound_withheld or args.scenario:
@@ -168,8 +177,8 @@ def main():
         return
     if not args.group:
         parser.error("--query requires --group")
-    if args.scenario and args.group != "netsupport-identity":
-        parser.error("--scenario requires --group netsupport-identity")
+    if args.scenario and args.group != ORDERING_WITHDRAWALS[args.scenario][0]:
+        parser.error(f"--scenario requires --group {ORDERING_WITHDRAWALS[args.scenario][0]}")
     output = json.dumps(export(args.group, args.query, summary_only=args.summary_only,
                                bound_withheld=args.bound_withheld, scenario=args.scenario), indent=2, sort_keys=True) + "\n"
     if args.output:
