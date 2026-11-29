@@ -130,6 +130,28 @@ async function checkWidth(browser, width) {
             assert.deepEqual(record.answer.query, ['T1562', 'T1047', 'T1053']);
             assert.deepEqual(record.answer.pooled_witnesses.known[0].supporting_profiles, ['co_referent_execution']);
         }
+        assert.ok(await comparison.getByRole('checkbox').isHidden());
+        await page.locator('#case').selectOption('rdp');
+        for (const id of ['q0', 'q1', 'q2']) await page.locator('#' + id).selectOption('T1021');
+        const verdicts = comparison.locator('#profile-comparison .comparison-verdicts');
+        assert.match(await verdicts.textContent(), /Mapping unresolved/);
+        const bound = comparison.getByRole('checkbox', {name: 'Use labels from other profiles as bounds'});
+        await bound.focus();
+        await page.keyboard.press('Space');
+        assert.ok(await bound.isChecked());
+        assert.match(await verdicts.textContent(), /No supporting sequence/);
+        assert.equal(await comparison.locator('#mapping-bounds li').count(), 2);
+        assert.match(await comparison.locator('#mapping-bounds').textContent(), /T1070/);
+        await assertLayout(page);
+        await comparison.screenshot({path: path.join(output, `${prefix}-bounded-${width}.png`)});
+        if (width === 1280) {
+            const [download] = await Promise.all([
+                page.waitForEvent('download'), comparison.getByRole('button', {name: 'Download comparison record'}).click(),
+            ]);
+            await download.saveAs(path.join(output, `${prefix}-bounded-export.json`));
+        }
+        await bound.uncheck();
+        assert.match(await verdicts.textContent(), /Mapping unresolved/);
         await page.locator('#case').selectOption('cisa-former-account');
         assert.equal(await verdict.textContent(), 'Sequence comparison unassessed');
         for (const id of ['q0', 'q1', 'q2', 'download']) {
@@ -139,6 +161,7 @@ async function checkWidth(browser, width) {
         assert.match(await page.locator('#caveats').textContent(), /Excluded interpretations/);
         assert.ok(await page.locator('#local-source').isHidden());
         assert.ok(await page.locator('#comparison-download').isHidden());
+        assert.ok(await comparison.getByRole('checkbox').isHidden());
         await assertLayout(page);
 
         await page.locator('#case').selectOption('cisa-federal-agency');

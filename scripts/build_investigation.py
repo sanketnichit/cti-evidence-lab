@@ -9,20 +9,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.investigate_sequence import AVAILABLE_CASES, certificate, load_case, profile_graph, record_context
-from scripts.compare_sequence_profiles import GROUPS, compare_query, comparison_context
+from scripts.compare_sequence_profiles import GROUPS, OTHER_PROFILE_RULE, compare_query, comparison_context, other_profile_domains
 
 
-def browser_comparison(group, case, vocabulary):
+def comparison_answers(profiles, vocabulary, domains=None):
     """Share blank answers and invariant fields across the offline query index."""
-    context, profiles = comparison_context(group, case)
-    context["detail"] = "summary"
-    blank = compare_query(profiles, ("__absent__",) * 3, summary_only=True)
+    blank = compare_query(profiles, ("__absent__",) * 3, summary_only=True, domains=domains)
     del blank["query"]
     for row in blank["profile_answers"].values():
         del row["query"]
     answers = {}
     for query in product(vocabulary, repeat=3):
-        answer = compare_query(profiles, query, summary_only=True)
+        answer = compare_query(profiles, query, summary_only=True, domains=domains)
         changes = {field: answer[field] for field in ("best_profile_status", "pooled_status", "pooled_witnesses")
                    if answer[field] != blank[field]}
         profile_changes = {}
@@ -35,7 +33,20 @@ def browser_comparison(group, case, vocabulary):
             changes["profile_answers"] = profile_changes
         if changes:
             answers["|".join(query)] = changes
-    return {"context": context, "blank": blank, "answers": answers}
+    return {"blank": blank, "answers": answers}
+
+
+def browser_comparison(group, case, vocabulary):
+    context, profiles = comparison_context(group, case)
+    context["detail"] = "summary"
+    index = {"context": context, **comparison_answers(profiles, vocabulary)}
+    domains = other_profile_domains(profiles)
+    if domains:
+        index["bounded"] = {
+            "context": {"completion_rule": OTHER_PROFILE_RULE, "profile_mapping_domains": domains},
+            **comparison_answers(profiles, vocabulary, domains=domains),
+        }
+    return index
 
 
 def pooling_control():

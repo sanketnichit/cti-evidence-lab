@@ -168,6 +168,8 @@ python scripts/compare_sequence_profiles.py --verify outputs/rdp-bounded-compari
 
 The export records the completion rule and each inferred domain. The verifier derives them again from the recorded profiles. Full reproduction includes the worked export and group-level open and bounded results.
 
+In the offline investigator, select **Use labels from other profiles as bounds** in the comparison panel. The panel lists the affected actions and allowed labels, then updates the comparison and its downloadable record. The individual-profile inspector above continues to display its original open-completion answer. The switch appears for parent-level RDP and domain-controller comparisons, where the supplied profiles provide bounds.
+
 ### Witness and citation overlap
 
 For each query supported by every profile, the result lists each distinct ordered triple of actions together with the sets of cited paragraphs on each hop. It records the profiles that contain that same action triple and paragraph pattern. This preserves the two hops and the citation groupings of parallel ordering rows. The unit of comparison is the recorded paragraph, so spans from one paragraph count together.
