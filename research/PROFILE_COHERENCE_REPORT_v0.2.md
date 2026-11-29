@@ -18,6 +18,8 @@ Conditional tables and event-table semirings already support query evaluation ov
 
 ChronoCTI predicts temporal relations between technique pairs. Attack Flow preserves action identity and supports Boolean operators on input effects. TRACE-CTI records the evidence and validation state of individual technique claims. Each addresses a different unit of analysis from the joint support of two explicitly reported ordering facts and three mappings within one reading. We compare these published contracts and evaluate the representation on identical supplied inputs. Extraction accuracy and analyst performance require separate evaluations. [Closest-system comparison](RELATED_WORK_MATRIX.md#interpretation-coherence)
 
+On the ten recorded profiles used here, all 91 known mappings fit Attack Flow's single technique field. The records provide no structured action times for the 88 supplied ordering-pair instances. A strict end-to-start timestamp check therefore leaves all 34 known witness instances unassessable. This measures coverage of the supplied fields. Attack Flow effect links encode dependencies, so the comparison does not substitute them for observed ordering. [Field coverage and reproduction](RELATED_WORK_MATRIX.md#attack-flow-field-coverage-on-the-supplied-profiles)
+
 Kim and Choi study technique co-occurrence across reports and test the sensitivity of that network to corpus and extraction choices. Our interventions instead vary ordering and mapping evidence within aligned readings of an incident. They measure sensitivity of an occurrence-level witness to those choices. [Kim and Choi, 2026](https://doi.org/10.3390/electronics15225254)
 
 ## Witness support and explanation

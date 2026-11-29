@@ -28,6 +28,22 @@ Written narrative is one evidence channel. The [MM-AttacKG preprint](https://arx
 
 The v0.2 comparison targets witness fidelity when alternative readings of one incident share some facts. This targeted update follows the existing temporal CTI comparison, the foundations of incomplete-data query semantics, and recent work on claim provenance and evidence-grounded investigation. It compares published data and answer contracts.
 
+#### Attack Flow field coverage on the supplied profiles
+
+Attack Flow v4 retains discrete action identities and one optional technique ID per action. Its effect links express dependencies. The strict comparison uses the same recorded actions and parent mappings and accepts a supplied BEFORE pair through native timestamp fields only when the first action's recorded end precedes the second's recorded start. Timestamp-implied pairs outside the supplied graph are outside the comparison. Prose descriptions can carry chronology for a reader, but the audit counts only structured fields. [Attack Flow language](https://center-for-threat-informed-defense.github.io/attack-flow/language/) · [Dependency semantics](https://center-for-threat-informed-defense.github.io/attack-flow/introduction/)
+
+| Profile group | Profiles | Action instances | Mapped instances fitting one technique field | Supplied ordering pairs | Pairs checkable by timestamps | Known witness instances |
+|---|---:|---:|---:|---:|---:|---:|
+| Domain controller | 3 | 15 | 14 | 12 | 0 | 7 |
+| RDP | 4 | 14 | 12 | 11 | 0 | 5 |
+| NetSupport | 3 | 80 | 65 | 65 | 0 | 22 |
+
+All 91 known mappings fit. The records supply no typed action time bounds, so all 34 known witness instances are unassessable through this timestamp rule. Profile repeats count separately. This is a field-level comparison on existing inputs. It does not measure extraction, the quality of an Attack Flow model authored from the full reports, or the ability of custom STIX extensions to preserve explicit ordering.
+
+Run `python -m examples.attack_flow_coverage` for per-profile counts. A constructed control verifies that a witness becomes checkable when both strict end-to-start comparisons hold and all three technique labels fit.
+
+#### Other related contracts
+
 | Closest work | Contract and implication for v0.2 |
 |---|---|
 | [Kim and Choi, 2026](https://doi.org/10.3390/electronics15225254) | Builds technique co-occurrence networks from CTI reports and tests sensitivity to corpus composition and extraction settings. Its unit is report-level co-occurrence. It provides a precedent for sensitivity analysis, while the v0.2 study tests joint evidence for specific action witnesses within alternative readings. |
