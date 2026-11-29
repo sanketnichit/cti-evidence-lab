@@ -48,6 +48,7 @@ from scripts.investigate_sequence import certificate as investigation_certificat
 from scripts.evaluate_incident_holdout import DIRECTORY as HOLDOUT, run as run_holdout
 from scripts.evaluate_cisa_extension import DIRECTORY as CISA, run as run_cisa
 from scripts.evaluate_microsoft_series import DIRECTORY as MICROSOFT, run as run_microsoft
+from scripts.verify_study_archive import verify_archive
 
 
 def write_json(path, value):
@@ -296,9 +297,7 @@ def main():
     with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED) as archive:
         for name, data in sorted(payload.items()):
             archive.writestr(name, data)
-    with zipfile.ZipFile(package) as archive:
-        if archive.testzip() is not None:
-            raise ValueError("Submission archive integrity failure")
+    verify_archive(package, expected_commit=result["repository_commit"])
     print("PASS: five test suites, package checksums, representation controls and submission archive.")
     rechecked = [name for name, mode in result.items()
                  if (name.endswith("_audit_mode") or name.endswith("_verification_mode")) and mode.startswith("LOCAL_")]

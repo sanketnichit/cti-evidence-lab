@@ -122,6 +122,10 @@ jobs:
           fi
       - name: Reproduce the full study and render the v0.2 manuscript
         run: python scripts/reproduce_study.py --profile-pdf --output-dir outputs/ci-reproduction
+      - name: Verify the study ZIP from its manifest
+        run: |
+          python scripts/verify_study_archive.py outputs/ci-reproduction/CTI_Evidence_Lab_Submission.zip --expect-commit "${GITHUB_SHA}"
+          cp scripts/verify_study_archive.py outputs/ci-reproduction/verify_study_archive.py
       - name: Upload the v0.2 manuscript and reproduction package
         uses: actions/upload-artifact@v4
         with:
@@ -129,6 +133,7 @@ jobs:
           path: |
             outputs/ci-reproduction/CTI_Evidence_Lab_v0.2_Draft.pdf
             outputs/ci-reproduction/CTI_Evidence_Lab_Submission.zip
+            outputs/ci-reproduction/verify_study_archive.py
           if-no-files-found: error
           retention-days: 14
       - name: Upload the offline investigator
