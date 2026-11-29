@@ -66,6 +66,10 @@ Crossing one profile omission with one paragraph withdrawal exposed zero additio
 
 The eight queries supported by every interpretation each have one known action triple in each profile. Their action triples and ordering paragraph patterns repeat across the profiles. Five NetSupport instances use the same single paragraph for both ordering hops. This provenance trace shows how repeated support arises from the same actions and citations in this cohort. [Witness and citation overlap](experiments/profile_coherence_v0.2/README.md#witness-and-citation-overlap)
 
+### Sensitivity to technique mapping substitutions
+
+Replacing one known mapping in one profile with another parent technique from its group's vocabulary produced pooled-only witnesses in 168 of 978 controlled substitutions. In 164 of those substitutions, pooling also introduced a query with no known witness in any one profile. The other four produced unsupported pooled witnesses while the pooled and profile-coherent views agreed on all known-support statuses. This intervention holds the recorded action identities and ordering fixed. Its denominator measures the declared substitution space. [Design and results](experiments/profile_coherence_v0.2/README.md#technique-mapping-substitutions)
+
 ## Computational cost and storage
 
 For a single query, the focused evaluator tests the three requested labels on each candidate path and avoids enumerating every label combination. Across five workloads with four labels per mapped action, it matched the exhaustive mask results and was 1.5–3.3 times as fast, with 17–18% of the peak Python allocations. At one label per mapped action, the speed difference was small. These figures are from one Windows machine with CPython 3.12.14 and exclude input construction, file I/O and serialization.

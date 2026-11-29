@@ -43,6 +43,7 @@ from examples.domain_controller_citation_roles import run as run_citation_roles
 from examples.profile_omission import RESULTS as OMISSION_RESULTS, run as run_profile_omission
 from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS, run as run_shared_source
 from examples.profile_coherence_summary import verify_table as verify_profile_table
+from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from scripts.compare_sequence_profiles import export as profile_export, verify as verify_profile_export
 from scripts.investigate_sequence import certificate as investigation_certificate, load_case as load_investigation_case
 from scripts.evaluate_incident_holdout import DIRECTORY as HOLDOUT, run as run_holdout
@@ -239,6 +240,10 @@ def main():
         raise ValueError("Shared-source sensitivity differs from the recorded results")
     write_json(destination / "shared_source_sensitivity.json", shared_source)
     verify_profile_table(profile_uncertainty, identity, shared_source)
+    mapping_stress = run_mapping_stress()
+    if mapping_stress != json.loads(MAPPING_STRESS_RESULTS.read_bytes()):
+        raise ValueError("Recorded-profile mapping stress differs from the recorded results")
+    write_json(destination / "profile_mapping_stress.json", mapping_stress)
     profile_example = profile_export("netsupport-identity", ["T1562", "T1047", "T1053"])
     verify_profile_export(profile_example)
     write_json(destination / "profile_comparison_example.json", profile_example)
@@ -272,7 +277,8 @@ def main():
                        "discovery_mapping_sensitivity.json", "answer_index_storage.json", "profile_coherence.json",
                        "profile_uncertainty.json", "netsupport_identity_sensitivity.json", "profile_conflicts.json",
                        "profile_comparison_example.json", "ordering_evidence_sensitivity.json",
-                       "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json"]
+                       "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json",
+                       "profile_mapping_stress.json"]
     if args.pdf or args.profile_pdf:
         from scripts.build_report_pdf import REPORTS, build
         for version, requested in (("0.1", args.pdf), ("0.2", args.profile_pdf)):

@@ -117,6 +117,24 @@ python -m examples.shared_source_sensitivity
 
 Full reproduction checks and includes `shared_source_sensitivity.json`.
 
+## Technique mapping substitutions
+
+For each recorded group, replace one known singleton mapping in one profile with each other parent label in the group's vocabulary. Include every such replacement and hold the action identities, ordering and other mappings fixed. Leave withheld mappings as supplied. For each modified group, compare whether a known witness exists within one profile or only after unioning its facts. The evaluator checks every witness against direct enumeration. These are deterministic stress cases on source-bound graphs. Replacement labels are hypothetical.
+
+| Group | Substitutions | With a pooled-only witness | With a pooled-only query |
+|---|---:|---:|---:|
+| Domain controller | 56 | 32 | 32 |
+| RDP | 12 | 10 | 8 |
+| NetSupport | 910 | 126 | 124 |
+
+Four substitutions produce a pooled-only witness while every query's known-support status agrees between the pooled and profile-coherent views. Two come from NetSupport and two from RDP. A NetSupport substitution assigns T1570 to the firewall-change action in the recorded profile. Pooling combines that label with a relation from the co-referent reading and creates an incompatible occurrence witness. A different occurrence witness already supports the query. This illustrates a witness-level error under a controlled substitution. [Counts, examples and minimum conflicts](mapping_stress_results.json)
+
+```sh
+python -m examples.profile_mapping_stress
+```
+
+Full reproduction checks and includes `profile_mapping_stress.json`.
+
 ### Witness and citation overlap
 
 For each query supported by every profile, the result lists each distinct ordered triple of actions together with the sets of cited paragraphs on each hop. It records the profiles that contain that same action triple and paragraph pattern. This preserves the two hops and the citation groupings of parallel ordering rows. The unit of comparison is the recorded paragraph, so spans from one paragraph count together.

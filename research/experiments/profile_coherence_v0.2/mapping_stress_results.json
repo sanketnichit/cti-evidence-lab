@@ -1,0 +1,533 @@
+{
+  "domain-controller": {
+    "baseline": {
+      "pooled_supported_queries": 4,
+      "pooled_witnesses": 4,
+      "queries_with_one_witness_in_every_profile": 1,
+      "supported_in_every_profile": 1,
+      "supported_in_some_profile": 4,
+      "union_only_queries": [],
+      "witnesses_in_no_profile": 0
+    },
+    "counts": {
+      "pooled_only_query_instances": 44,
+      "pooled_only_witness_instances": 44,
+      "substitutions": 56,
+      "with_pooled_only_query": 32,
+      "with_pooled_only_witness": 32
+    },
+    "examples": {
+      "pooled_only_query": {
+        "action": "execute_beacon",
+        "conflict": {
+          "facts": [
+            {
+              "arguments": [
+                "execute_beacon",
+                "run_adfind_batch"
+              ],
+              "kind": "before",
+              "profiles": [
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "run_adfind_batch",
+                "archive_results"
+              ],
+              "kind": "before",
+              "profiles": [
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "execute_beacon",
+                "T1021"
+              ],
+              "kind": "label",
+              "profiles": [
+                1
+              ]
+            },
+            {
+              "arguments": [
+                "run_adfind_batch",
+                "T1059"
+              ],
+              "kind": "label",
+              "profiles": [
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "archive_results",
+                "T1560"
+              ],
+              "kind": "label",
+              "profiles": [
+                2
+              ]
+            }
+          ],
+          "minimum_conflicts": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "minimum_size": 2
+        },
+        "occurrences": [
+          "execute_beacon",
+          "run_adfind_batch",
+          "archive_results"
+        ],
+        "original": "T1218",
+        "profile": "core_transfer_execution",
+        "query": [
+          "T1021",
+          "T1059",
+          "T1560"
+        ],
+        "replacement": "T1021"
+      }
+    },
+    "profiles": [
+      "core_transfer_execution",
+      "extended_script_sequence",
+      "archive_mapping_withheld"
+    ],
+    "vocabulary": [
+      "T1021",
+      "T1059",
+      "T1218",
+      "T1560",
+      "T1570"
+    ]
+  },
+  "netsupport-identity": {
+    "baseline": {
+      "pooled_supported_queries": 8,
+      "pooled_witnesses": 8,
+      "queries_with_one_witness_in_every_profile": 7,
+      "supported_in_every_profile": 7,
+      "supported_in_some_profile": 8,
+      "union_only_queries": [],
+      "witnesses_in_no_profile": 0
+    },
+    "counts": {
+      "pooled_only_query_instances": 124,
+      "pooled_only_witness_instances": 126,
+      "substitutions": 910,
+      "with_pooled_only_query": 124,
+      "with_pooled_only_witness": 126
+    },
+    "examples": {
+      "pooled_only_query": {
+        "action": "firewall_change",
+        "conflict": {
+          "facts": [
+            {
+              "arguments": [
+                "firewall_change",
+                "payload_run"
+              ],
+              "kind": "before",
+              "profiles": [
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "payload_run",
+                "persistence_task"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "firewall_change",
+                "T1003"
+              ],
+              "kind": "label",
+              "profiles": [
+                1
+              ]
+            },
+            {
+              "arguments": [
+                "payload_run",
+                "T1047"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "persistence_task",
+                "T1053"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "minimum_conflicts": [
+            [
+              1,
+              3
+            ]
+          ],
+          "minimum_size": 2
+        },
+        "occurrences": [
+          "firewall_change",
+          "payload_run",
+          "persistence_task"
+        ],
+        "original": "T1562",
+        "profile": "recorded",
+        "query": [
+          "T1003",
+          "T1047",
+          "T1053"
+        ],
+        "replacement": "T1003"
+      },
+      "pooled_only_witness_without_query_change": {
+        "action": "firewall_change",
+        "conflict": {
+          "facts": [
+            {
+              "arguments": [
+                "firewall_change",
+                "payload_run"
+              ],
+              "kind": "before",
+              "profiles": [
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "payload_run",
+                "persistence_task"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "firewall_change",
+                "T1570"
+              ],
+              "kind": "label",
+              "profiles": [
+                1
+              ]
+            },
+            {
+              "arguments": [
+                "payload_run",
+                "T1047"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "persistence_task",
+                "T1053"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "minimum_conflicts": [
+            [
+              1,
+              3
+            ]
+          ],
+          "minimum_size": 2
+        },
+        "occurrences": [
+          "firewall_change",
+          "payload_run",
+          "persistence_task"
+        ],
+        "original": "T1562",
+        "profile": "recorded",
+        "query": [
+          "T1570",
+          "T1047",
+          "T1053"
+        ],
+        "replacement": "T1570"
+      }
+    },
+    "profiles": [
+      "recorded",
+      "omit_summary_edge",
+      "co_referent_execution"
+    ],
+    "vocabulary": [
+      "T1003",
+      "T1021",
+      "T1047",
+      "T1053",
+      "T1059",
+      "T1090",
+      "T1098",
+      "T1105",
+      "T1136",
+      "T1204",
+      "T1219",
+      "T1560",
+      "T1562",
+      "T1566",
+      "T1570"
+    ]
+  },
+  "rdp": {
+    "baseline": {
+      "pooled_supported_queries": 3,
+      "pooled_witnesses": 3,
+      "queries_with_one_witness_in_every_profile": 0,
+      "supported_in_every_profile": 0,
+      "supported_in_some_profile": 3,
+      "union_only_queries": [],
+      "witnesses_in_no_profile": 0
+    },
+    "counts": {
+      "pooled_only_query_instances": 10,
+      "pooled_only_witness_instances": 15,
+      "substitutions": 12,
+      "with_pooled_only_query": 8,
+      "with_pooled_only_witness": 10
+    },
+    "examples": {
+      "pooled_only_query": {
+        "action": "rdp_attempt_1",
+        "conflict": {
+          "facts": [
+            {
+              "arguments": [
+                "rdp_attempt_1",
+                "account_removal_1"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "account_removal_1",
+                "rdp_attempt_2"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_1",
+                "T1070"
+              ],
+              "kind": "label",
+              "profiles": [
+                1
+              ]
+            },
+            {
+              "arguments": [
+                "account_removal_1",
+                "T1070"
+              ],
+              "kind": "label",
+              "profiles": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_2",
+                "T1021"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "minimum_conflicts": [
+            [
+              3,
+              4
+            ]
+          ],
+          "minimum_size": 2
+        },
+        "occurrences": [
+          "rdp_attempt_1",
+          "account_removal_1",
+          "rdp_attempt_2"
+        ],
+        "original": "T1021",
+        "profile": "unresolved_cleanup",
+        "query": [
+          "T1070",
+          "T1070",
+          "T1021"
+        ],
+        "replacement": "T1070"
+      },
+      "pooled_only_witness_without_query_change": {
+        "action": "rdp_attempt_1",
+        "conflict": {
+          "facts": [
+            {
+              "arguments": [
+                "rdp_attempt_1",
+                "rdp_attempt_2"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_2",
+                "account_removal_2"
+              ],
+              "kind": "before",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_1",
+                "T1070"
+              ],
+              "kind": "label",
+              "profiles": [
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "rdp_attempt_2",
+                "T1021"
+              ],
+              "kind": "label",
+              "profiles": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "arguments": [
+                "account_removal_2",
+                "T1070"
+              ],
+              "kind": "label",
+              "profiles": [
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "minimum_conflicts": [
+            [
+              1,
+              3
+            ]
+          ],
+          "minimum_size": 2
+        },
+        "occurrences": [
+          "rdp_attempt_1",
+          "rdp_attempt_2",
+          "account_removal_2"
+        ],
+        "original": "T1021",
+        "profile": "proposed_cleanup_local_edges",
+        "query": [
+          "T1070",
+          "T1021",
+          "T1070"
+        ],
+        "replacement": "T1070"
+      }
+    },
+    "profiles": [
+      "unresolved_cleanup",
+      "proposed_cleanup_full_edges",
+      "proposed_cleanup_local_edges",
+      "reported_completed_actions"
+    ],
+    "vocabulary": [
+      "T1021",
+      "T1070"
+    ]
+  }
+}
