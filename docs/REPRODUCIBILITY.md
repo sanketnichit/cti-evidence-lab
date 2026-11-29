@@ -122,6 +122,14 @@ To render the v0.2 manuscript draft, use ReportLab with Arial or DejaVu Sans ins
 python scripts/build_report_pdf.py --version 0.2
 ```
 
+To package the draft with the computed results and source code, run:
+
+```sh
+python scripts/reproduce_study.py --profile-pdf --output-dir outputs/v02-reproduction
+```
+
+The archive manifest records the PDF's SHA-256 alongside the generated results. On a clean checkout the PDF links point to the manifest's commit. GitHub Actions exposes the PDF and ZIP together in the `cti-evidence-lab-v02-draft` artifact for each full run. [Workflow runs](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml)
+
 `--pdf` on the complete reproduction command includes the rendered manuscript in the archive. `scripts/build_query_figure.py` generates the vector counterexample figure. The archive includes recomputed `incident_holdout_results.json`, `cisa_extension_results.json` and `microsoft_series_results.json`. The main reproduction checks those results against the committed records. To verify paragraph or page hashes against saved publisher copies, use the optional source checks for [DFIR](../research/experiments/incident_holdout_v0.1/README.md), [CISA](../research/experiments/cisa_incident_extension_v0.1/README.md) and [Microsoft](../research/experiments/microsoft_incident_series_v0.1/README.md).
 
 ## Continuous integration

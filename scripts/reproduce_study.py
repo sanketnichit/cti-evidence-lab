@@ -101,6 +101,8 @@ def main():
     parser.add_argument("--recover-crlf", action="store_true")
     parser.add_argument("--allow-dirty", action="store_true", help="Development only; manifest records uncommitted inputs")
     parser.add_argument("--pdf", action="store_true", help="Render the report; requires reportlab")
+    parser.add_argument("--profile-pdf", action="store_true",
+                        help="Package the v0.2 manuscript PDF (requires ReportLab and Arial or DejaVu Sans)")
     args = parser.parse_args()
     destination = args.output_dir.resolve()
     if not destination.is_relative_to((ROOT / "outputs").resolve()):
@@ -270,11 +272,14 @@ def main():
                        "profile_uncertainty.json", "netsupport_identity_sensitivity.json", "profile_conflicts.json",
                        "profile_comparison_example.json", "ordering_evidence_sensitivity.json",
                        "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json"]
-    if args.pdf:
-        from scripts.build_report_pdf import build
-        build(destination / "CTI_Evidence_Lab_Report.pdf",
-              revision=result["repository_commit"] if not dirty else "main")
-        generated_names.append("CTI_Evidence_Lab_Report.pdf")
+    if args.pdf or args.profile_pdf:
+        from scripts.build_report_pdf import REPORTS, build
+        for version, requested in (("0.1", args.pdf), ("0.2", args.profile_pdf)):
+            if requested:
+                name = REPORTS[version][2]
+                build(destination / name, version=version,
+                      revision=result["repository_commit"] if not dirty else "main")
+                generated_names.append(name)
     files = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
     if args.allow_dirty:
         files += subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, text=True).splitlines()
