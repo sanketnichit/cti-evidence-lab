@@ -4,7 +4,7 @@ Sanket Nichit · CTI Evidence Lab · v0.2 manuscript draft
 
 ## Abstract
 
-Cyber threat intelligence reports can support several readings of action identity, ordering and technique mappings. Pooling facts from those readings can produce an unsupported three-action witness even when the pooled graph retains occurrence identities. We evaluate both query status and the action sequence offered as evidence, and identify the smallest incompatible set of facts for an unsupported pooled witness. Pooling raises a query's status in 2,935 of 5,886 constructed profile pairs. In three recorded incident groups, pooling adds zero unsupported witnesses across 3,508 queries. All eight queries supported by every recorded interpretation reuse the same actions and ordering citations across profiles. These results characterize representation fidelity on supplied interpretations and show why agreement across profiles can depend on the same source evidence.
+A cyber threat intelligence report can leave room for disagreement about which actions occurred, in what order and how they map to ATT&CK. Combining those readings can create a three-action sequence that none of them supports. We check both the query answer and the sequence offered as evidence. For each unsupported sequence, we find the smallest set of facts that cannot occur together in one reading. Pooling raises a query's status in 2,935 of 5,886 constructed profile pairs. In three recorded incident groups, pooling adds zero unsupported witnesses across 3,508 queries. All eight queries supported by every recorded interpretation reuse the same actions and ordering citations. In these cases, agreement across readings rests on shared evidence.
 
 ## Model
 
@@ -90,7 +90,7 @@ The full comparison lists incompatible joins between left and right projected ed
 
 ## Artifact and limitations
 
-The comparison command records individual profile answers, supporting profiles for each pooled candidate, conflicts, citations to the case evidence, and a case hash. Its verifier recomputes the export. The paper's conclusions depend on retained edges, aligned identities and stated completion assumptions. The examined source alternatives do not demonstrate a pooling failure in the wild. Independent reviewers would need to record coherent interpretations and align action identities before comparing their graphs. The study has no independent reviewer or analyst outcomes.
+The comparison command records each profile's answer, the profiles that support a sequence, the conflicting facts, the source citations and the case hash. The verifier recomputes the export. The results depend on which ordering links the case retains, how it aligns actions and which labels it allows for withheld mappings. The source cases show how these choices affect the answers. The controlled tests establish where pooling can fail. Independent source judgments and analyst outcomes remain pending.
 
 The chronological holdout has an answer-free review instrument and a predefined analysis for two matching, completed returns. The witness audit restricts the comparison to actions both reviewers retained and aligned one to one, with each reviewer's edges and mappings kept separate. It reports how much of the submitted evidence falls outside that shared universe. This design measures witness agreement conditional on alignment. Reviewer choices about action boundaries remain visible through the split, merge and unmatched counts. [Independent review and analysis](experiments/incident_holdout_v0.1/README.md#independent-source-review)
 

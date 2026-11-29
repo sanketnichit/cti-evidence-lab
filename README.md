@@ -2,85 +2,57 @@
 
 [![DOI: 10.5281/zenodo.24533052](https://zenodo.org/badge/DOI/10.5281/zenodo.24533052.svg)](https://doi.org/10.5281/zenodo.24533052)
 
-**Occurrence identity and temporal information loss in cyber threat intelligence graphs.**
-
-CTI Evidence Lab studies how replacing individual attack occurrences with ATT&CK technique nodes changes temporal relations and sequence-query answers. It combines controlled graph experiments, source-bound exploratory cases, and evidence-validation software.
+CTI Evidence Lab asks whether three ATT&CK techniques form a sequence of connected actions in an incident report. Two edges can share a technique label even if they refer to different actions. The investigator shows the actions and passages behind each answer.
 
 [Methods preprint v0.1](https://doi.org/10.5281/zenodo.24533052) · [GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.1) · [Reproduction and data access](docs/REPRODUCIBILITY.md#methods-preprint-v01)
 
-The v0.2 manuscript draft examines when pooling across interpretations introduces unsupported witnesses and how shared citations affect the apparent stability of a sequence. [Manuscript and checked results table](research/PROFILE_COHERENCE_REPORT_v0.2.md)
+The v0.2 draft asks what happens when several readings of one report are combined. Even a sequence that appears in every reading can depend on a single shared passage. [v0.2 manuscript](research/PROFILE_COHERENCE_REPORT_v0.2.md)
 
 ## Sequence investigator
-
-Ask whether three techniques form one connected occurrence sequence. Inspect the supporting actions, locate incompatible joins in a technique graph, compare interpretation profiles and export a recomputable answer record.
 
 ```sh
 python scripts/build_investigation.py
 ```
 
-Open `outputs/investigation/index.html` in a browser. The artifact covers four DFIR reports and two CISA advisories. Five cases offer three-technique queries and verifiable JSON exports. The unassessed advisory shows the retained evidence and exclusions. Matching publisher HTML can be opened locally for DFIR passages. CISA evidence uses PDF page locators. [Workflow and evaluation](research/INVESTIGATION_WORKFLOW_v0.1.md)
+Open `outputs/investigation/index.html` in a browser. Five of the six cases offer three-technique queries and JSON exports. The sixth has a source record with the actions and evidence assessed. [Investigator workflow](research/INVESTIGATION_WORKFLOW_v0.1.md)
 
-For NetSupport, select **Show the WMI identity example** under **Compare interpretations**. The comparison shows which reading supports the sequence, links to its evidence locators and exports a compact record for verification. RDP and the domain-controller case also support parent-level comparisons. [Profile comparison and verification](research/experiments/profile_coherence_v0.2/README.md#compare-and-verify-one-query)
-
-For unresolved mappings, the CLI can also [compare explicit candidate bounds](research/experiments/bounded_mapping_v0.1/README.md). Exports preserve the unrestricted answer and show which assumptions exclude a possible path.
+For a worked example, choose **NetSupport intrusion** and select **Show the WMI identity example** under **Compare interpretations**. The panel shows which readings support the sequence and where to find the evidence. [Profile comparison and verification](research/experiments/profile_coherence_v0.2/README.md#compare-and-verify-one-query)
 
 ## Research question
 
 Can a technique-level path establish a connected sequence of source-supported attack occurrences?
 
-Two occurrence graphs can have identical technique projections while supporting different sequence answers. The example below has no projected cycle: the ambiguity comes from merging distinct occurrences with the same technique label.
+Two occurrence graphs can produce the same technique graph and give different answers. In the example below, the technique graph merges two distinct occurrences that share a label.
 
 ![Identical technique projections with different occurrence-sequence answers](research/experiments/query_fidelity_v0.1/sequence_counterexample.svg)
 
 ## Findings and evidence
 
-- **Edge loss:** a relation between two occurrences mapped exclusively to the same technique disappears when diagonal technique pairs are excluded.
-- **Sequence ambiguity:** retaining self-loops does not recover occurrence identity. Endpoint-compatible joins and diagonal retention address different query failures.
-- **Source sensitivity:** the exploratory RDP case separates attempted actions, confirmed successes and withheld mappings, producing different eligible graphs.
+- An ordering link between two actions with the same technique label disappears if the projection drops same-technique edges.
+- A technique path can join two edges at a shared label even when the intermediate actions differ. Keeping occurrence IDs lets the query check that both edges use the same action.
+- A pooled witness can use facts from different interpretations. The controlled experiments show that a pairwise check can miss this conflict. [v0.2 results](research/experiments/profile_coherence_v0.2/README.md)
 
-The controlled experiments enumerate 5,184 singleton-mapping graphs and 4,096 set-valued-mapping graphs. Four DFIR cases and two CISA advisories show agreement, unsupported joins and unresolved projected answers under the recorded interpretations. The fifteen AnnoCTR readings assess source suitability in three separate groups. The [manuscript](research/FEASIBILITY_REPORT_v0.1.md) distinguishes these results from independent annotation and prevalence claims.
+The representation experiments enumerate 5,184 graphs with single-label mappings and 4,096 graphs with set-valued mappings. The DFIR and CISA cases illustrate the results on recorded interpretations. Independent source review and analyst evaluation remain pending. [v0.1 manuscript](research/FEASIBILITY_REPORT_v0.1.md)
 
 ## Research artifacts
 
-The [analyst pilot](research/ANALYST_PILOT_v0.1.md) provides four ready-to-run packets for comparing what reviewers can verify from technique pairs and individual occurrences.
-
 | Artifact | Contents |
 |---|---|
-| [Five-publisher evaluation](research/experiments/external_sequence_evaluation_v0.1/README.md) | Frozen selection, conditional procedures and no-advantage results |
-| [Research manuscript](research/FEASIBILITY_REPORT_v0.1.md) | Formal result, experiments, source interpretations, runtime and limitations |
-| [DFIR holdout](research/experiments/incident_holdout_v0.1/README.md) and [CISA extension](research/experiments/cisa_incident_extension_v0.1/README.md) | Selected incident narratives, source bindings, and query comparisons |
-| [Microsoft series prefix](research/experiments/microsoft_incident_series_v0.1/README.md) | Fixed two-report sample, limits of narrative prose and one publisher link mismatch |
-| [Query-fidelity study](research/QUERY_FIDELITY_STUDY_v0.1.md) | Counterexample, proof, four-way comparison and full confusion matrices |
-| [RDP case study](research/case_studies/dfir_rdp_v0.1/README.md) | Source-bound occurrence interpretation and outcome/mapping sensitivities |
-| [RDP sequence extension](research/case_studies/dfir_rdp_sequence_v0.2/README.md) | Four actions from the same intrusion; conditional sequence results and unresolved mapping coverage |
-| [Domain-controller sequence](research/case_studies/dfir_html_smuggling_v0.1/README.md) | Second intrusion; successful core query, join error and exact-technique sensitivity |
-| [AnnoCTR feasibility review](research/feasibility/exploratory_review_v0.1/README.md) | Five fixed reports, source bindings and unresolved judgments |
-| [Fixed source extension](research/feasibility/rank_two_extension_v0.1/README.md) | Five additional reports selected before review; ordering, execution context and coverage |
+| [Query fidelity](research/QUERY_FIDELITY_STUDY_v0.1.md) | Proof, controlled comparisons and confusion matrices |
+| [DFIR holdout](research/experiments/incident_holdout_v0.1/README.md) and [CISA extension](research/experiments/cisa_incident_extension_v0.1/README.md) | Source passages and incident query results |
+| [Analyst pilot](research/ANALYST_PILOT_v0.1.md) | Protocol and four task packets |
 | [Research index](research/README.md) | Data access, protocols, sampling and provenance records |
 | [Study status](docs/PROJECT_STATE.md) | Current evidence and remaining research limitations |
 
 ## Reproduction
 
-Python 3.11+ and Git are required. From a clean checkout:
+Run this from a clean checkout with Python 3.11 or later and Git.
 
 ```sh
 python scripts/reproduce_study.py
 ```
 
-This runs the test suites, regenerates experiments and case sensitivities, and produces a versioned artifact archive with file hashes. Source rechecks require local source copies; PDF rendering optionally requires ReportLab. Commands, data-access details and artifact formats are documented in [Reproducibility](docs/REPRODUCIBILITY.md).
-
-[Continuous integration](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml) verifies the software, schema checksums and blank annotation bundles. These checks do not validate the meaning of source interpretations.
-
-## Repository structure
-
-```text
-research/   studies, results, source records, protocols and schema reconstruction
-src/        occurrence queries and projection/validation utilities
-examples/   controlled experiments and historical illustrations
-scripts/    source audits, case analysis and reproduction
-tests/     regression and finite-oracle checks
-docs/       methodology, architecture, status and reproducibility
-```
+The command reruns the experiments and writes a ZIP with source code, results and file hashes. Source checks can use local copies of the reports. GitHub Actions builds a ZIP and the v0.2 draft PDF. [Reproduction guide](docs/REPRODUCIBILITY.md) · [Builds](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml)
 
 ## Citation and license
 
@@ -88,4 +60,4 @@ Nichit, S. (2026). *When technique graphs lose incident sequence evidence* (v0.1
 
 Use the version DOI when citing v0.1. The concept DOI identifies the preprint across versions. Citation files cover both the paper and the software. [All versions](https://doi.org/10.5281/zenodo.24533051) · [CITATION.cff](CITATION.cff) · [CITATION.bib](CITATION.bib)
 
-Original project software and documentation are [MIT licensed](LICENSE). Source reports retain their own rights. Adapted AnnoCTR material retains CC BY-SA 4.0 attribution and terms; raw reports are not distributed in this repository.
+The project software and documentation use the MIT license. Source reports retain their own rights. Adapted AnnoCTR material retains CC BY-SA 4.0 attribution and terms. [License](LICENSE)

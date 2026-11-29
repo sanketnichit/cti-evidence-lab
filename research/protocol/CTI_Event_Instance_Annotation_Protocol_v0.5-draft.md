@@ -7,7 +7,7 @@
 **Replaces for future pilot work:** neither v0.2 nor v0.3 until the researcher approves and tags this version  
 **Primary purpose:** a source-grounded, reproducible descriptive study of report-local activity identity, temporal relations, and ATT&CK technique projection.
 
-> **Important:** This protocol does not turn the existing AI-assisted three-case reconstructions into gold labels. The cases `r-dfir-1`, `r-dfir-8`, and `r-dfir-2` are protocol-development material and have already been exposed to prior AI-assisted analysis. They must not be described as a blind human first pass.
+The three reconstructions (`r-dfir-1`, `r-dfir-8` and `r-dfir-2`) were used to develop this protocol. They already have preliminary analyses. Count them as development cases with prior exposure. [Earlier protocol and provenance](CTI_Event_Instance_Annotation_Protocol_v0.4-draft.md)
 
 ---
 
@@ -44,7 +44,7 @@ The study must not claim from the current three purposively selected cases:
 
 `r-dfir-1`, `r-dfir-8`, and `r-dfir-2` remain a **protocol-development / mechanism-exploration set**. Their prior reconstructions and benchmark status have already been examined. They can be used to test definitions, scripts, and reporting, but not as a clean blind validation sample or a prevalence sample.
 
-The separate six-case alias kit (`CASE_01`–`CASE_06`) is not automatically a fresh blind set for the researcher: several reports in it have appeared in prior AI-assisted analyses. An independent human annotator who has not seen those analyses may still use the packets under a controlled procedure, but the researcher must disclose the prior exposure.
+Several reports in the six-case kit (`CASE_01`–`CASE_06`) also appear in earlier analyses. A reviewer who has yet to see those analyses can use the packets for an independent first pass. Record prior exposure for each reviewer.
 
 ---
 
