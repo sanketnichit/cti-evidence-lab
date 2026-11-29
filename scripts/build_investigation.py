@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.investigate_sequence import AVAILABLE_CASES, certificate, load_case, profile_graph, record_context
 from scripts.compare_sequence_profiles import GROUPS, OTHER_PROFILE_RULE, compare_query, comparison_context, other_profile_domains
+from scripts.compare_sequence_profiles import NETSUPPORT_WITHDRAWAL, export as comparison_export
+from examples.netsupport_identity_sensitivity import QUERIES
 
 
 def comparison_answers(profiles, vocabulary, domains=None):
@@ -86,6 +88,8 @@ def build(destination):
             entry["comparison"] = browser_comparison(group, case, vocabulary)
         cases.append(entry)
     payload = {"cases": cases, "pooling_control": pooling_control(),
+               "ordering_replay": comparison_export("netsupport-identity", QUERIES["wmi_identity"],
+                                                    summary_only=True, scenario=NETSUPPORT_WITHDRAWAL),
                "repository_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                "working_tree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip())}
     # JSON remains inert even if a future source title contains an HTML closing tag.

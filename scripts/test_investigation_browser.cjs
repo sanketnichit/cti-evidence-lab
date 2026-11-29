@@ -115,7 +115,7 @@ async function checkWidth(browser, width) {
             assert.notEqual(await comparison.locator('blockquote').textContent(), '');
         }
         await comparison.getByText('How pooling can create an unsupported witness', {exact: true}).click();
-        await comparison.getByText('Show minimum conflicts', {exact: true}).click();
+        await comparison.locator('#control-comparison').getByText('Show minimum conflicts', {exact: true}).click();
         assert.match(await comparison.locator('#control-comparison ul').textContent(), /u before v — First edge only.*v before w — Second edge only/);
         await assertLayout(page);
         await comparison.screenshot({path: path.join(output, `${prefix}-comparison-${width}.png`)});
@@ -131,7 +131,21 @@ async function checkWidth(browser, width) {
             assert.deepEqual(record.answer.pooled_witnesses.known[0].supporting_profiles, ['co_referent_execution']);
         }
         assert.ok(await comparison.getByRole('checkbox').isHidden());
+        const replay = comparison.locator('#ordering-replay');
+        await replay.getByText('Replay the NetSupport B14 withdrawal', {exact: true}).click();
+        assert.deepEqual(await replay.locator('.comparison-verdicts strong').allTextContents(),
+                         ['No supporting sequence', 'Supported']);
+        await replay.getByText('Show minimum conflicts', {exact: true}).click();
+        assert.match(await replay.locator('li').first().textContent(), /firewall_change before payload_run/);
+        await assertLayout(page);
+        if (width === 1280) {
+            const [download] = await Promise.all([
+                page.waitForEvent('download'), replay.getByRole('button', {name: 'Download withdrawal record'}).click(),
+            ]);
+            await download.saveAs(path.join(output, `${prefix}-withdrawal-export.json`));
+        }
         await page.locator('#case').selectOption('rdp');
+        assert.ok(await replay.isHidden());
         for (const id of ['q0', 'q1', 'q2']) await page.locator('#' + id).selectOption('T1021');
         const verdicts = comparison.locator('#profile-comparison .comparison-verdicts');
         assert.match(await verdicts.textContent(), /Mapping unresolved/);

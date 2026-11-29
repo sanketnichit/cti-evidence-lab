@@ -106,6 +106,7 @@ jobs:
           python scripts/investigate_sequence.py --verify outputs/investigation/browser-cisa-export.json
           python scripts/compare_sequence_profiles.py --verify outputs/investigation/browser-comparison.json
           python scripts/compare_sequence_profiles.py --verify outputs/investigation/browser-bounded-export.json
+          python scripts/compare_sequence_profiles.py --verify outputs/investigation/browser-withdrawal-export.json
       - name: Check offline investigator in Firefox and WebKit
         run: |
           node "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright/cli.js" install --with-deps firefox webkit
@@ -115,6 +116,7 @@ jobs:
             python scripts/investigate_sequence.py --verify "outputs/investigation/browser-${engine}-cisa-export.json"
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-comparison.json"
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-bounded-export.json"
+            python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-withdrawal-export.json"
           done
       - name: Install the pinned manuscript renderer
         run: |

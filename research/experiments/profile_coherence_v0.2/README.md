@@ -200,6 +200,8 @@ python -m examples.profile_ordering_stress
 
 Full reproduction checks and includes `profile_ordering_stress.json`.
 
+In the offline investigator, select **NetSupport intrusion** and expand **Replay the NetSupport B14 withdrawal** under **Compare interpretations**. The replay shows the unsupported individual-profile answer, the supported pooled answer and the two links that cannot coexist in one profile. Download the withdrawal record and pass it to `python scripts/compare_sequence_profiles.py --verify`. The verifier rebuilds the named withdrawal from the recorded profiles. Full reproduction packages the same record as `netsupport_ordering_withdrawal.json`.
+
 ## Open mapping uncertainty
 
 Apply the existing open completion rule separately within each profile. An unknown occurrence can take any label in the fixed query vocabulary. Known labels and BEFORE edges stay fixed in that profile. A coherent answer is **supported** if a known witness exists in at least one profile, **unresolved** if only a witness requiring completion exists in at least one, and **unsupported** if neither exists. This is an existential answer over the recorded interpretations.

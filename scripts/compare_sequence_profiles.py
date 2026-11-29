@@ -18,6 +18,7 @@ from src.sequence_investigation import investigate
 
 GROUPS = ("domain-controller", "rdp", "netsupport-identity")
 OTHER_PROFILE_RULE = "observed_labels_in_other_profiles"
+NETSUPPORT_WITHDRAWAL = "netsupport-b14-withdrawal"
 
 
 def other_profile_domains(profiles):
@@ -112,8 +113,19 @@ def comparison_context(group, case=None):
     return record, profiles
 
 
-def export(group, query, *, summary_only=False, bound_withheld=False):
+def export(group, query, *, summary_only=False, bound_withheld=False, scenario=None):
     record, profiles = comparison_context(group)
+    if scenario is not None:
+        if scenario != NETSUPPORT_WITHDRAWAL or group != "netsupport-identity":
+            raise ValueError("The B14 withdrawal applies to the NetSupport comparison")
+        name, relation_id = "co_referent_execution", "B14"
+        mappings, relations = profiles[name]
+        retained = [row for row in relations if row["relation_id"] != relation_id]
+        if len(relations) - len(retained) != 1:
+            raise ValueError("Expected exactly one B14 ordering row in the co-referent profile")
+        profiles[name] = (mappings, retained)
+        record["relations"][name] = retained
+        record["scenario"] = {"id": scenario, "profile": name, "withdrawn_relation": relation_id}
     domains = other_profile_domains(profiles) if bound_withheld else None
     if bound_withheld:
         record["completion_rule"] = OTHER_PROFILE_RULE
@@ -125,9 +137,13 @@ def export(group, query, *, summary_only=False, bound_withheld=False):
 
 
 def verify(value):
+    scenario = value.get("scenario")
+    if scenario is not None and not isinstance(scenario, dict):
+        raise ValueError("Invalid comparison scenario")
     if value != export(value["profile_group"], value["answer"]["query"],
                        summary_only=value.get("detail") == "summary",
-                       bound_withheld=value.get("completion_rule") == OTHER_PROFILE_RULE):
+                       bound_withheld=value.get("completion_rule") == OTHER_PROFILE_RULE,
+                       scenario=(scenario or {}).get("id")):
         raise ValueError("Comparison differs from recomputation")
 
 
@@ -141,17 +157,21 @@ def main():
     parser.add_argument("--summary-only", action="store_true", help="Count per-profile details without listing them")
     parser.add_argument("--bound-withheld", action="store_true",
                         help="Bound withheld actions by known labels for the same ID in other profiles")
+    parser.add_argument("--scenario", choices=[NETSUPPORT_WITHDRAWAL],
+                        help="Apply one controlled withdrawal to the NetSupport comparison")
     args = parser.parse_args()
     if args.verify:
-        if args.group or args.output or args.summary_only or args.bound_withheld:
+        if args.group or args.output or args.summary_only or args.bound_withheld or args.scenario:
             parser.error("--verify uses only the exported record")
         verify(json.loads(args.verify.read_bytes()))
         print("Verified the profile comparison.")
         return
     if not args.group:
         parser.error("--query requires --group")
+    if args.scenario and args.group != "netsupport-identity":
+        parser.error("--scenario requires --group netsupport-identity")
     output = json.dumps(export(args.group, args.query, summary_only=args.summary_only,
-                               bound_withheld=args.bound_withheld), indent=2, sort_keys=True) + "\n"
+                               bound_withheld=args.bound_withheld, scenario=args.scenario), indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(output, encoding="utf-8", newline="\n")
