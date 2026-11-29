@@ -1,0 +1,104 @@
+{
+  "feed": "https://unit42.paloaltonetworks.com/feed/",
+  "retrieved_utc": "2026-11-29T13:17:20.031008+00:00",
+  "sha256": "827b1bcc04f09eceaaa368c4c67426ec754b57147db24eca31220aa3ad45f47a",
+  "protocol_commit": "45cd9fe47f9930cfbb42fe0a392c80a19c1b9170",
+  "selected_guids": [
+    "https://unit42.paloaltonetworks.com/?p=190215",
+    "https://unit42.paloaltonetworks.com/?p=190150",
+    "https://unit42.paloaltonetworks.com/?p=190007",
+    "https://unit42.paloaltonetworks.com/?p=189953"
+  ],
+  "items": [
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=190215",
+      "title": "The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense",
+      "link": "https://unit42.paloaltonetworks.com/ai-threat-horizon/",
+      "published_utc": "2026-11-25T15:00:09+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=190150",
+      "title": "NGINX HTTP/2 Use-After-Free: CVE-2026-123633",
+      "link": "https://unit42.paloaltonetworks.com/cve-2026-123633-nginx-http2-vulnerability/",
+      "published_utc": "2026-11-24T23:00:14+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=190007",
+      "title": "Recent Trends and Tactics of Agentic AI Attacks",
+      "link": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/",
+      "published_utc": "2026-11-24T15:00:19+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189953",
+      "title": "Dialing for Data: Inside the Com’s High-Profile Heists",
+      "link": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/",
+      "published_utc": "2026-11-20T22:00:25+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189918",
+      "title": "Borrowed Code, Real Consequences: What OPTIMJACK Teaches Us",
+      "link": "https://unit42.paloaltonetworks.com/optimjack-supply-chain-attack/",
+      "published_utc": "2026-11-17T20:43:14+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189752",
+      "title": "QUIC and Covert: Novel HTTP/3-Powered RATs Target Southeast Asian Governments",
+      "link": "https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments/",
+      "published_utc": "2026-11-16T23:00:55+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189684",
+      "title": "Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors",
+      "link": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/",
+      "published_utc": "2026-11-12T15:00:31+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189723",
+      "title": "ARTEX and AI-Powered Red Teaming Tools: What Defenders Need to Know",
+      "link": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/",
+      "published_utc": "2026-11-11T23:00:53+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189298",
+      "title": "The XG Files: Falcon C2 Flying Under The (Browser) Radar",
+      "link": "https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/",
+      "published_utc": "2026-11-11T15:00:23+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189049",
+      "title": "Turning Up the Heat: Inside the Attacks on Europe’s Refrigeration Systems",
+      "link": "https://unit42.paloaltonetworks.com/europes-refrigeration-systems-attacks/",
+      "published_utc": "2026-11-06T21:15:09+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189038",
+      "title": "Unit 42 Threat Intelligence Highlights - Nov. 2, 2026",
+      "link": "https://unit42.paloaltonetworks.com/u42-threat-intelligence-highlights-oct-2026/",
+      "published_utc": "2026-11-02T23:00:45+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=188799",
+      "title": "Threat Brief: Critical Vulnerabilities in PHP: CVE-2026-109618, CVE-2026-109619 (Updated November 19)",
+      "link": "https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/",
+      "published_utc": "2026-10-29T18:00:34+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189023",
+      "title": "Unwrapping Retail Peak Season Cyber Threats",
+      "link": "https://unit42.paloaltonetworks.com/unwrapping-retail-cyber-threats/",
+      "published_utc": "2026-10-28T18:00:10+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=188944",
+      "title": "EMudhra Intermediate CA Certificates Compromised",
+      "link": "https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/",
+      "published_utc": "2026-10-22T17:15:32+00:00"
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=188831",
+      "title": "The Current Landscape of OAuth Attacks",
+      "link": "https://unit42.paloaltonetworks.com/current-landscape-oauth-attacks/",
+      "published_utc": "2026-10-22T17:00:25+00:00"
+    }
+  ]
+}
