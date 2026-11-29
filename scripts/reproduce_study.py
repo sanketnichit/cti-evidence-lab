@@ -45,6 +45,8 @@ from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS,
 from examples.profile_coherence_summary import verify_table as verify_profile_table
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
+from examples.attack_flow_coverage import run as run_attack_flow_coverage
+from examples.unit42_holdout import run as run_unit42_holdout
 from scripts.compare_sequence_profiles import GROUPS, NETSUPPORT_WITHDRAWAL, RDP_WITHDRAWAL
 from scripts.compare_sequence_profiles import compare_completion_rules, ordering_replay
 from scripts.compare_sequence_profiles import export as profile_export, verify as verify_profile_export
@@ -251,6 +253,8 @@ def main():
     if ordering_stress != json.loads(ORDERING_STRESS_RESULTS.read_bytes()):
         raise ValueError("Single-profile ordering withdrawals differ from the recorded results")
     write_json(destination / "profile_ordering_stress.json", ordering_stress)
+    write_json(destination / "attack_flow_coverage.json", run_attack_flow_coverage())
+    write_json(destination / "unit42_holdout.json", run_unit42_holdout())
     profile_example = profile_export("netsupport-identity", ["T1562", "T1047", "T1053"])
     verify_profile_export(profile_example)
     write_json(destination / "profile_comparison_example.json", profile_example)
@@ -300,7 +304,8 @@ def main():
                        "profile_comparison_example.json", "ordering_evidence_sensitivity.json",
                        "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json",
                        "profile_mapping_stress.json", "profile_ordering_stress.json", "bounded_profile_example.json",
-                       "recorded_profile_completion_rules.json", *withdrawal_examples]
+                       "recorded_profile_completion_rules.json", "attack_flow_coverage.json", "unit42_holdout.json",
+                       *withdrawal_examples]
     if args.pdf or args.profile_pdf:
         from scripts.build_report_pdf import REPORTS, build
         for version, requested in (("0.1", args.pdf), ("0.2", args.profile_pdf)):

@@ -103,6 +103,7 @@ Run `python -m examples.profile_scaling --output outputs/profile-scaling.json` t
 | `profile_coherence.json`, `profile_uncertainty.json`, `profile_conflicts.json` | Profile-aware witness checks and finite controls |
 | `ordering_evidence_sensitivity.json`, `profile_omission.json`, `shared_source_sensitivity.json` | Sensitivity to ordering evidence and available interpretations |
 | `profile_mapping_stress.json`, `profile_ordering_stress.json`, `recorded_profile_completion_rules.json` | Controlled interventions and mapping-completion rules |
+| `attack_flow_coverage.json`, `unit42_holdout.json` | External field coverage and queries for the scoped publisher holdout |
 | `validation.json` | Suite results, commit, runtime and verification modes |
 | `manifest.json` | SHA-256 for every packaged file except the manifest itself |
 

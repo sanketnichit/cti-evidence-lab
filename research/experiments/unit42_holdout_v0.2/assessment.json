@@ -1,0 +1,47 @@
+{
+  "assessment_status": "EXPLORATORY_SOURCE_READING",
+  "posts": [
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=190215",
+      "sha256": "e42aceb9cb8a588aa0591671a05384cbce4223cee2bcb5586432d37adbc59b30",
+      "status": "NO_SEPARABLE_INCIDENT_ESTABLISHED",
+      "locator": "The Basics Still Matter (But Require A New Approach)",
+      "reason": "Defensive commentary refers to investigations collectively and gives no separable action sequence."
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=190150",
+      "sha256": "74248a3e194a01648bf6a611ede4519cbd3686ba9b1af6484252dd59bacb22d4",
+      "status": "NO_SEPARABLE_INCIDENT_ESTABLISHED",
+      "locator": "Background",
+      "reason": "Vulnerability analysis reports an author-run reproduction rather than a separately observed intrusion."
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=190007",
+      "sha256": "c67cc215a625ebbfc6f9c8d05d01832b49ac50ee0d6ca8c844e339f4fc3ed8e0",
+      "status": "SCOPED_EPISODE_ASSESSED",
+      "locator": "Cloud Platform Abuse, second and third prose paragraphs",
+      "reason": "The report bounds this example to a specific target and describes an unsuccessful action, a later successful action, and discovery after authentication."
+    },
+    {
+      "guid": "https://unit42.paloaltonetworks.com/?p=189953",
+      "sha256": "85937b772135261f7d2a6fe2e209bb42ae1989f64b15503fef10f69572bcd2d1",
+      "status": "INCIDENT_BOUNDARY_UNCERTAIN",
+      "locator": "Latest Insights, Emerging Activity Cluster CL-CRI-1274 (Cinder)",
+      "reason": "A paragraph pair reads like a single episode but is introduced at cluster scope. The record leaves the incident boundary uncertain and does not join the surrounding cluster-level observations."
+    }
+  ],
+  "scoped_case": {
+    "guid": "https://unit42.paloaltonetworks.com/?p=190007",
+    "taxonomy": "Enterprise ATT&CK v12.1 parent",
+    "mappings": {
+      "initial_attempt": ["T1552"],
+      "later_acquisition": ["T1552"],
+      "service_discovery": ["T1526"]
+    },
+    "before": [
+      ["initial_attempt", "later_acquisition"],
+      ["later_acquisition", "service_discovery"]
+    ],
+    "alternative_withholds": "later_acquisition"
+  }
+}

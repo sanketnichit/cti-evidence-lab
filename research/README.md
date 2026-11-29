@@ -15,7 +15,7 @@
 | RDP and account lifecycle | Same-case extension with four actions and explicit unresolved cleanup mapping | [Sequence sensitivity](case_studies/dfir_rdp_sequence_v0.2/README.md) |
 | Domain-controller sequence | Second intrusion chosen by chronological metadata before content review | [Core and extended queries](case_studies/dfir_html_smuggling_v0.1/README.md) |
 | DFIR holdout | Two incident reports selected by publication order | [Case results](experiments/incident_holdout_v0.1/README.md) |
-| Unit 42 holdout | Four posts from a frozen RSS frame | [Protocol](experiments/unit42_holdout_v0.2/PROTOCOL.md) |
+| Unit 42 holdout | Four posts from a frozen RSS frame, with one scoped episode assessed | [Protocol](experiments/unit42_holdout_v0.2/PROTOCOL.md), [results](experiments/unit42_holdout_v0.2/README.md) |
 | CISA extension | Two advisories selected before full text review | [Case results](experiments/cisa_incident_extension_v0.1/README.md) |
 | Five-publisher evaluation | Rank-three reports selected before text review | [Case results](experiments/external_sequence_evaluation_v0.1/README.md) |
 | Microsoft incident reports | First two installments fixed before full-report review | [Prose assessment and coverage](experiments/microsoft_incident_series_v0.1/README.md) |
