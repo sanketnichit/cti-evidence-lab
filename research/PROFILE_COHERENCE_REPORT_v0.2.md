@@ -18,6 +18,8 @@ Conditional tables and event-table semirings already support query evaluation ov
 
 ChronoCTI predicts temporal relations between technique pairs. Attack Flow preserves action identity and supports Boolean operators on input effects. TRACE-CTI records the evidence and validation state of individual technique claims. Each addresses a different unit of analysis from the joint support of two explicitly reported ordering facts and three mappings within one reading. We compare these published contracts and evaluate the representation on identical supplied inputs. Extraction accuracy and analyst performance require separate evaluations. [Closest-system comparison](RELATED_WORK_MATRIX.md#interpretation-coherence)
 
+Kim and Choi study technique co-occurrence across reports and test the sensitivity of that network to corpus and extraction choices. Our interventions instead vary ordering and mapping evidence within aligned readings of an incident. They measure sensitivity of an occurrence-level witness to those choices. [Kim and Choi, 2026](https://doi.org/10.3390/electronics15225254)
+
 ## Witness support and explanation
 
 For each of the two edges and three occurrence-label assignments in a candidate witness, record which profiles contain the fact. Intersect the five profile sets. A profile is in the intersection exactly when it supplies that witness. Union the witness intersections to obtain the supporting profiles for the query. A query can hold in every profile through different witnesses. One shared witness requires a single intersection covering every profile.
@@ -100,3 +102,7 @@ python scripts/compare_sequence_profiles.py --group netsupport-identity \
   --query T1562 T1047 T1053 --output outputs/profile-comparison.json
 python scripts/compare_sequence_profiles.py --verify outputs/profile-comparison.json
 ```
+
+## Use of generative AI
+
+Generative AI tools assisted manuscript drafting and editing, software implementation, and preparation and checking of computational experiments. The recorded interpretations are exploratory. The study reports no independent annotation or analyst outcomes.

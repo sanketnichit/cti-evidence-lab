@@ -6,7 +6,7 @@ CTI Evidence Lab asks whether three ATT&CK techniques form a sequence of connect
 
 [Methods preprint v0.1](https://doi.org/10.5281/zenodo.24533052) · [GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.1) · [Reproduction and data access](docs/REPRODUCIBILITY.md#methods-preprint-v01)
 
-The v0.2 draft asks what happens when several readings of one report are combined. Even a sequence that appears in every reading can depend on a single shared passage. [v0.2 manuscript](research/PROFILE_COHERENCE_REPORT_v0.2.md)
+The v0.2 draft tests what happens when several readings of one report are combined. Pooling creates unsupported witnesses in controlled experiments. The three recorded incident groups show no such witness, and agreement across readings can still depend on a shared passage. [v0.2 manuscript](research/PROFILE_COHERENCE_REPORT_v0.2.md) · [Review brief](research/REVIEW_V0.2.md)
 
 ## Sequence investigator
 

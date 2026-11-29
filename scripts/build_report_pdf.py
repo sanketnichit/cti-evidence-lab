@@ -22,20 +22,21 @@ def manuscript_fonts():
     from reportlab.pdfbase.ttfonts import TTFont
 
     candidates = [
-        (Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts", "arial.ttf", "arialbd.ttf"),
-        (Path("/usr/share/fonts/truetype/dejavu"), "DejaVuSans.ttf", "DejaVuSans-Bold.ttf"),
-        (Path("/System/Library/Fonts/Supplemental"), "Arial.ttf", "Arial Bold.ttf"),
+        (Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts", "arial.ttf", "arialbd.ttf", "consola.ttf"),
+        (Path("/usr/share/fonts/truetype/dejavu"), "DejaVuSans.ttf", "DejaVuSans-Bold.ttf", "DejaVuSansMono.ttf"),
+        (Path("/System/Library/Fonts/Supplemental"), "Arial.ttf", "Arial Bold.ttf", "Courier New.ttf"),
     ]
-    for directory, normal, bold in candidates:
-        if (directory / normal).is_file() and (directory / bold).is_file():
+    for directory, normal, bold, mono in candidates:
+        if all((directory / filename).is_file() for filename in (normal, bold, mono)):
             pdfmetrics.registerFont(TTFont("Manuscript", str(directory / normal)))
             pdfmetrics.registerFont(TTFont("Manuscript-Bold", str(directory / bold)))
+            pdfmetrics.registerFont(TTFont("Manuscript-Mono", str(directory / mono)))
             pdfmetrics.registerFontFamily("Manuscript", normal="Manuscript", bold="Manuscript-Bold")
-            return "Manuscript", "Manuscript-Bold"
-    raise RuntimeError("Install Arial or DejaVu Sans to render the v0.2 manuscript")
+            return "Manuscript", "Manuscript-Bold", "Manuscript-Mono"
+    raise RuntimeError("Install the DejaVu Sans and DejaVu Sans Mono fonts to render the v0.2 manuscript")
 
 
-def inline(text, *, revision="main"):
+def inline(text, *, revision="main", mono="Courier"):
     text = escape(text)
     def link(match):
         label, target = match.groups()
@@ -46,7 +47,7 @@ def inline(text, *, revision="main"):
         return f'<link href="{target}" color="#156276">{label}</link>'
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
-    text = re.sub(r"`([^`]+)`", r'<font name="Courier">\1</font>', text)
+    text = re.sub(r"`([^`]+)`", rf'<font name="{mono}">\1</font>', text)
     return text.replace("×", " x ").replace("—", " - ").replace("–", "-").replace("→", "-&gt;")
 
 
@@ -59,8 +60,8 @@ def build(destination, *, revision="main", version="0.1"):
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Preformatted, KeepTogether
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    markup = partial(inline, revision=revision)
-    normal, bold = manuscript_fonts() if version == "0.2" else ("Helvetica", "Helvetica-Bold")
+    normal, bold, mono = manuscript_fonts() if version == "0.2" else ("Helvetica", "Helvetica-Bold", "Courier")
+    markup = partial(inline, revision=revision, mono=mono)
     styles = getSampleStyleSheet()
     styles.add(ParagraphStyle("ReportBody", fontName=normal, fontSize=10, leading=14, spaceAfter=8, allowWidows=0, allowOrphans=0))
     styles.add(ParagraphStyle("ReportTitle", fontName=bold, fontSize=25, leading=30, textColor=colors.HexColor("#153746"), spaceAfter=15))
@@ -68,7 +69,7 @@ def build(destination, *, revision="main", version="0.1"):
     styles.add(ParagraphStyle("ReportSubheading", parent=styles["ReportHeading"], fontSize=11,
                               leading=15, spaceBefore=9, spaceAfter=5))
     styles.add(ParagraphStyle("Cell", fontName=normal, fontSize=8.4, leading=12, alignment=TA_LEFT))
-    styles.add(ParagraphStyle("CodeBlock", fontName="Courier", fontSize=8 if version == "0.2" else 7,
+    styles.add(ParagraphStyle("CodeBlock", fontName=mono, fontSize=8 if version == "0.2" else 7,
                               leading=11 if version == "0.2" else 10, spaceAfter=10))
     filename, edition, _ = REPORTS[version]
     lines = (ROOT / "research" / filename).read_text(encoding="utf-8").splitlines()
