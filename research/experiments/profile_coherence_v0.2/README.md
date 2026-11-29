@@ -147,6 +147,12 @@ Remove one known singleton mapping from one profile at a time. Hold the vocabula
 
 The last two columns count withdrawal/query pairs. For the NetSupport WMI sequence, withhold the firewall-change mapping in the co-referent interpretation. That profile still contains the two ordering links, so the sequence becomes unresolved. A separate reading still has the firewall-change mapping. Pooling combines it with the two links and preserves the supported verdict. The experiment measures how the open mapping rule and pooling interact under a controlled loss of mapping information. [Counts and worked queries](mapping_stress_results.json)
 
+### Bounding a withdrawn mapping
+
+Repeat each withdrawal with a second completion rule. Restrict the newly withheld action to the union of known labels for the same action ID in the other profiles. Keep the open rule when the other profiles supply no label. A singleton domain remains a possible assignment. It contributes no known fact to the modified profile. All other withheld actions keep their original open domains.
+
+The rule supplied a bound for 90 of 91 withdrawals. Each of those 90 bounds contained the withdrawn label. With these bounds, nine interventions yielded a status promotion. The 664 unsupported-to-unresolved promotions disappeared, and the 10 unresolved-to-supported promotions persisted. The NetSupport WMI example is among the latter. This sensitivity uses labels already in the supplied profiles, and agreement with the withheld label in these cases leaves the validity of the rule on new interpretations open. [Results by group](mapping_stress_results.json)
+
 ### Witness and citation overlap
 
 For each query supported by every profile, the result lists each distinct ordered triple of actions together with the sets of cited paragraphs on each hop. It records the profiles that contain that same action triple and paragraph pattern. This preserves the two hops and the citation groupings of parallel ordering rows. The unit of comparison is the recorded paragraph, so spans from one paragraph count together.

@@ -16,9 +16,10 @@ RESULTS = ROOT / "research/experiments/profile_coherence_v0.2/mapping_stress_res
 def mapping_withdrawals(names, graphs, vocabulary):
     queries = tuple(product(vocabulary, repeat=3))
 
-    def reference(mappings, edges):
+    def reference(mappings, edges, bounds=None):
         known = {query for _, query in enumerate_witnesses(mappings, edges)}
-        open_mappings = {node: labels or vocabulary for node, labels in mappings.items()}
+        bounds = bounds or {}
+        open_mappings = {node: labels or bounds.get(node, vocabulary) for node, labels in mappings.items()}
         possible = {query for _, query in enumerate_witnesses(open_mappings, edges)}
         return classify(queries, known, possible)
 
@@ -29,6 +30,9 @@ def mapping_withdrawals(names, graphs, vocabulary):
     counts = Counter(withdrawals=0, with_promotions=0, with_pooled_only_possible_witness=0)
     promotions = Counter()
     examples = {}
+    coverage = Counter(scenarios_with_a_bound=0, bounds_excluding_original=0)
+    bounded_promotions = Counter()
+    bounded_scenarios = 0
     for index, (mappings, edges) in enumerate(graphs):
         for action, labels in sorted(mappings.items()):
             if len(labels) != 1:
@@ -39,6 +43,17 @@ def mapping_withdrawals(names, graphs, vocabulary):
             expected = original.copy()
             expected[index] = reference(withheld, edges)
             result = compare_uncertainty(modified, vocabulary, expected)
+            observed = set().union(*(other.get(action, set()) for i, (other, _) in enumerate(graphs) if i != index))
+            bounded = result
+            if observed:
+                coverage["scenarios_with_a_bound"] += 1
+                coverage["bounds_excluding_original"] += not labels <= observed
+                domains = [{} for _ in names]
+                domains[index][action] = observed
+                expected[index] = reference(withheld, edges, domains[index])
+                bounded = compare_uncertainty(modified, vocabulary, expected, domains=domains)
+            bounded_scenarios += bool(bounded["promotions"])
+            bounded_promotions.update({status: row["count"] for status, row in bounded["promotions"].items()})
             counts["withdrawals"] += 1
             counts["with_promotions"] += bool(result["promotions"])
             counts["with_pooled_only_possible_witness"] += bool(result["witness_counts"]["possible"]["pooled_only"])
@@ -48,7 +63,12 @@ def mapping_withdrawals(names, graphs, vocabulary):
                     "profile": names[index], "action": action, "original": next(iter(labels)),
                     "query": row["example_query"],
                 })
-    return {"counts": dict(counts), "promotion_instances": dict(promotions), "examples": examples}
+    return {
+        "counts": dict(counts), "promotion_instances": dict(promotions), "examples": examples,
+        "other_profile_bounds": {
+            **coverage, "with_promotions": bounded_scenarios, "promotion_instances": dict(bounded_promotions),
+        },
+    }
 
 
 def evaluate(profiles):

@@ -29,38 +29,47 @@ def classify(queries, known, possible):
     return {query: 2 if query in known else 1 if query in possible else 0 for query in queries}
 
 
-def reference_ranks(profile, queries):
+def reference_ranks(profile, queries, mapping_domains=None):
     mappings, edges = profile
     relations = [dict(relation_id=f"B{i}", source_event=u, target_event=v, relation="BEFORE")
                  for i, (u, v) in enumerate(sorted(edges))]
-    return {query: STATUSES.index(investigate(mappings, relations, query, summary_only=True)["status"])
+    return {query: STATUSES.index(investigate(
+                mappings, relations, query, mapping_domains=mapping_domains, summary_only=True
+            )["status"])
             for query in queries}
 
 
-def compare(profiles, vocabulary, reference=None):
+def compare(profiles, vocabulary, reference=None, *, domains=None):
     queries = tuple(product(vocabulary, repeat=3))
+    domains = [{} for _ in profiles] if domains is None else domains
+    if len(domains) != len(profiles):
+        raise ValueError("Supply one mapping-domain dictionary per profile")
+    completed = []
+    for (mappings, edges), bounds in zip(profiles, domains):
+        if any(node not in mappings or mappings[node] or not labels or not set(labels) <= set(vocabulary)
+               for node, labels in bounds.items()):
+            raise ValueError("Domains must bound withheld actions using nonempty sets of vocabulary labels")
+        completed.append(({node: labels or bounds.get(node, vocabulary) for node, labels in mappings.items()}, edges))
     known_witnesses = witness_masks(profiles)
-    possible_witnesses = witness_masks(profiles, completion_vocabulary=vocabulary)
+    possible_witnesses = witness_masks(completed)
     known_coherent, known_pool = supported_queries(known_witnesses)
     possible_coherent, possible_pool = supported_queries(possible_witnesses)
     coherent = classify(queries, known_coherent, possible_coherent)
     pooled = classify(queries, known_pool, possible_pool)
 
     if reference is None:
-        reference = [reference_ranks(profile, queries) for profile in profiles]
-        for masks, completion in ((known_witnesses, ()), (possible_witnesses, vocabulary)):
-            direct = {(path, query) for mappings, edges in profiles
-                      for path, query in enumerate_witnesses(
-                          {node: labels or completion for node, labels in mappings.items()}, edges)}
+        reference = [reference_ranks(profile, queries, bounds or None) for profile, bounds in zip(profiles, domains)]
+        for masks, graphs in ((known_witnesses, profiles), (possible_witnesses, completed)):
+            direct = {witness for mappings, edges in graphs for witness in enumerate_witnesses(mappings, edges)}
             if direct != {witness for witness, mask in masks.items() if mask}:
                 raise AssertionError("Coherent witnesses differ from direct per-profile enumeration")
     if coherent != {query: max(row[query] for row in reference) for query in queries}:
         raise AssertionError("Coherent answers differ from direct per-profile investigation")
     possible_facts = defaultdict(set)
     pooled_edges = set()
-    for mappings, edges in profiles:
+    for mappings, edges in completed:
         for node, labels in mappings.items():
-            possible_facts[node].update(labels or vocabulary)
+            possible_facts[node].update(labels)
         pooled_edges.update(edges)
     if possible_witnesses.keys() != enumerate_witnesses(possible_facts, pooled_edges):
         raise AssertionError("Pooled possibilities differ from explicit distinct-path enumeration")

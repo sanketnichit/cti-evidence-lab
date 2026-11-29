@@ -72,6 +72,8 @@ Replacing one known mapping in one profile with another parent technique from it
 
 Withholding a known mapping produced at least one pooled status promotion in 17 of 91 interventions. Pooling moved 664 withdrawal/query pairs from unsupported to unresolved and 10 from unresolved to supported. In the NetSupport example, withholding the firewall-change label in the co-referent profile leaves its WMI sequence unresolved. A separate profile supplies the missing label to the pooled graph. These counts depend on the open completion rule and use one mapping withdrawal per intervention. [Withdrawal design and results](experiments/profile_coherence_v0.2/README.md#withholding-one-mapping)
 
+Bounding each newly withheld action by the labels for the same action in the remaining profiles removes all 664 unsupported-to-unresolved promotions in this design. It leaves the 10 unresolved-to-supported promotions. A bound was available in 90 interventions and contained the original label in each. The result distinguishes promotions caused by broad completion from promotions caused by pooling a known fact across interpretations. [Bounded completion experiment](experiments/profile_coherence_v0.2/README.md#bounding-a-withdrawn-mapping)
+
 ## Computational cost and storage
 
 For a single query, the focused evaluator tests the three requested labels on each candidate path and avoids enumerating every label combination. Across five workloads with four labels per mapped action, it matched the exhaustive mask results and was 1.5–3.3 times as fast, with 17–18% of the peak Python allocations. At one label per mapped action, the speed difference was small. These figures are from one Windows machine with CPython 3.12.14 and exclude input construction, file I/O and serialization.

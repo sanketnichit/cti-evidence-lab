@@ -138,6 +138,14 @@
           ]
         }
       },
+      "other_profile_bounds": {
+        "bounds_excluding_original": 0,
+        "promotion_instances": {
+          "UNRESOLVED_MAPPING -> SUPPORTED": 4
+        },
+        "scenarios_with_a_bound": 13,
+        "with_promotions": 3
+      },
       "promotion_instances": {
         "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 81,
         "UNRESOLVED_MAPPING -> SUPPORTED": 4
@@ -368,6 +376,14 @@
             "T1053"
           ]
         }
+      },
+      "other_profile_bounds": {
+        "bounds_excluding_original": 0,
+        "promotion_instances": {
+          "UNRESOLVED_MAPPING -> SUPPORTED": 3
+        },
+        "scenarios_with_a_bound": 65,
+        "with_promotions": 3
       },
       "promotion_instances": {
         "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 581,
@@ -612,6 +628,14 @@
             "T1070"
           ]
         }
+      },
+      "other_profile_bounds": {
+        "bounds_excluding_original": 0,
+        "promotion_instances": {
+          "UNRESOLVED_MAPPING -> SUPPORTED": 3
+        },
+        "scenarios_with_a_bound": 12,
+        "with_promotions": 3
       },
       "promotion_instances": {
         "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 2,
