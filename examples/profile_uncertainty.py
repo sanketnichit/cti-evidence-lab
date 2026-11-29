@@ -33,6 +33,14 @@ def classify(queries, known, possible):
     return {query: 2 if query in known else 1 if query in possible else 0 for query in queries}
 
 
+def enumerated_reference_ranks(mappings, edges, queries, vocabulary, bounds=None):
+    known = {query for _, query in enumerate_witnesses(mappings, edges)}
+    bounds = bounds or {}
+    completed = {node: labels or bounds.get(node, vocabulary) for node, labels in mappings.items()}
+    possible = {query for _, query in enumerate_witnesses(completed, edges)}
+    return classify(queries, known, possible)
+
+
 def reference_ranks(profile, queries, mapping_domains=None):
     mappings, edges = profile
     relations = [dict(relation_id=f"B{i}", source_event=u, target_event=v, relation="BEFORE")

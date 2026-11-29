@@ -5,9 +5,9 @@ from collections import Counter
 from itertools import product
 from pathlib import Path
 
-from examples.profile_coherence import ROOT, compare, enumerate_witnesses, witness_masks
+from examples.profile_coherence import ROOT, compare, witness_masks
 from examples.profile_conflicts import explain
-from examples.profile_uncertainty import classify, compare as compare_uncertainty, labels_for_action
+from examples.profile_uncertainty import compare as compare_uncertainty, enumerated_reference_ranks, labels_for_action
 from scripts.compare_sequence_profiles import GROUPS, comparison_context
 
 RESULTS = ROOT / "research/experiments/profile_coherence_v0.2/mapping_stress_results.json"
@@ -16,14 +16,7 @@ RESULTS = ROOT / "research/experiments/profile_coherence_v0.2/mapping_stress_res
 def mapping_withdrawals(names, graphs, vocabulary):
     queries = tuple(product(vocabulary, repeat=3))
 
-    def reference(mappings, edges, bounds=None):
-        known = {query for _, query in enumerate_witnesses(mappings, edges)}
-        bounds = bounds or {}
-        open_mappings = {node: labels or bounds.get(node, vocabulary) for node, labels in mappings.items()}
-        possible = {query for _, query in enumerate_witnesses(open_mappings, edges)}
-        return classify(queries, known, possible)
-
-    original = [reference(mappings, edges) for mappings, edges in graphs]
+    original = [enumerated_reference_ranks(mappings, edges, queries, vocabulary) for mappings, edges in graphs]
     baseline = compare_uncertainty(graphs, vocabulary, original)
     if baseline["promotions"]:
         raise AssertionError("Expected all baseline query statuses to agree")
@@ -41,7 +34,7 @@ def mapping_withdrawals(names, graphs, vocabulary):
             modified = graphs.copy()
             modified[index] = (withheld, edges)
             expected = original.copy()
-            expected[index] = reference(withheld, edges)
+            expected[index] = enumerated_reference_ranks(withheld, edges, queries, vocabulary)
             result = compare_uncertainty(modified, vocabulary, expected)
             observed = labels_for_action(action, (other for i, (other, _) in enumerate(graphs) if i != index))
             bounded = result
@@ -50,7 +43,7 @@ def mapping_withdrawals(names, graphs, vocabulary):
                 coverage["bounds_excluding_original"] += not labels <= observed
                 domains = [{} for _ in names]
                 domains[index][action] = observed
-                expected[index] = reference(withheld, edges, domains[index])
+                expected[index] = enumerated_reference_ranks(withheld, edges, queries, vocabulary, domains[index])
                 bounded = compare_uncertainty(modified, vocabulary, expected, domains=domains)
             bounded_scenarios += bool(bounded["promotions"])
             bounded_promotions.update({status: row["count"] for status, row in bounded["promotions"].items()})

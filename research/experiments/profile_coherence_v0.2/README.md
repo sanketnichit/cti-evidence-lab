@@ -182,6 +182,24 @@ For each of the 15 initially supported instances, cross every single-profile omi
 
 Of 348 combinations per citation rule, 250 under the first citation rule and 288 under the last citation rule retained support after both separate changes. None of those combinations lost support when the changes were applied together. Every paragraph withdrawal that affected support removed it from all previously supporting profiles for that query. A constructed control with one supporting paragraph per profile produces two joint-only losses, confirming that this pattern is detectable by the procedure. The zero count applies to these recorded profiles and one omission of each type. [Recorded results](shared_source_results.json)
 
+### Withdrawing an ordering row from one profile
+
+For each group, remove one ordering row from a single profile at a time. All mappings, other rows and profiles stay fixed. Evaluate known and possible witnesses under the group's original parent vocabulary and open completion. Parallel relation rows can still supply the same directed edge after one row is removed. The comparison checks coherent statuses against direct enumeration and replays one worked query per promotion type.
+
+| Group | Withdrawals | With a pooled status promotion | Unsupported to unresolved | Unresolved to supported | Unsupported to supported |
+|---|---:|---:|---:|---:|---:|
+| Domain controller | 12 | 6 | 16 | 4 | 0 |
+| RDP | 11 | 4 | 2 | 2 | 0 |
+| NetSupport | 65 | 1 | 0 | 0 | 1 |
+
+The last three columns count withdrawal/query pairs. In NetSupport, remove B14 from the co-referent profile. That profile still supplies the first ordering link, and another profile still supplies B14. Pooling combines them and reports the WMI sequence as supported. Every individual profile lacks a witness, even under open completion. The withdrawal is a controlled change to the recorded graph. [Counts and worked conflicts](ordering_stress_results.json)
+
+```sh
+python -m examples.profile_ordering_stress
+```
+
+Full reproduction checks and includes `profile_ordering_stress.json`.
+
 ## Open mapping uncertainty
 
 Apply the existing open completion rule separately within each profile. An unknown occurrence can take any label in the fixed query vocabulary. Known labels and BEFORE edges stay fixed in that profile. A coherent answer is **supported** if a known witness exists in at least one profile, **unresolved** if only a witness requiring completion exists in at least one, and **unsupported** if neither exists. This is an existential answer over the recorded interpretations.

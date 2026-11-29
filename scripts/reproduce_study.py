@@ -44,6 +44,7 @@ from examples.profile_omission import RESULTS as OMISSION_RESULTS, run as run_pr
 from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS, run as run_shared_source
 from examples.profile_coherence_summary import verify_table as verify_profile_table
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
+from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
 from scripts.compare_sequence_profiles import GROUPS, compare_completion_rules
 from scripts.compare_sequence_profiles import export as profile_export, verify as verify_profile_export
 from scripts.investigate_sequence import certificate as investigation_certificate, load_case as load_investigation_case
@@ -245,6 +246,10 @@ def main():
     if mapping_stress != json.loads(MAPPING_STRESS_RESULTS.read_bytes()):
         raise ValueError("Recorded-profile mapping stress differs from the recorded results")
     write_json(destination / "profile_mapping_stress.json", mapping_stress)
+    ordering_stress = run_ordering_stress()
+    if ordering_stress != json.loads(ORDERING_STRESS_RESULTS.read_bytes()):
+        raise ValueError("Single-profile ordering withdrawals differ from the recorded results")
+    write_json(destination / "profile_ordering_stress.json", ordering_stress)
     profile_example = profile_export("netsupport-identity", ["T1562", "T1047", "T1053"])
     verify_profile_export(profile_example)
     write_json(destination / "profile_comparison_example.json", profile_example)
@@ -285,7 +290,7 @@ def main():
                        "profile_uncertainty.json", "netsupport_identity_sensitivity.json", "profile_conflicts.json",
                        "profile_comparison_example.json", "ordering_evidence_sensitivity.json",
                        "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json",
-                       "profile_mapping_stress.json", "bounded_profile_example.json",
+                       "profile_mapping_stress.json", "profile_ordering_stress.json", "bounded_profile_example.json",
                        "recorded_profile_completion_rules.json"]
     if args.pdf or args.profile_pdf:
         from scripts.build_report_pdf import REPORTS, build

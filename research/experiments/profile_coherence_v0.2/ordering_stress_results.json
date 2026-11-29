@@ -1,0 +1,556 @@
+{
+  "domain-controller": {
+    "baseline": {
+      "coherent": {
+        "NOT_SUPPORTED": 113,
+        "SUPPORTED": 4,
+        "UNRESOLVED_MAPPING": 8
+      },
+      "pooled": {
+        "NOT_SUPPORTED": 113,
+        "SUPPORTED": 4,
+        "UNRESOLVED_MAPPING": 8
+      },
+      "promotions": {},
+      "query_count": 125,
+      "witness_counts": {
+        "known": {
+          "pooled": 4,
+          "pooled_only": 0
+        },
+        "possible": {
+          "pooled": 12,
+          "pooled_only": 0
+        }
+      }
+    },
+    "counts": {
+      "with_pooled_only_known_witness": 3,
+      "with_pooled_only_possible_witness": 3,
+      "with_promotions": 6,
+      "withdrawals": 12
+    },
+    "examples": {
+      "NOT_SUPPORTED -> UNRESOLVED_MAPPING": {
+        "coherent_status": "NOT_SUPPORTED",
+        "incompatible_witnesses": [
+          {
+            "conflict": {
+              "facts": [
+                {
+                  "arguments": [
+                    "execute_beacon",
+                    "run_adfind_batch"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    2
+                  ]
+                },
+                {
+                  "arguments": [
+                    "run_adfind_batch",
+                    "archive_results"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "execute_beacon",
+                    "T1218"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "run_adfind_batch",
+                    "T1059"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "archive_results",
+                    "T1021"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    3
+                  ]
+                }
+              ],
+              "minimum_conflicts": [
+                [
+                  1,
+                  5
+                ]
+              ],
+              "minimum_size": 2
+            },
+            "occurrence_ids": [
+              "execute_beacon",
+              "run_adfind_batch",
+              "archive_results"
+            ],
+            "supporting_profiles": []
+          }
+        ],
+        "pooled_status": "UNRESOLVED_MAPPING",
+        "profile": "archive_mapping_withheld",
+        "query": [
+          "T1218",
+          "T1059",
+          "T1021"
+        ],
+        "removed_relation": "B3"
+      },
+      "UNRESOLVED_MAPPING -> SUPPORTED": {
+        "coherent_status": "UNRESOLVED_MAPPING",
+        "incompatible_witnesses": [
+          {
+            "conflict": {
+              "facts": [
+                {
+                  "arguments": [
+                    "execute_beacon",
+                    "run_adfind_batch"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "run_adfind_batch",
+                    "archive_results"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "execute_beacon",
+                    "T1218"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "run_adfind_batch",
+                    "T1059"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "archive_results",
+                    "T1560"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    2
+                  ]
+                }
+              ],
+              "minimum_conflicts": [
+                [
+                  1,
+                  5
+                ]
+              ],
+              "minimum_size": 2
+            },
+            "occurrence_ids": [
+              "execute_beacon",
+              "run_adfind_batch",
+              "archive_results"
+            ],
+            "supporting_profiles": []
+          }
+        ],
+        "pooled_status": "SUPPORTED",
+        "profile": "extended_script_sequence",
+        "query": [
+          "T1218",
+          "T1059",
+          "T1560"
+        ],
+        "removed_relation": "B3"
+      }
+    },
+    "promotion_instances": {
+      "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 16,
+      "UNRESOLVED_MAPPING -> SUPPORTED": 4
+    }
+  },
+  "netsupport-identity": {
+    "baseline": {
+      "coherent": {
+        "NOT_SUPPORTED": 2460,
+        "SUPPORTED": 8,
+        "UNRESOLVED_MAPPING": 907
+      },
+      "pooled": {
+        "NOT_SUPPORTED": 2460,
+        "SUPPORTED": 8,
+        "UNRESOLVED_MAPPING": 907
+      },
+      "promotions": {},
+      "query_count": 3375,
+      "witness_counts": {
+        "known": {
+          "pooled": 8,
+          "pooled_only": 0
+        },
+        "possible": {
+          "pooled": 1013,
+          "pooled_only": 0
+        }
+      }
+    },
+    "counts": {
+      "with_pooled_only_known_witness": 1,
+      "with_pooled_only_possible_witness": 3,
+      "with_promotions": 1,
+      "withdrawals": 65
+    },
+    "examples": {
+      "NOT_SUPPORTED -> SUPPORTED": {
+        "coherent_status": "NOT_SUPPORTED",
+        "incompatible_witnesses": [
+          {
+            "conflict": {
+              "facts": [
+                {
+                  "arguments": [
+                    "firewall_change",
+                    "payload_run"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "payload_run",
+                    "persistence_task"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "arguments": [
+                    "firewall_change",
+                    "T1562"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "payload_run",
+                    "T1047"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "persistence_task",
+                    "T1053"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "minimum_conflicts": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "minimum_size": 2
+            },
+            "occurrence_ids": [
+              "firewall_change",
+              "payload_run",
+              "persistence_task"
+            ],
+            "supporting_profiles": []
+          }
+        ],
+        "pooled_status": "SUPPORTED",
+        "profile": "co_referent_execution",
+        "query": [
+          "T1562",
+          "T1047",
+          "T1053"
+        ],
+        "removed_relation": "B14"
+      }
+    },
+    "promotion_instances": {
+      "NOT_SUPPORTED -> SUPPORTED": 1
+    }
+  },
+  "rdp": {
+    "baseline": {
+      "coherent": {
+        "NOT_SUPPORTED": 3,
+        "SUPPORTED": 3,
+        "UNRESOLVED_MAPPING": 2
+      },
+      "pooled": {
+        "NOT_SUPPORTED": 3,
+        "SUPPORTED": 3,
+        "UNRESOLVED_MAPPING": 2
+      },
+      "promotions": {},
+      "query_count": 8,
+      "witness_counts": {
+        "known": {
+          "pooled": 3,
+          "pooled_only": 0
+        },
+        "possible": {
+          "pooled": 8,
+          "pooled_only": 0
+        }
+      }
+    },
+    "counts": {
+      "with_pooled_only_known_witness": 2,
+      "with_pooled_only_possible_witness": 4,
+      "with_promotions": 4,
+      "withdrawals": 11
+    },
+    "examples": {
+      "NOT_SUPPORTED -> UNRESOLVED_MAPPING": {
+        "coherent_status": "NOT_SUPPORTED",
+        "incompatible_witnesses": [
+          {
+            "conflict": {
+              "facts": [
+                {
+                  "arguments": [
+                    "account_removal_1",
+                    "rdp_attempt_2"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "rdp_attempt_2",
+                    "account_removal_2"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "account_removal_1",
+                    "T1070"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "arguments": [
+                    "rdp_attempt_2",
+                    "T1021"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "account_removal_2",
+                    "T1021"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1
+                  ]
+                }
+              ],
+              "minimum_conflicts": [
+                [
+                  1,
+                  5
+                ]
+              ],
+              "minimum_size": 2
+            },
+            "occurrence_ids": [
+              "account_removal_1",
+              "rdp_attempt_2",
+              "account_removal_2"
+            ],
+            "supporting_profiles": []
+          }
+        ],
+        "pooled_status": "UNRESOLVED_MAPPING",
+        "profile": "unresolved_cleanup",
+        "query": [
+          "T1070",
+          "T1021",
+          "T1021"
+        ],
+        "removed_relation": "first_removal_to_second_attempt"
+      },
+      "UNRESOLVED_MAPPING -> SUPPORTED": {
+        "coherent_status": "UNRESOLVED_MAPPING",
+        "incompatible_witnesses": [
+          {
+            "conflict": {
+              "facts": [
+                {
+                  "arguments": [
+                    "rdp_attempt_1",
+                    "rdp_attempt_2"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    1
+                  ]
+                },
+                {
+                  "arguments": [
+                    "rdp_attempt_2",
+                    "account_removal_2"
+                  ],
+                  "kind": "before",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "rdp_attempt_1",
+                    "T1021"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "rdp_attempt_2",
+                    "T1021"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "arguments": [
+                    "account_removal_2",
+                    "T1070"
+                  ],
+                  "kind": "label",
+                  "profiles": [
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              ],
+              "minimum_conflicts": [
+                [
+                  1,
+                  5
+                ]
+              ],
+              "minimum_size": 2
+            },
+            "occurrence_ids": [
+              "rdp_attempt_1",
+              "rdp_attempt_2",
+              "account_removal_2"
+            ],
+            "supporting_profiles": []
+          }
+        ],
+        "pooled_status": "SUPPORTED",
+        "profile": "proposed_cleanup_full_edges",
+        "query": [
+          "T1021",
+          "T1021",
+          "T1070"
+        ],
+        "removed_relation": "attempt_order"
+      }
+    },
+    "promotion_instances": {
+      "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 2,
+      "UNRESOLVED_MAPPING -> SUPPORTED": 2
+    }
+  }
+}
