@@ -2,7 +2,10 @@
 import argparse
 import json
 from collections import Counter
+from functools import reduce
 from itertools import combinations, combinations_with_replacement
+from math import comb, factorial, prod
+from operator import and_
 from pathlib import Path
 
 from examples.profile_coherence import ROOT, finite_profiles, witness_masks
@@ -101,8 +104,43 @@ def omit_one_controls():
     return controls
 
 
+def support_pattern_counts():
+    """Enumerate possible nonempty support sets for the five ordered witness facts."""
+    fact_count = 5
+    results = {}
+    for profile_count in range(2, 6):
+        counts = Counter()
+        compatible = 0
+        full_mask = (1 << profile_count) - 1
+        for masks in combinations_with_replacement(range(1, full_mask + 1), fact_count):
+            # Fact labels affect multiplicity, while consistency is invariant to their order.
+            weight = factorial(fact_count) // prod(factorial(n) for n in Counter(masks).values())
+            if reduce(and_, masks):
+                compatible += weight
+                continue
+            size = next(size for size in range(2, min(fact_count, profile_count) + 1)
+                        if any(reduce(and_, subset) == 0 for subset in combinations(masks, size)))
+            counts[str(size)] += weight
+        # Inclusion-exclusion over profiles that contain every fact gives an independent total.
+        expected = sum((-1) ** (n + 1) * comb(profile_count, n) * (2 ** (profile_count - n)) ** fact_count
+                       for n in range(1, profile_count + 1))
+        total = full_mask ** fact_count
+        if compatible != expected or compatible + sum(counts.values()) != total:
+            raise AssertionError("Support pattern counts disagree with the independent total")
+        results[str(profile_count)] = {
+            "ordered_patterns": total,
+            "compatible_patterns": compatible,
+            "incompatible_patterns_by_minimum_size": dict(counts),
+            "incompatible_patterns_accepted_by_pairwise_check": sum(
+                count for size, count in counts.items() if size != "2"
+            ),
+        }
+    return results
+
+
 def run():
-    return {"finite_minimum_size_counts": finite_check(), "omit_one_controls": omit_one_controls()}
+    return {"finite_minimum_size_counts": finite_check(), "omit_one_controls": omit_one_controls(),
+            "support_patterns": support_pattern_counts()}
 
 
 def main():

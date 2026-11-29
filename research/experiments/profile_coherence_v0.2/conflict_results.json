@@ -225,5 +225,45 @@
       ],
       "minimum_size": 5
     }
+  },
+  "support_patterns": {
+    "2": {
+      "compatible_patterns": 63,
+      "incompatible_patterns_accepted_by_pairwise_check": 0,
+      "incompatible_patterns_by_minimum_size": {
+        "2": 180
+      },
+      "ordered_patterns": 243
+    },
+    "3": {
+      "compatible_patterns": 2977,
+      "incompatible_patterns_accepted_by_pairwise_check": 390,
+      "incompatible_patterns_by_minimum_size": {
+        "2": 13440,
+        "3": 390
+      },
+      "ordered_patterns": 16807
+    },
+    "4": {
+      "compatible_patterns": 125055,
+      "incompatible_patterns_accepted_by_pairwise_check": 42780,
+      "incompatible_patterns_by_minimum_size": {
+        "2": 591540,
+        "3": 42420,
+        "4": 360
+      },
+      "ordered_patterns": 759375
+    },
+    "5": {
+      "compatible_patterns": 4925281,
+      "incompatible_patterns_accepted_by_pairwise_check": 2878110,
+      "incompatible_patterns_by_minimum_size": {
+        "2": 20825760,
+        "3": 2827590,
+        "4": 50400,
+        "5": 120
+      },
+      "ordered_patterns": 28629151
+    }
   }
 }

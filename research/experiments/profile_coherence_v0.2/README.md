@@ -214,6 +214,23 @@ All three instances requiring three facts came from controlled changes to the RD
 
 Select **Repeated RDP attempts** and expand **Replay the RDP three-fact conflict** in the offline investigator. The panel shows the unresolved answer within one profile, the supported answer after pooling and the three incompatible facts. The download identifies the withdrawn row and can be checked with the same `--verify` command as the NetSupport replay. Full reproduction includes `rdp_ordering_withdrawal.json`.
 
+### Exhaustive check of pairwise compatibility
+
+Fix one candidate witness with three actions, two directed ordering edges and three labels. For two through five labeled profiles, give each of the five distinct facts every nonempty set of supporting profiles. Each pattern can be realized on the fixed acyclic chain by including the specified facts in each profile. The design allows identical profiles and includes every assignment of support sets to fact positions. Enumeration groups permutations of the same sets and weights each group by its number of ordered assignments. Inclusion-exclusion independently checks the count of patterns with at least one supporting profile.
+
+| Profiles | Ordered patterns | Minimum of 2 facts | Minimum of 3 | Minimum of 4 | Minimum of 5 | Incompatible patterns that pass every pairwise check |
+|---|---:|---:|---:|---:|---:|---:|
+| 2 | 243 | 180 | 0 | 0 | 0 | 0 |
+| 3 | 16,807 | 13,440 | 390 | 0 | 0 | 390 |
+| 4 | 759,375 | 591,540 | 42,420 | 360 | 0 | 42,780 |
+| 5 | 28,629,151 | 20,825,760 | 2,827,590 | 50,400 | 120 | 2,878,110 |
+
+Each minimum column counts patterns with no common supporting profile. A pairwise check misses precisely those whose minimum is three or larger. These counts are for the specified finite assignment space. The study uses no probability distribution over real investigator interpretations. [Exact counts](conflict_results.json)
+
+```sh
+python -m examples.profile_conflicts
+```
+
 In the offline investigator, select **NetSupport intrusion** and expand **Replay the NetSupport B14 withdrawal** under **Compare interpretations**. The replay shows the unsupported individual-profile answer, the supported pooled answer and the two links that cannot coexist in one profile. Download the withdrawal record and pass it to `python scripts/compare_sequence_profiles.py --verify`. The verifier rebuilds the named withdrawal from the recorded profiles. Full reproduction packages the same record as `netsupport_ordering_withdrawal.json`.
 
 ## Open mapping uncertainty

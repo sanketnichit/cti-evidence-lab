@@ -80,6 +80,8 @@ Applying the same bounds to the originally withheld mappings makes two RDP and e
 
 Across the controlled mapping substitutions and ordering withdrawals, three pooled-only known witness instances require a three-fact explanation. All three arise from the RDP profiles. In the ordering case, each pair drawn from the two required edges and the cleanup label occurs in some profile. Their joint intersection is empty. Thus a pairwise check would accept this witness under the controlled withdrawal. [Conflict sizes and worked examples](experiments/profile_coherence_v0.2/README.md#minimum-conflicts-in-controlled-changes)
 
+An exhaustive assignment of nonempty profile support sets to the five facts finds 390 incompatible patterns that pass every pairwise check with three profiles, 42,780 with four profiles and 2,878,110 with five. All incompatible two-profile patterns have a two-fact conflict. These are counts over a fixed synthetic witness with labeled profiles and unrestricted fact memberships. [Enumeration and independent total check](experiments/profile_coherence_v0.2/README.md#exhaustive-check-of-pairwise-compatibility)
+
 ## Computational cost and storage
 
 For a single query, the focused evaluator tests the three requested labels on each candidate path and avoids enumerating every label combination. Across five workloads with four labels per mapped action, it matched the exhaustive mask results and was 1.5–3.3 times as fast, with 17–18% of the peak Python allocations. At one label per mapped action, the speed difference was small. These figures are from one Windows machine with CPython 3.12.14 and exclude input construction, file I/O and serialization.
