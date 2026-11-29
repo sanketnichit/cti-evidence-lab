@@ -56,10 +56,10 @@ def build(output, reviewer):
     return path
 
 
-def rows(directory, name):
+def rows(directory, name, *, forms=FORMS):
     with (directory / name).open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        if reader.fieldnames != FORMS[name]:
+        if reader.fieldnames != forms[name]:
             raise ValueError(f"Unexpected headers in {name}")
         result = list(reader)
     if any(None in row or any(cell is None for cell in row.values()) for row in result):
