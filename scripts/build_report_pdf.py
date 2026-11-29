@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 from functools import partial
 from html import escape
@@ -9,6 +10,29 @@ from pathlib import Path
 from posixpath import normpath
 
 ROOT = Path(__file__).resolve().parents[1]
+REPORTS = {
+    "0.1": ("FEASIBILITY_REPORT_v0.1.md", "Methods preprint v0.1", "CTI_Evidence_Lab_Report.pdf"),
+    "0.2": ("PROFILE_COHERENCE_REPORT_v0.2.md", "Interpretation coherence v0.2 draft",
+            "CTI_Evidence_Lab_v0.2_Draft.pdf"),
+}
+
+
+def manuscript_fonts():
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+
+    candidates = [
+        (Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts", "arial.ttf", "arialbd.ttf"),
+        (Path("/usr/share/fonts/truetype/dejavu"), "DejaVuSans.ttf", "DejaVuSans-Bold.ttf"),
+        (Path("/System/Library/Fonts/Supplemental"), "Arial.ttf", "Arial Bold.ttf"),
+    ]
+    for directory, normal, bold in candidates:
+        if (directory / normal).is_file() and (directory / bold).is_file():
+            pdfmetrics.registerFont(TTFont("Manuscript", str(directory / normal)))
+            pdfmetrics.registerFont(TTFont("Manuscript-Bold", str(directory / bold)))
+            pdfmetrics.registerFontFamily("Manuscript", normal="Manuscript", bold="Manuscript-Bold")
+            return "Manuscript", "Manuscript-Bold"
+    raise RuntimeError("Install Arial or DejaVu Sans to render the v0.2 manuscript")
 
 
 def inline(text, *, revision="main"):
@@ -26,27 +50,33 @@ def inline(text, *, revision="main"):
     return text.replace("×", " x ").replace("—", " - ").replace("–", "-").replace("→", "-&gt;")
 
 
-def build(destination, *, revision="main"):
+def build(destination, *, revision="main", version="0.1"):
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_LEFT
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
     from reportlab.lib.pagesizes import A4
+    from reportlab.pdfgen.canvas import Canvas
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Preformatted, KeepTogether
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     markup = partial(inline, revision=revision)
+    normal, bold = manuscript_fonts() if version == "0.2" else ("Helvetica", "Helvetica-Bold")
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle("ReportBody", fontName="Helvetica", fontSize=10, leading=14, spaceAfter=8, allowWidows=0, allowOrphans=0))
-    styles.add(ParagraphStyle("ReportTitle", fontName="Helvetica-Bold", fontSize=25, leading=30, textColor=colors.HexColor("#153746"), spaceAfter=15))
-    styles.add(ParagraphStyle("ReportHeading", fontName="Helvetica-Bold", fontSize=14, leading=19, spaceBefore=15, spaceAfter=9, keepWithNext=True))
-    styles.add(ParagraphStyle("Cell", fontName="Helvetica", fontSize=8.4, leading=12, alignment=TA_LEFT))
-    styles.add(ParagraphStyle("CodeBlock", fontName="Courier", fontSize=7, leading=10, spaceAfter=10))
-    lines = (ROOT / "research/FEASIBILITY_REPORT_v0.1.md").read_text(encoding="utf-8").splitlines()
+    styles.add(ParagraphStyle("ReportBody", fontName=normal, fontSize=10, leading=14, spaceAfter=8, allowWidows=0, allowOrphans=0))
+    styles.add(ParagraphStyle("ReportTitle", fontName=bold, fontSize=25, leading=30, textColor=colors.HexColor("#153746"), spaceAfter=15))
+    styles.add(ParagraphStyle("ReportHeading", fontName=bold, fontSize=14, leading=19, spaceBefore=15, spaceAfter=9, keepWithNext=True))
+    styles.add(ParagraphStyle("ReportSubheading", parent=styles["ReportHeading"], fontSize=11,
+                              leading=15, spaceBefore=9, spaceAfter=5))
+    styles.add(ParagraphStyle("Cell", fontName=normal, fontSize=8.4, leading=12, alignment=TA_LEFT))
+    styles.add(ParagraphStyle("CodeBlock", fontName="Courier", fontSize=8 if version == "0.2" else 7,
+                              leading=11 if version == "0.2" else 10, spaceAfter=10))
+    filename, edition, _ = REPORTS[version]
+    lines = (ROOT / "research" / filename).read_text(encoding="utf-8").splitlines()
     story = []
     i = 0
     while i < len(lines):
         line = lines[i]
-        if not line.strip():
+        if not line.strip() or line.startswith("<!--"):
             i += 1
             continue
         if line.startswith("![") and "sequence_counterexample.svg" in line:
@@ -98,7 +128,8 @@ def build(destination, *, revision="main"):
         elif line.startswith("# "):
             story.append(Paragraph(markup(line[2:]), styles["ReportTitle"]))
         elif line.startswith(("## ", "### ")):
-            story.append(Paragraph(markup(line.lstrip("# ")), styles["ReportHeading"]))
+            style = "ReportSubheading" if version == "0.2" and line.startswith("### ") else "ReportHeading"
+            story.append(Paragraph(markup(line.lstrip("# ")), styles[style]))
         else:
             story.append(Paragraph(markup(line), styles["ReportBody"]))
         i += 1
@@ -106,22 +137,27 @@ def build(destination, *, revision="main"):
         canvas.saveState()
         canvas.setStrokeColor(colors.HexColor("#d6dde0"))
         canvas.line(50, 43, A4[0] - 50, 43)
-        canvas.setFont("Helvetica", 8)
+        canvas.setFont(normal, 8)
         canvas.setFillColor(colors.HexColor("#50616b"))
-        label = "CTI Evidence Lab | Methods preprint v0.1"
+        label = f"CTI Evidence Lab | {edition}"
         if revision != "main":
             label += f" | Artifact {revision[:12]}"
         canvas.drawString(50, 30, label)
         canvas.drawRightString(A4[0] - 50, 30, str(doc.page))
         canvas.restoreState()
     doc = SimpleDocTemplate(str(destination), pagesize=A4, rightMargin=50, leftMargin=50,
-                            topMargin=47, bottomMargin=58, title="When technique graphs lose incident sequence evidence",
+                            topMargin=47, bottomMargin=58, title=lines[0].removeprefix("# "),
                             author="Sanket Nichit")
-    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    canvasmaker = partial(Canvas, initialFontName=normal) if version == "0.2" else Canvas
+    doc.build(story, onFirstPage=footer, onLaterPages=footer, canvasmaker=canvasmaker)
     return destination
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "outputs/submission/CTI_Evidence_Lab_Report.pdf")
-    print("Report written:", build(parser.parse_args().output).name)
+    parser.add_argument("--version", choices=REPORTS, default="0.1")
+    parser.add_argument("--revision", default="main", help="Commit or branch for links and artifact footer")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    destination = args.output or ROOT / "outputs/submission" / REPORTS[args.version][2]
+    print("Report written:", build(destination, version=args.version, revision=args.revision).name)

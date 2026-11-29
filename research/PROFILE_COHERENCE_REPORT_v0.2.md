@@ -80,6 +80,7 @@ The chronological holdout has an answer-free review instrument and a predefined 
 
 ```sh
 python scripts/reproduce_study.py
-python scripts/compare_sequence_profiles.py --group netsupport-identity --query T1562 T1047 T1053 --output outputs/profile-comparison.json
+python scripts/compare_sequence_profiles.py --group netsupport-identity \
+  --query T1562 T1047 T1053 --output outputs/profile-comparison.json
 python scripts/compare_sequence_profiles.py --verify outputs/profile-comparison.json
 ```
