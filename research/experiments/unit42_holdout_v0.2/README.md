@@ -18,3 +18,5 @@ Across eight ordered queries in the primary reading, distinct technique pairs mi
 ```sh
 python -m examples.unit42_holdout
 ```
+
+Two reviewers subsequently completed the four-post packet separately. They agreed on coverage for two of three eligible posts. On the one post both found assessable, their aligned graphs shared three action sequences and zero fully mapped witnesses. The manuscript reports the aggregate results and the limits of the alignment. [Review results](../../PROFILE_COHERENCE_REPORT_v0.2.md#separately-completed-unit-42-source-reviews)
