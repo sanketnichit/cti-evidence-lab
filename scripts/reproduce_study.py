@@ -44,6 +44,7 @@ from examples.profile_omission import RESULTS as OMISSION_RESULTS, run as run_pr
 from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS, run as run_shared_source
 from examples.profile_coherence_summary import verify_table as verify_profile_table
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
+from scripts.compare_sequence_profiles import GROUPS, compare_completion_rules
 from scripts.compare_sequence_profiles import export as profile_export, verify as verify_profile_export
 from scripts.investigate_sequence import certificate as investigation_certificate, load_case as load_investigation_case
 from scripts.evaluate_incident_holdout import DIRECTORY as HOLDOUT, run as run_holdout
@@ -247,6 +248,12 @@ def main():
     profile_example = profile_export("netsupport-identity", ["T1562", "T1047", "T1053"])
     verify_profile_export(profile_example)
     write_json(destination / "profile_comparison_example.json", profile_example)
+    bounded_example = profile_export("rdp", ["T1021", "T1021", "T1021"], summary_only=True, bound_withheld=True)
+    verify_profile_export(bounded_example)
+    write_json(destination / "bounded_profile_example.json", bounded_example)
+    write_json(destination / "recorded_profile_completion_rules.json", {
+        group: compare_completion_rules(group) for group in GROUPS
+    })
     bounds = json.loads((ROOT / "research/experiments/bounded_mapping_v0.1/archive_bound_assumption.json").read_text(encoding="utf-8"))
     write_json(destination / "bounded_mapping_assumption_example.json", investigation_certificate(
         "domain-controller", load_investigation_case("domain-controller"), "archive_mapping_withheld",
@@ -278,7 +285,8 @@ def main():
                        "profile_uncertainty.json", "netsupport_identity_sensitivity.json", "profile_conflicts.json",
                        "profile_comparison_example.json", "ordering_evidence_sensitivity.json",
                        "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json",
-                       "profile_mapping_stress.json"]
+                       "profile_mapping_stress.json", "bounded_profile_example.json",
+                       "recorded_profile_completion_rules.json"]
     if args.pdf or args.profile_pdf:
         from scripts.build_report_pdf import REPORTS, build
         for version, requested in (("0.1", args.pdf), ("0.2", args.profile_pdf)):

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from examples.profile_coherence import ROOT, compare, enumerate_witnesses, witness_masks
 from examples.profile_conflicts import explain
-from examples.profile_uncertainty import classify, compare as compare_uncertainty
+from examples.profile_uncertainty import classify, compare as compare_uncertainty, labels_for_action
 from scripts.compare_sequence_profiles import GROUPS, comparison_context
 
 RESULTS = ROOT / "research/experiments/profile_coherence_v0.2/mapping_stress_results.json"
@@ -43,7 +43,7 @@ def mapping_withdrawals(names, graphs, vocabulary):
             expected = original.copy()
             expected[index] = reference(withheld, edges)
             result = compare_uncertainty(modified, vocabulary, expected)
-            observed = set().union(*(other.get(action, set()) for i, (other, _) in enumerate(graphs) if i != index))
+            observed = labels_for_action(action, (other for i, (other, _) in enumerate(graphs) if i != index))
             bounded = result
             if observed:
                 coverage["scenarios_with_a_bound"] += 1

@@ -153,6 +153,21 @@ Repeat each withdrawal with a second completion rule. Restrict the newly withhel
 
 The rule supplied a bound for 90 of 91 withdrawals. Each of those 90 bounds contained the withdrawn label. With these bounds, nine interventions yielded a status promotion. The 664 unsupported-to-unresolved promotions disappeared, and the 10 unresolved-to-supported promotions persisted. The NetSupport WMI example is among the latter. This sensitivity uses labels already in the supplied profiles, and agreement with the withheld label in these cases leaves the validity of the rule on new interpretations open. [Results by group](mapping_stress_results.json)
 
+### Applying the rule to the recorded withheld mappings
+
+The comparison command can apply the same rule to every withheld mapping for which another profile records a label for the same action ID. The RDP bounds cover two cleanup actions. The domain-controller bound covers one archiving action. The NetSupport profiles provide no such additional labels.
+
+Under these bounds, two RDP queries and eight domain-controller queries move from unresolved to unsupported at group level. All 15 supported queries across the three groups remain supported. The bounded and open evaluations each show zero pooled status promotions on the recorded profiles. Singleton bounds restrict which candidates remain possible without supplying a known mapping in the affected profile.
+
+```sh
+python scripts/compare_sequence_profiles.py --group rdp \
+  --query T1021 T1021 T1021 --bound-withheld --summary-only \
+  --output outputs/rdp-bounded-comparison.json
+python scripts/compare_sequence_profiles.py --verify outputs/rdp-bounded-comparison.json
+```
+
+The export records the completion rule and each inferred domain. The verifier derives them again from the recorded profiles. Full reproduction includes the worked export and group-level open and bounded results.
+
 ### Witness and citation overlap
 
 For each query supported by every profile, the result lists each distinct ordered triple of actions together with the sets of cited paragraphs on each hop. It records the profiles that contain that same action triple and paragraph pattern. This preserves the two hops and the citation groupings of parallel ordering rows. The unit of comparison is the recorded paragraph, so spans from one paragraph count together.

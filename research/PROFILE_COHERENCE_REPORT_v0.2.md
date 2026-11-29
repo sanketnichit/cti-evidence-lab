@@ -74,6 +74,8 @@ Withholding a known mapping produced at least one pooled status promotion in 17 
 
 Bounding each newly withheld action by the labels for the same action in the remaining profiles removes all 664 unsupported-to-unresolved promotions in this design. It leaves the 10 unresolved-to-supported promotions. A bound was available in 90 interventions and contained the original label in each. The result distinguishes promotions caused by broad completion from promotions caused by pooling a known fact across interpretations. [Bounded completion experiment](experiments/profile_coherence_v0.2/README.md#bounding-a-withdrawn-mapping)
 
+Applying the same bounds to the originally withheld mappings makes two RDP and eight domain-controller queries unsupported under the stated assumptions. They were unresolved under open completion. The 15 supported queries keep their status. Neither rule yields a pooled status promotion in the recorded profiles. The verified RDP export records the labels used as bounds and the candidates excluded by them. [Recorded-profile application](experiments/profile_coherence_v0.2/README.md#applying-the-rule-to-the-recorded-withheld-mappings)
+
 ## Computational cost and storage
 
 For a single query, the focused evaluator tests the three requested labels on each candidate path and avoids enumerating every label combination. Across five workloads with four labels per mapped action, it matched the exhaustive mask results and was 1.5–3.3 times as fast, with 17–18% of the peak Python allocations. At one label per mapped action, the speed difference was small. These figures are from one Windows machine with CPython 3.12.14 and exclude input construction, file I/O and serialization.

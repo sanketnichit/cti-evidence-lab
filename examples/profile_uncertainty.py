@@ -14,6 +14,10 @@ RESULTS = ROOT / "research/experiments/profile_coherence_v0.2/uncertainty_result
 STATUSES = ("NOT_SUPPORTED", "UNRESOLVED_MAPPING", "SUPPORTED")
 
 
+def labels_for_action(action, mappings):
+    return set().union(*(profile.get(action, set()) for profile in mappings))
+
+
 def supported_queries(witnesses):
     """Distinguish witnesses drawn from one profile and from the pooled facts."""
     coherent = set()

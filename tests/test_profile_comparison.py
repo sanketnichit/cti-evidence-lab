@@ -10,6 +10,18 @@ def before(identifier, u, v):
 
 
 class ProfileComparisonTests(unittest.TestCase):
+    def test_bounded_export_recomputes_domains_and_excludes_open_witnesses(self):
+        query = ("T1021", "T1021", "T1021")
+        opened = export("rdp", query)
+        bounded = export("rdp", query, summary_only=True, bound_withheld=True)
+        verify(json.loads(json.dumps(bounded)))
+        self.assertEqual(opened["answer"]["best_profile_status"], "UNRESOLVED_MAPPING")
+        self.assertEqual(bounded["answer"]["best_profile_status"], "NOT_SUPPORTED")
+        self.assertEqual(bounded["answer"]["pooled_witnesses"]["possible"], [])
+        bounded["profile_mapping_domains"]["unresolved_cleanup"]["account_removal_1"] = ["T1021"]
+        with self.assertRaises(ValueError):
+            verify(bounded)
+
     def test_focused_masks_keep_witness_identity_under_completion_and_union_cycles(self):
         query = ("A", "A", "B")
         profiles = (
