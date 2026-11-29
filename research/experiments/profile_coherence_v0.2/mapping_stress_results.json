@@ -110,6 +110,39 @@
         "replacement": "T1021"
       }
     },
+    "mapping_withdrawals": {
+      "counts": {
+        "with_pooled_only_possible_witness": 5,
+        "with_promotions": 5,
+        "withdrawals": 14
+      },
+      "examples": {
+        "NOT_SUPPORTED -> UNRESOLVED_MAPPING": {
+          "action": "execute_beacon",
+          "original": "T1218",
+          "profile": "core_transfer_execution",
+          "query": [
+            "T1021",
+            "T1059",
+            "T1021"
+          ]
+        },
+        "UNRESOLVED_MAPPING -> SUPPORTED": {
+          "action": "execute_beacon",
+          "original": "T1218",
+          "profile": "extended_script_sequence",
+          "query": [
+            "T1218",
+            "T1059",
+            "T1560"
+          ]
+        }
+      },
+      "promotion_instances": {
+        "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 81,
+        "UNRESOLVED_MAPPING -> SUPPORTED": 4
+      }
+    },
     "profiles": [
       "core_transfer_execution",
       "extended_script_sequence",
@@ -306,6 +339,39 @@
           "T1053"
         ],
         "replacement": "T1570"
+      }
+    },
+    "mapping_withdrawals": {
+      "counts": {
+        "with_pooled_only_possible_witness": 8,
+        "with_promotions": 8,
+        "withdrawals": 65
+      },
+      "examples": {
+        "NOT_SUPPORTED -> UNRESOLVED_MAPPING": {
+          "action": "payload_run",
+          "original": "T1047",
+          "profile": "recorded",
+          "query": [
+            "T1003",
+            "T1562",
+            "T1003"
+          ]
+        },
+        "UNRESOLVED_MAPPING -> SUPPORTED": {
+          "action": "firewall_change",
+          "original": "T1562",
+          "profile": "co_referent_execution",
+          "query": [
+            "T1562",
+            "T1047",
+            "T1053"
+          ]
+        }
+      },
+      "promotion_instances": {
+        "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 581,
+        "UNRESOLVED_MAPPING -> SUPPORTED": 3
       }
     },
     "profiles": [
@@ -517,6 +583,39 @@
           "T1070"
         ],
         "replacement": "T1070"
+      }
+    },
+    "mapping_withdrawals": {
+      "counts": {
+        "with_pooled_only_possible_witness": 4,
+        "with_promotions": 4,
+        "withdrawals": 12
+      },
+      "examples": {
+        "NOT_SUPPORTED -> UNRESOLVED_MAPPING": {
+          "action": "rdp_attempt_2",
+          "original": "T1021",
+          "profile": "proposed_cleanup_full_edges",
+          "query": [
+            "T1070",
+            "T1070",
+            "T1021"
+          ]
+        },
+        "UNRESOLVED_MAPPING -> SUPPORTED": {
+          "action": "account_removal_2",
+          "original": "T1070",
+          "profile": "proposed_cleanup_full_edges",
+          "query": [
+            "T1021",
+            "T1021",
+            "T1070"
+          ]
+        }
+      },
+      "promotion_instances": {
+        "NOT_SUPPORTED -> UNRESOLVED_MAPPING": 2,
+        "UNRESOLVED_MAPPING -> SUPPORTED": 3
       }
     },
     "profiles": [

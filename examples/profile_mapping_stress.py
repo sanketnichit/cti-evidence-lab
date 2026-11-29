@@ -1,13 +1,54 @@
 """Test pooling after replacing one known mapping in one recorded profile."""
 import argparse
 import json
+from collections import Counter
+from itertools import product
 from pathlib import Path
 
-from examples.profile_coherence import ROOT, compare, witness_masks
+from examples.profile_coherence import ROOT, compare, enumerate_witnesses, witness_masks
 from examples.profile_conflicts import explain
+from examples.profile_uncertainty import classify, compare as compare_uncertainty
 from scripts.compare_sequence_profiles import GROUPS, comparison_context
 
 RESULTS = ROOT / "research/experiments/profile_coherence_v0.2/mapping_stress_results.json"
+
+
+def mapping_withdrawals(names, graphs, vocabulary):
+    queries = tuple(product(vocabulary, repeat=3))
+
+    def reference(mappings, edges):
+        known = {query for _, query in enumerate_witnesses(mappings, edges)}
+        open_mappings = {node: labels or vocabulary for node, labels in mappings.items()}
+        possible = {query for _, query in enumerate_witnesses(open_mappings, edges)}
+        return classify(queries, known, possible)
+
+    original = [reference(mappings, edges) for mappings, edges in graphs]
+    baseline = compare_uncertainty(graphs, vocabulary, original)
+    if baseline["promotions"]:
+        raise AssertionError("Expected all baseline query statuses to agree")
+    counts = Counter(withdrawals=0, with_promotions=0, with_pooled_only_possible_witness=0)
+    promotions = Counter()
+    examples = {}
+    for index, (mappings, edges) in enumerate(graphs):
+        for action, labels in sorted(mappings.items()):
+            if len(labels) != 1:
+                continue
+            withheld = {**mappings, action: set()}
+            modified = graphs.copy()
+            modified[index] = (withheld, edges)
+            expected = original.copy()
+            expected[index] = reference(withheld, edges)
+            result = compare_uncertainty(modified, vocabulary, expected)
+            counts["withdrawals"] += 1
+            counts["with_promotions"] += bool(result["promotions"])
+            counts["with_pooled_only_possible_witness"] += bool(result["witness_counts"]["possible"]["pooled_only"])
+            for status, row in result["promotions"].items():
+                promotions[status] += row["count"]
+                examples.setdefault(status, {
+                    "profile": names[index], "action": action, "original": next(iter(labels)),
+                    "query": row["example_query"],
+                })
+    return {"counts": dict(counts), "promotion_instances": dict(promotions), "examples": examples}
 
 
 def evaluate(profiles):
@@ -49,7 +90,8 @@ def evaluate(profiles):
                         "original": next(iter(labels)), "occurrences": list(path), "query": list(query),
                         "conflict": explain(modified, path, query),
                     }
-    return {"baseline": baseline, "profiles": names, "vocabulary": vocabulary, "counts": counts, "examples": examples}
+    return {"baseline": baseline, "profiles": names, "vocabulary": vocabulary, "counts": counts, "examples": examples,
+            "mapping_withdrawals": mapping_withdrawals(names, graphs, vocabulary)}
 
 
 def run():
@@ -66,4 +108,4 @@ if __name__ == "__main__":
     elif result != json.loads(RESULTS.read_bytes()):
         raise SystemExit("Mapping stress results differ from the recorded results")
     else:
-        print("Reproduced all recorded-profile mapping substitutions.")
+        print("Reproduced recorded-profile mapping substitutions and withdrawals.")

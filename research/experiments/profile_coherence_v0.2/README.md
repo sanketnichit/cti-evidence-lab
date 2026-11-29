@@ -135,6 +135,18 @@ python -m examples.profile_mapping_stress
 
 Full reproduction checks and includes `profile_mapping_stress.json`.
 
+### Withholding one mapping
+
+Remove one known singleton mapping from one profile at a time. Hold the vocabulary, action identities and ordering fixed. In the possible-witness evaluation, the newly withheld action may take any parent label from the original group vocabulary. Compare pooled answers with the best status reached within a single profile after the same withdrawal. Direct enumeration of each modified graph supplies the profile reference.
+
+| Group | Withdrawals | With a pooled status promotion | Unsupported to unresolved | Unresolved to supported |
+|---|---:|---:|---:|---:|
+| Domain controller | 14 | 5 | 81 | 4 |
+| RDP | 12 | 4 | 2 | 3 |
+| NetSupport | 65 | 8 | 581 | 3 |
+
+The last two columns count withdrawal/query pairs. For the NetSupport WMI sequence, withhold the firewall-change mapping in the co-referent interpretation. That profile still contains the two ordering links, so the sequence becomes unresolved. A separate reading still has the firewall-change mapping. Pooling combines it with the two links and preserves the supported verdict. The experiment measures how the open mapping rule and pooling interact under a controlled loss of mapping information. [Counts and worked queries](mapping_stress_results.json)
+
 ### Witness and citation overlap
 
 For each query supported by every profile, the result lists each distinct ordered triple of actions together with the sets of cited paragraphs on each hop. It records the profiles that contain that same action triple and paragraph pattern. This preserves the two hops and the citation groupings of parallel ordering rows. The unit of comparison is the recorded paragraph, so spans from one paragraph count together.
