@@ -32,7 +32,7 @@ python scripts/reproduce_study.py
 
 The command runs five test suites, verifies 31 immutable RECON v0.1 package checksums, regenerates representation controls and query-fidelity experiments, and evaluates the recorded exploratory RDP case and its sequence extension. It records the Git commit, runtime, source-verification modes and SHA-256 file manifest. A dirty tree is rejected unless `--allow-dirty` is explicitly supplied; such runs are marked as development builds.
 
-The output archive is `outputs/submission/CTI_Evidence_Lab_Submission.zip`. The filename is retained for compatibility; this is a reproducible artifact snapshot, not a publication or peer-review status. It contains repository files under `cti-evidence-lab/`, generated results under `generated/`, and `manifest.json`. Git history, raw source reports and private review packets are excluded.
+The output archive is `outputs/submission/CTI_Evidence_Lab_Submission.zip`. It contains repository files under `cti-evidence-lab/`, generated results under `generated/`, and `manifest.json`. A clean run reads source files from the recorded commit so checkout line endings do not affect their hashes. A development run captures the working files and marks the manifest as dirty. The archive excludes Git history, raw source reports and private review packets.
 
 ## Source verification
 

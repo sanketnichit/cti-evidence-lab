@@ -12,6 +12,7 @@ import platform
 import subprocess
 import sys
 import zipfile
+from io import BytesIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,6 +61,34 @@ from scripts.verify_study_archive import verify_archive
 
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="")
+
+
+def source_snapshot(root, commit, *, dirty):
+    if not dirty:
+        tree = subprocess.check_output(["git", "ls-tree", "-rz", commit], cwd=root)
+        blobs = {}
+        for entry in tree.split(b"\0")[:-1]:
+            metadata, path = entry.split(b"\t", 1)
+            _, kind, object_id = metadata.split()
+            if kind == b"blob":
+                blobs[path.decode("utf-8")] = object_id
+        raw = subprocess.check_output(["git", "cat-file", "--batch"], cwd=root,
+                                      input=b"".join(oid + b"\n" for oid in blobs.values()))
+        payload = {}
+        with BytesIO(raw) as stream:
+            for path, expected in blobs.items():
+                object_id, kind, byte_count = stream.readline().split()
+                if object_id != expected or kind != b"blob":
+                    raise ValueError(f"Unexpected committed Git object for {path}")
+                payload[path] = stream.read(int(byte_count))
+                if stream.read(1) != b"\n":
+                    raise ValueError(f"Incomplete committed Git object for {path}")
+        return payload
+
+    raw = subprocess.check_output(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=root)
+    paths = set(raw.decode("utf-8").rstrip("\0").split("\0"))
+    return {path: (root / path).read_bytes() for path in paths if (root / path).is_file()}
 
 
 def verify_package_checksums():
@@ -320,14 +349,11 @@ def main():
                 build(destination / name, version=version,
                       revision=result["repository_commit"] if not dirty else "main")
                 generated_names.append(name)
-    files = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
-    if args.allow_dirty:
-        files += subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, text=True).splitlines()
-    files = sorted(p for p in set(files) if (ROOT / p).is_file())
+    files = source_snapshot(ROOT, result["repository_commit"], dirty=dirty)
     if any(p.startswith(("data/raw/", "outputs/")) and not p.endswith(".gitkeep") for p in files):
         raise ValueError("Refusing to package tracked raw sources or private outputs")
     package = destination / "CTI_Evidence_Lab_Submission.zip"
-    payload = {"cti-evidence-lab/" + p: (ROOT / p).read_bytes() for p in files}
+    payload = {"cti-evidence-lab/" + path: data for path, data in files.items()}
     payload.update({"generated/" + name: (destination / name).read_bytes() for name in generated_names})
     manifest = {"repository_commit": result["repository_commit"], "working_tree_dirty": dirty,
                 "files_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(payload.items())}}
