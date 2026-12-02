@@ -42,6 +42,7 @@ from examples.ordering_evidence_sensitivity import RESULTS as ORDERING_RESULTS, 
 from examples.domain_controller_citation_roles import run as run_citation_roles
 from examples.profile_omission import RESULTS as OMISSION_RESULTS, run as run_profile_omission
 from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS, run as run_shared_source
+from examples.shared_source_sensitivity import JOINT_CUT_RESULTS, minimum_joint_cuts
 from examples.profile_coherence_summary import verify_table as verify_profile_table
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
@@ -244,6 +245,10 @@ def main():
     if shared_source != json.loads(SHARED_SOURCE_RESULTS.read_bytes()):
         raise ValueError("Shared-source sensitivity differs from the recorded results")
     write_json(destination / "shared_source_sensitivity.json", shared_source)
+    joint_cuts = {group: minimum_joint_cuts(value) for group, value in shared_source.items()}
+    if joint_cuts != json.loads(JOINT_CUT_RESULTS.read_bytes()):
+        raise ValueError("Joint citation cuts differ from the recorded results")
+    write_json(destination / "joint_citation_cuts.json", joint_cuts)
     verify_profile_table(profile_uncertainty, identity, shared_source)
     mapping_stress = run_mapping_stress()
     if mapping_stress != json.loads(MAPPING_STRESS_RESULTS.read_bytes()):
@@ -303,6 +308,7 @@ def main():
                        "profile_uncertainty.json", "netsupport_identity_sensitivity.json", "profile_conflicts.json",
                        "profile_comparison_example.json", "ordering_evidence_sensitivity.json",
                        "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json",
+                       "joint_citation_cuts.json",
                        "profile_mapping_stress.json", "profile_ordering_stress.json", "bounded_profile_example.json",
                        "recorded_profile_completion_rules.json", "attack_flow_coverage.json", "unit42_holdout.json",
                        *withdrawal_examples]

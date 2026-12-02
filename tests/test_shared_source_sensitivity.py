@@ -1,6 +1,6 @@
 import unittest
 
-from examples.shared_source_sensitivity import evaluate
+from examples.shared_source_sensitivity import evaluate, minimum_joint_cuts
 
 
 class SharedSourceSensitivityTests(unittest.TestCase):
@@ -30,3 +30,7 @@ class SharedSourceSensitivityTests(unittest.TestCase):
                 [(row["paragraph"], row["omitted_profile"]) for row in value["joint_only_losses"]],
                 [(1, "second"), (2, "first")],
             )
+        self.assertEqual(minimum_joint_cuts(result), {
+            rule: {"stable_query_count": 1, "minimum_joint_cut_size": 2, "all_minimum_joint_cuts": [[1, 2]]}
+            for rule in ("first_citation", "last_citation")
+        })

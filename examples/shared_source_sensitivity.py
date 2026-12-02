@@ -1,7 +1,7 @@
 """Withdraw the same ordering-evidence paragraph from every recorded profile."""
 import argparse
 import json
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 
 from examples.profile_coherence import ROOT
@@ -10,6 +10,43 @@ from scripts.compare_sequence_profiles import GROUPS, comparison_context
 from src.sequence_investigation import investigate
 
 RESULTS = ROOT / "research/experiments/profile_coherence_v0.2/shared_source_results.json"
+JOINT_CUT_RESULTS = RESULTS.with_name("joint_citation_cut_results.json")
+
+
+def minimum_joint_cuts(group):
+    """Find the smallest withdrawals that erase every universally supported query."""
+    count = len(group["stable_queries"])
+    rules = ("first_citation", "last_citation")
+    if not count:
+        return {rule: {"stable_query_count": 0, "cut_status": "NO_TARGET_QUERIES"}
+                for rule in rules}
+    traces = [
+        tuple(tuple(frozenset(row) for row in hop) for hop in witness["ordering_row_paragraphs_by_hop"])
+        for query in group["stable_query_provenance"] for witness in query["witnesses"]
+    ]
+    if not traces or any(not hop or not all(hop) for witness in traces for hop in witness):
+        raise ValueError("The joint-cut search requires cited rows for every witness hop")
+
+    def loses_all_support(withdrawn, rule):
+        def row_removed(citations):
+            return bool(citations & withdrawn) if rule == "first_citation" else citations <= withdrawn
+
+        # A hop survives while any parallel ordering row survives.
+        return all(any(all(row_removed(row) for row in hop) for hop in witness) for witness in traces)
+
+    results = {}
+    units = group["paragraphs"]
+    for rule in rules:
+        for size in range(1, len(units) + 1):
+            cuts = [list(subset) for subset in combinations(units, size)
+                    if loses_all_support(frozenset(subset), rule)]
+            if cuts:
+                results[rule] = {"stable_query_count": count, "minimum_joint_cut_size": size,
+                                 "all_minimum_joint_cuts": cuts}
+                break
+        else:
+            raise ValueError("No joint withdrawal removes the recorded support")
+    return results
 
 
 def evaluate(record, profiles):
@@ -117,5 +154,7 @@ if __name__ == "__main__":
         args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     elif result != json.loads(RESULTS.read_bytes()):
         raise SystemExit("Shared-source sensitivity differs from recorded results")
+    elif {group: minimum_joint_cuts(value) for group, value in result.items()} != json.loads(JOINT_CUT_RESULTS.read_bytes()):
+        raise SystemExit("Joint citation cuts differ from recorded results")
     else:
         print("Reproduced the shared-source sensitivity results.")

@@ -111,11 +111,13 @@ Take all eight query instances supported in every recorded interpretation. Withd
 
 Under the first citation rule, all eight instances lose support across their group after at least one shared paragraph withdrawal. Under the last citation rule, seven do, all from NetSupport. Six of the seven become unsupported and one becomes unresolved. Paragraph 2 alone accounts for three of the seven losses. The domain-controller instance survives every single withdrawal under the last citation rule, consistent with the passage-level reading that found a two-paragraph minimum for that query. These results concern ordering citations and the declared interpretations of the same source. [Per-profile results after withdrawal](shared_source_results.json)
 
+The joint cut asks how many paragraphs must be withdrawn to erase all known witnesses for every query that was initially supported in every interpretation. The domain-controller minimum is one paragraph under the first citation rule and two under the last citation rule. NetSupport needs five paragraphs under either rule. The search checks each subset in increasing cardinality and retains every minimum solution. A hop keeps its support while any parallel ordering row survives. Mappings and action identities stay fixed. [Exact minimum paragraph sets](joint_citation_cut_results.json)
+
 ```sh
 python -m examples.shared_source_sensitivity
 ```
 
-Full reproduction checks and includes `shared_source_sensitivity.json`.
+Full reproduction checks and includes `shared_source_sensitivity.json` and `joint_citation_cuts.json`.
 
 ## Technique mapping substitutions
 
@@ -225,7 +227,7 @@ Fix one candidate witness with three actions, two directed ordering edges and th
 | 4 | 759,375 | 591,540 | 42,420 | 360 | 0 | 42,780 |
 | 5 | 28,629,151 | 20,825,760 | 2,827,590 | 50,400 | 120 | 2,878,110 |
 
-Each minimum column counts patterns with no common supporting profile. A pairwise check misses precisely those whose minimum is three or larger. These counts are for the specified finite assignment space. The study uses no probability distribution over real investigator interpretations. [Exact counts](conflict_results.json)
+Each minimum column counts patterns with no common supporting profile. A pairwise check misses precisely those whose minimum is three or larger. The reference check assigns a proper subset of facts to each labeled profile. For each size, it counts assignments in which every fact group of that size occurs in at least one profile. Differences between adjacent counts give the minimum-conflict histogram and verify each column independently of the fact-by-fact enumeration. These counts describe the finite assignment space. [Exact counts](conflict_results.json)
 
 ```sh
 python -m examples.profile_conflicts

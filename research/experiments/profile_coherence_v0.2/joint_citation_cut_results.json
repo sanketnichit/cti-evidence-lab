@@ -1,0 +1,91 @@
+{
+  "domain-controller": {
+    "first_citation": {
+      "all_minimum_joint_cuts": [
+        [
+          9
+        ],
+        [
+          25
+        ],
+        [
+          54
+        ],
+        [
+          66
+        ]
+      ],
+      "minimum_joint_cut_size": 1,
+      "stable_query_count": 1
+    },
+    "last_citation": {
+      "all_minimum_joint_cuts": [
+        [
+          9,
+          54
+        ]
+      ],
+      "minimum_joint_cut_size": 2,
+      "stable_query_count": 1
+    }
+  },
+  "netsupport-identity": {
+    "first_citation": {
+      "all_minimum_joint_cuts": [
+        [
+          2,
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          2,
+          6,
+          7,
+          8,
+          10
+        ],
+        [
+          2,
+          6,
+          7,
+          9,
+          33
+        ],
+        [
+          2,
+          6,
+          7,
+          10,
+          33
+        ]
+      ],
+      "minimum_joint_cut_size": 5,
+      "stable_query_count": 7
+    },
+    "last_citation": {
+      "all_minimum_joint_cuts": [
+        [
+          2,
+          6,
+          7,
+          8,
+          10
+        ]
+      ],
+      "minimum_joint_cut_size": 5,
+      "stable_query_count": 7
+    }
+  },
+  "rdp": {
+    "first_citation": {
+      "cut_status": "NO_TARGET_QUERIES",
+      "stable_query_count": 0
+    },
+    "last_citation": {
+      "cut_status": "NO_TARGET_QUERIES",
+      "stable_query_count": 0
+    }
+  }
+}

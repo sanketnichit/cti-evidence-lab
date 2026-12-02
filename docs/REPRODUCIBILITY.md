@@ -2,6 +2,12 @@
 
 The experiments require Python 3.11 or later and Git. Analysis and validation use the Python standard library. PDF rendering optionally requires ReportLab.
 
+## Installed query engine
+
+Build a wheel from this checkout with `python -m pip wheel --no-deps --wheel-dir outputs/wheels .`. Install the resulting wheel in a virtual environment and run `cti-lab --version` or `cti-lab query --input record.json --query A B C`.
+
+The input is a JSON object with `mappings` and `relations`. Map action IDs to arrays of technique labels and use an empty array for a withheld mapping. A relation row supplies `relation_id`, `source_event`, `target_event` and `relation` set to `BEFORE`. The command evaluates the supplied graph. The investigator, case certificates and full research reproduction use the checkout and its case records.
+
 ## Methods preprint v0.1
 
 The [preprint release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.1) distributes the paper and artifact from the tagged source revision. From a clone with the tag available, run:
@@ -102,6 +108,7 @@ Run `python -m examples.profile_scaling --output outputs/profile-scaling.json` t
 | `source_integrity.json` | AnnoCTR source and evidence-pointer audit |
 | `profile_coherence.json`, `profile_uncertainty.json`, `profile_conflicts.json` | Profile-aware witness checks and finite controls |
 | `ordering_evidence_sensitivity.json`, `profile_omission.json`, `shared_source_sensitivity.json` | Sensitivity to ordering evidence and available interpretations |
+| `joint_citation_cuts.json` | Minimum joint paragraph withdrawals for queries supported in every recorded interpretation |
 | `profile_mapping_stress.json`, `profile_ordering_stress.json`, `recorded_profile_completion_rules.json` | Controlled interventions and mapping-completion rules |
 | `attack_flow_coverage.json`, `unit42_holdout.json` | External field coverage and queries for the scoped publisher holdout |
 | `validation.json` | Suite results, commit, runtime and verification modes |

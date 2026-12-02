@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from functools import reduce
 from itertools import combinations, combinations_with_replacement
-from math import comb, factorial, prod
+from math import factorial, prod
 from operator import and_
 from pathlib import Path
 
@@ -104,6 +104,33 @@ def omit_one_controls():
     return controls
 
 
+def count_patterns_by_profile(fact_count, profile_count):
+    """Count conflict sizes by assigning fact subsets to whole profiles."""
+    facts = range(fact_count)
+    passes = []
+    for size in range(1, fact_count + 1):
+        required = list(combinations(facts, size))
+        masks = []
+        # Exclude complete profiles, which would make the full witness compatible.
+        for subset in range((1 << fact_count) - 1):
+            present = {fact for fact in facts if subset & (1 << fact)}
+            masks.append(sum(1 << i for i, group in enumerate(required)
+                             if present.issuperset(group)))
+        states = {0: 1}
+        for _ in range(profile_count):
+            next_states = Counter()
+            for covered, count in states.items():
+                for mask in masks:
+                    next_states[covered | mask] += count
+            states = next_states
+        passes.append(states.get((1 << len(required)) - 1, 0))
+
+    # The smallest absent group has size k if all (k-1)-groups are present.
+    return {str(size): before - after
+            for size, (before, after) in enumerate(zip(passes, passes[1:]), start=2)
+            if before != after}
+
+
 def support_pattern_counts():
     """Enumerate possible nonempty support sets for the five ordered witness facts."""
     fact_count = 5
@@ -121,12 +148,10 @@ def support_pattern_counts():
             size = next(size for size in range(2, min(fact_count, profile_count) + 1)
                         if any(reduce(and_, subset) == 0 for subset in combinations(masks, size)))
             counts[str(size)] += weight
-        # Inclusion-exclusion over profiles that contain every fact gives an independent total.
-        expected = sum((-1) ** (n + 1) * comb(profile_count, n) * (2 ** (profile_count - n)) ** fact_count
-                       for n in range(1, profile_count + 1))
         total = full_mask ** fact_count
-        if compatible != expected or compatible + sum(counts.values()) != total:
-            raise AssertionError("Support pattern counts disagree with the independent total")
+        expected = count_patterns_by_profile(fact_count, profile_count)
+        if counts != expected or compatible != total - sum(expected.values()):
+            raise AssertionError("Support pattern counts disagree with profile-wise enumeration")
         results[str(profile_count)] = {
             "ordered_patterns": total,
             "compatible_patterns": compatible,
