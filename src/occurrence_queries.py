@@ -3,12 +3,16 @@
 These functions measure representational fidelity, not extraction accuracy.
 Inputs are explicitly directed BEFORE edges, never inferred dependency edges.
 """
+from collections.abc import Collection, Mapping
 from itertools import permutations, product
 
 
 def validate(mappings, edges):
     if any(not isinstance(v, str) or not v.strip() for v in mappings):
         raise ValueError("Occurrence identifiers must be nonempty strings")
+    if any(not isinstance(labels, Collection) or isinstance(labels, (str, bytes, bytearray, Mapping))
+           for labels in mappings.values()):
+        raise ValueError("Each occurrence mapping requires a collection of technique identifiers")
     if any(not isinstance(t, str) or not t.strip() for ts in mappings.values() for t in ts):
         raise ValueError("Technique identifiers must be nonempty strings")
     successors = {v: set() for v in mappings}

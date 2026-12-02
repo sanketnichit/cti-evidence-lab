@@ -14,6 +14,7 @@ from scripts.analyze_incident_sequences import CASE as DC_CASE, analyze as analy
 from scripts.audit_rdp_case import digest
 from scripts.evaluate_incident_holdout import DIRECTORY as HOLDOUT, run as check_holdout
 from scripts.evaluate_cisa_extension import DIRECTORY as CISA, run as check_cisa
+from src.record_json import load_object, same_record
 from src.sequence_investigation import investigate
 
 CASES = {"rdp": RDP_CASE, "domain-controller": DC_CASE}
@@ -144,9 +145,20 @@ def certificate(key, case, profile_name, query, *, mapping_constraints=None):
 
 
 def verify_certificate(value):
-    key = value["case_key"]
-    expected = certificate(key, load_case(key), value["profile"]["name"], value["answer"]["query"], mapping_constraints=value.get("mapping_constraints"))
-    if value != expected:
+    if not isinstance(value, dict):
+        raise ValueError("Expected a certificate object")
+    key, profile, answer = value.get("case_key"), value.get("profile"), value.get("answer")
+    if (not isinstance(key, str) or not isinstance(profile, dict)
+            or not isinstance(profile.get("name"), str) or not isinstance(answer, dict)):
+        raise ValueError("Expected a certificate with case key, profile name and answer")
+    if key not in AVAILABLE_CASES:
+        raise ValueError(f"Unknown case: {key}")
+    query = answer.get("query")
+    if not isinstance(query, list):
+        raise ValueError("Expected the exported query as an array")
+    expected = certificate(key, load_case(key), profile["name"], query,
+                           mapping_constraints=value.get("mapping_constraints"))
+    if not same_record(value, expected):
         raise ValueError("Certificate differs from recomputation against current case records")
     return True
 
@@ -163,21 +175,20 @@ def main():
     if args.verify:
         if args.query or args.mapping_constraints or args.output:
             parser.error("--verify uses the exported record and cannot be combined with query, constraints or output")
-        verify_certificate(json.loads(args.verify.read_text(encoding="utf-8")))
+        try:
+            verify_certificate(load_object(args.verify.read_text(encoding="utf-8")))
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Certificate verification failed: {error}\n")
         print("PASS: certificate matches current case records; semantic correctness is not established by this check.")
         return
     if not args.query:
         parser.error("--query requires three technique identifiers")
     constraints = None
     if args.mapping_constraints:
-        def unique_keys(pairs):
-            value = {}
-            for key, item in pairs:
-                if key in value:
-                    raise ValueError("Duplicate JSON key: " + key)
-                value[key] = item
-            return value
-        constraints = json.loads(args.mapping_constraints.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+        try:
+            constraints = load_object(args.mapping_constraints.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Could not read mapping constraints: {error}\n")
     case = load_case(args.case)
     if case.get("query_assessment") == "UNASSESSED":
         parser.error("This case has no assessable three-action sequence")

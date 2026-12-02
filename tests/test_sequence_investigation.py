@@ -65,6 +65,12 @@ class InvestigationTests(unittest.TestCase):
         self.assertEqual(investigate(m, e, ["A", "B", "C"])["status"], "UNRESOLVED_MAPPING")
         self.assertEqual(investigate(m, e, ["C", "B", "A"])["status"], "NOT_SUPPORTED")
 
+    def test_mapping_requires_a_label_collection(self):
+        with self.assertRaisesRegex(ValueError, "collection of technique identifiers"):
+            investigate({"u": "AB"}, [], ["A", "B", "C"])
+        self.assertEqual(investigate({"u": ["AB"]}, [], ["A", "B", "C"])["status"],
+                         "NOT_SUPPORTED")
+
     def test_known_support_survives_another_unmapped_path(self):
         m = {"u": {"A"}, "v": {"B"}, "w": {"C"}, "x": set()}
         r = investigate(m, [edge("uv", "u", "v"), edge("vw", "v", "w"), edge("ux", "u", "x"), edge("xw", "x", "w")], ["A", "B", "C"])

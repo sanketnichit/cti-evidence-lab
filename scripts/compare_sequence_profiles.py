@@ -14,6 +14,7 @@ from examples.profile_conflicts import explain
 from examples.profile_uncertainty import STATUSES, compare as compare_uncertainty, labels_for_action
 from scripts.audit_rdp_case import digest
 from scripts.investigate_sequence import load_case, profile_graph
+from src.record_json import load_object, same_record
 from src.sequence_investigation import investigate
 
 GROUPS = ("domain-controller", "rdp", "netsupport-identity")
@@ -147,13 +148,21 @@ def ordering_replay(scenario):
 
 
 def verify(value):
+    if not isinstance(value, dict):
+        raise ValueError("Expected a profile comparison object")
+    group, answer = value.get("profile_group"), value.get("answer")
+    if not isinstance(group, str) or not isinstance(answer, dict):
+        raise ValueError("Expected a profile comparison with profile group and answer")
+    query = answer.get("query")
+    if not isinstance(query, list):
+        raise ValueError("Expected the exported query as an array")
     scenario = value.get("scenario")
-    if scenario is not None and not isinstance(scenario, dict):
+    if scenario is not None and (not isinstance(scenario, dict) or not isinstance(scenario.get("id"), str)):
         raise ValueError("Invalid comparison scenario")
-    if value != export(value["profile_group"], value["answer"]["query"],
-                       summary_only=value.get("detail") == "summary",
-                       bound_withheld=value.get("completion_rule") == OTHER_PROFILE_RULE,
-                       scenario=(scenario or {}).get("id")):
+    expected = export(group, query, summary_only=value.get("detail") == "summary",
+                      bound_withheld=value.get("completion_rule") == OTHER_PROFILE_RULE,
+                      scenario=scenario["id"] if scenario else None)
+    if not same_record(value, expected):
         raise ValueError("Comparison differs from recomputation")
 
 
@@ -172,7 +181,10 @@ def main():
     if args.verify:
         if args.group or args.output or args.summary_only or args.bound_withheld or args.scenario:
             parser.error("--verify uses only the exported record")
-        verify(json.loads(args.verify.read_bytes()))
+        try:
+            verify(load_object(args.verify.read_bytes()))
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Profile comparison verification failed: {error}\n")
         print("Verified the profile comparison.")
         return
     if not args.group:
