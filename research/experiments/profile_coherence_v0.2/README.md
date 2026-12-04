@@ -87,6 +87,12 @@ python -m examples.profile_coherence
 
 The complete study command verifies and includes `profile_coherence.json`.
 
+### Paragraph retention and query resilience
+
+Represent each paragraph by a Boolean variable that is true while the paragraph remains. An ordering row survives if every paragraph in at least one of its sufficient groups remains. Combine the two row expressions with AND for a known witness and OR across known witnesses for the query. This composition assumes fixed action identities, mappings and sufficient citation groups. A paragraph variable can occur in more than one row expression.
+
+For the session–transfer–execution query, B1 survives on paragraph 9 or 54. B2 survives on 9, 25 or 66. The known witness therefore survives when 9 remains, or when 54 remains together with either 25 or 66. The inclusion-minimal withdrawals are `{9, 54}` and `{9, 25, 66}`. Only the first has minimum cardinality. The regression check compares this expression with graph replay for every subset of the four paragraphs in all three recorded parent profiles. This is a check of the declared passage reading. The reading itself awaits independent review. [Query resilience for tuple deletion](https://arxiv.org/abs/1907.01129v2)
+
 ### Partial citation returns
 
 For each unknown ordering row, the lower bound assumes that none of its listed citation groups suffices. The upper bound assumes that each listed candidate suffices individually. Keep every assessed row fixed, including rows judged unsupported. For any paragraph withdrawal, the surviving edge set under an admissible completion lies between the two extremes. Known witness existence is monotone in that edge set. The least number of paragraphs needed to erase all known witnesses therefore lies between the two minimum cut sizes.

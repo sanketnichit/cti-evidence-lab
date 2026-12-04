@@ -3,11 +3,35 @@ import unittest
 from itertools import combinations
 
 from examples.domain_controller_citation_roles import SUPPORT, run
+from scripts.compare_sequence_profiles import comparison_context
 from scripts.investigate_sequence import load_case
 from scripts.review_domain_controller_citations import compare_reviews, form
+from src.sequence_investigation import investigate
 
 
 class CitationReviewComparisonTests(unittest.TestCase):
+    def test_paragraph_expression_matches_session_transfer_execution_query(self):
+        case, profiles = comparison_context("domain-controller")
+        paragraph = {row["evidence_id"]: row["paragraph_number"] for row in case["evidence"]}
+        target = ("T1021", "T1570", "T1218")
+        units = {9, 25, 54, 66}
+        cuts = set()
+        for n in range(len(units) + 1):
+            for removed in map(frozenset, combinations(sorted(units), n)):
+                present = units - removed
+                expected = 9 in present or (54 in present and bool(present & {25, 66}))
+                for mappings, relations in profiles.values():
+                    kept = [
+                        row for row in relations
+                        if any(all(paragraph[e] not in removed for e in group)
+                               for group in SUPPORT[row["relation_id"]])
+                    ]
+                    answer = investigate(mappings, kept, target, summary_only=True)
+                    self.assertEqual(answer["status"] == "SUPPORTED", expected)
+                if not expected and not any(cut <= removed for cut in cuts):
+                    cuts.add(removed)
+        self.assertEqual(cuts, {frozenset({9, 54}), frozenset({9, 25, 66})})
+
     def test_assessed_rows_and_replay_are_reported_separately(self):
         case = load_case("domain-controller")
 

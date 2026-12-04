@@ -36,6 +36,9 @@ REFERENCES = {
     "green2007": (
         r"Todd J. Green, Grigoris Karvounarakis, and Val Tannen. Provenance semirings. "
         r"In \emph{Proceedings of PODS}, pages 31--40, 2007.", "https://doi.org/10.1145/1265530.1265535"),
+    "grahne2022": (
+        r"G\"osta Grahne, Tianyi Liu, and Nematollaah Shiri. Universal provenance for regular path queries. "
+        r"In \emph{Proceedings of TaPP}, article 4, 2022.", "https://doi.org/10.1145/3530800.3534531"),
     "rahman2025": (
         r"Md Rayhanur Rahman, Brandon Wroblewski, Quinn Matthews, Brantley Morgan, "
         r"Timothy Menzies, and Laurie Williams. Mining temporal attack patterns from cyberthreat "
@@ -52,13 +55,19 @@ REFERENCES = {
         r"HyoungJu Kim and Junho Choi. Model comparison and sensitivity analysis of changes in "
         r"attack technique relations in temporal knowledge graphs built from CTI reports. "
         r"\emph{Electronics}, 15(22):5254, 2026.", "https://doi.org/10.3390/electronics15225254"),
+    "freire2020": (
+        r"Cibele Freire, Wolfgang Gatterbauer, Neil Immerman, and Alexandra Meliou. New results for "
+        r"the complexity of resilience for binary conjunctive queries with self-joins. "
+        r"In \emph{Proceedings of PODS}, 2020.", "https://arxiv.org/abs/1907.01129v2"),
 }
 CITATIONS = {
     "https://doi.org/10.5281/zenodo.24533052": r"\cite{nichit2026}",
     "https://www.inf.unibz.it/~nutt/Teaching/FDBs1718/FDBsPapers/imielinskiLipski-JACM-84.pdf":
         r"\cite[Sec.~5]{imielinski1984}",
     "https://www.cs.ucdavis.edu/~green/papers/pods07.pdf": r"\cite[Sec.~3]{green2007}",
+    "https://doi.org/10.1145/3530800.3534531": r"\cite{grahne2022}",
     "https://doi.org/10.3390/electronics15225254": r"\cite{kim2026}",
+    "https://arxiv.org/abs/1907.01129v2": r"\cite{freire2020}",
 }
 
 
