@@ -30,7 +30,9 @@ Query-specific status differs from an aggregate error score. In the archive-with
 
 ## Optional mapping bounds
 
-The CLI now accepts explicit allowed-label bounds for unknown occurrences. A bounded export retains both the unrestricted answer and the answer under the assumptions, plus paths excluded by those bounds. A singleton candidate remains unresolved. These constraints cannot modify known mappings, and source-reference checks do not establish that a candidate list is exhaustive. The [mapping-bound contract and example](experiments/bounded_mapping_v0.1/README.md) describe the format and 21,952 finite checks. Existing case results and the five-publisher comparison retain their unrestricted semantics; the browser explorer also remains unrestricted.
+The CLI accepts explicit allowed-label bounds for unknown occurrences. A bounded export retains both the unrestricted answer and the answer under the assumptions, plus paths excluded by those bounds. A singleton candidate remains unresolved. These constraints cannot modify known mappings, and source-reference checks do not establish that a candidate list is exhaustive. The [mapping-bound contract and example](experiments/bounded_mapping_v0.1/README.md) describe the format and 21,952 finite checks. The browser's parent-level profile comparison can apply the recorded labels from other profiles as bounds. The individual-profile browser answer and existing case results use open completion.
+
+In **Compare interpretations**, the investigator reports how many profiles support the query with known mappings and how many fully mapped action sequences they all share. Expand **Actions and source evidence** to see the source locators for each ordering link in each supporting profile. Repeated locators show evidence reuse across readings. They cannot establish independent corroboration.
 
 ## Implemented investigation tasks
 

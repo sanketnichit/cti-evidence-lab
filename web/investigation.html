@@ -44,7 +44,8 @@ function setQuery(query){query.forEach((v,i)=>$('q'+i).value=v);render();}
 function profiles(preferred){$('profile').replaceChildren(...selectedCase().profiles.map(p=>option(p.name,names[p.name]||p.name)));if(preferred)$('profile').value=preferred;queries();}
 function queries(){const p=selectedProfile();const old=[0,1,2].map(i=>$('q'+i).value);for(let i=0;i<3;i++){ $('q'+i).replaceChildren(...p.vocabulary.map(t=>option(t,t))); if(p.vocabulary.includes(old[i]))$('q'+i).value=old[i];$('q'+i).disabled=!p.vocabulary.length; }render();}
 function nodeCard(id){const n=current.occurrences.find(n=>n.event_id===id), box=el('div',undefined,'node');box.append(el('strong',id),el('p',n.description),el('span',n.active_mappings.join(', ')||'Mapping withheld','badge'));return box;}
-function evidence(ids,host,record=current){const d=el('details',undefined,'evidence');d.append(el('summary','Evidence locators · '+ids.join(', ')));for(const id of [...new Set(ids)]){const e=record.evidence.find(e=>e.evidence_id===id),box=el('div',undefined,'card');box.append(el('strong',id+' · '+(e.page?'PDF page '+e.page:'paragraph '+e.paragraph_number)),el('p',e.section_and_role||''),el('p','Characters '+e.char_start+'–'+e.char_end+' (end exclusive)'),el('code','SHA-256 '+e.span_sha256));const source=loadedSources.get(record.source.paragraph_text_sha256);if(source)box.append(el('blockquote',Array.from(source).slice(e.char_start,e.char_end).join('')));d.append(box);}host.append(d);}
+function sourceLocator(e){return e.page?'PDF page '+e.page:'paragraph '+e.paragraph_number;}
+function evidence(ids,host,record=current){const d=el('details',undefined,'evidence');d.append(el('summary','Evidence locators · '+ids.join(', ')));for(const id of [...new Set(ids)]){const e=record.evidence.find(e=>e.evidence_id===id),box=el('div',undefined,'card');box.append(el('strong',id+' · '+sourceLocator(e)),el('p',e.section_and_role||''),el('p','Characters '+e.char_start+'–'+e.char_end+' (end exclusive)'),el('code','SHA-256 '+e.span_sha256));const source=loadedSources.get(record.source.paragraph_text_sha256);if(source)box.append(el('blockquote',Array.from(source).slice(e.char_start,e.char_end).join('')));d.append(box);}host.append(d);}
 function pathCard(w,unknown){const box=el('div',undefined,'card'),chain=el('div',undefined,'nodes');w.occurrence_ids.forEach((id,i)=>{if(i)chain.append(el('span','→','arrow'));chain.append(nodeCard(id));});box.append(chain);const refs=new Set();for(const id of w.occurrence_ids)current.occurrences.find(n=>n.event_id===id).evidence_ids.forEach(e=>refs.add(e));for(const id of w.relation_ids)current.relations.find(r=>r.relation_id===id).evidence_ids.forEach(e=>refs.add(e));box.append(el('p','Ordering relations: '+w.relation_ids.join(', '),'small'));if(unknown)box.append(el('p','Would require: '+w.required_mappings.map(m=>m.occurrence_id+' → '+m.required_technique).join('; '),'warning'));evidence([...refs],box);return box;}
 function expandComparison(index, query){
   const changes=index.answers[query.join('|')]||{};
@@ -74,7 +75,7 @@ function comparisonWitness(witness, answer, record){
       box.append(el('p','Every pair of required facts appears together in some profile. At least '+
         witness.conflict.minimum_size+' facts are needed to show the conflict.','small'));
     }
-    const details=el('details');details.append(el('summary','Show minimum conflicts'));
+    const details=el('details',undefined,'minimum-conflicts');details.append(el('summary','Show minimum conflicts'));
     for(const conflict of witness.conflict.minimum_conflicts){
       const list=el('ul');
       for(const index of conflict){
@@ -95,10 +96,28 @@ function comparisonWitness(witness, answer, record){
     details.append(el('p',occurrence.description,'small'));
     occurrence.evidence_ids.forEach(ref=>refs.add(ref));
   }
+  const ordering=el('ul',undefined,'small'), locatorPatterns=new Set();
   for(const name of witness.supporting_profiles){
-    const links=path.slice(0,-1).flatMap((id,i)=>record.relations[name].filter(r=>r.source_event===id&&r.target_event===path[i+1]));
-    details.append(el('p',(names[name]||name)+' · '+links.map(r=>r.relation_id).join(', '),'small'));
-    links.forEach(r=>r.evidence_ids.forEach(ref=>refs.add(ref)));
+    const hops=path.slice(0,-1).map((id,i)=>{
+      const links=record.relations[name].filter(r=>r.source_event===id&&r.target_event===path[i+1]);
+      const locators=new Set();
+      for(const link of links){
+        for(const ref of link.evidence_ids){
+          refs.add(ref);
+          locators.add(sourceLocator(record.evidence.find(e=>e.evidence_id===ref)));
+        }
+      }
+      return {links:links.map(link=>link.relation_id),locators:[...locators].sort()};
+    });
+    locatorPatterns.add(JSON.stringify(hops.map(hop=>hop.locators)));
+    const label=hops.map((hop,i)=>'Link '+(i+1)+': '+hop.links.join(', ')+' ('+hop.locators.join(', ')+')');
+    ordering.append(el('li',(names[name]||name)+' · '+label.join(' · ')));
+  }
+  details.append(el('h4','Ordering citations by profile'),ordering);
+  if(witness.supporting_profiles.length>1){
+    details.append(el('p',locatorPatterns.size===1
+      ?'The ordering links use the same source locators across these profiles.'
+      :'The ordering links use different source locators across these profiles.','small'));
   }
   evidence([...refs],details,record);box.append(details);return box;
 }
@@ -109,6 +128,15 @@ function showPooling(host,answer,record){
   }
   host.replaceChildren(el('p',answer.query.join(' → '),'eyebrow'),result);
   const {known,possible}=answer.pooled_witnesses;
+  if(record){
+    const total=answer.profile_order.length;
+    const supporting=answer.profile_order.filter(name=>answer.profile_answers[name].status==='SUPPORTED').length;
+    const shared=known.filter(witness=>witness.supporting_profiles.length===total).length;
+    const summary=el('div',undefined,'small');
+    summary.append(el('p',supporting+' of '+total+' profiles support this query with known mappings.'),
+      el('p',shared+' fully mapped action '+(shared===1?'sequence is':'sequences are')+' shared by every profile.'));
+    host.append(summary);
+  }
   // Under withheld mappings the same path can gain support in other profiles.
   const knownByPath=new Map(known.map(w=>[w.occurrence_ids.join('|'),w]));
   const added=possible.filter(w=>{

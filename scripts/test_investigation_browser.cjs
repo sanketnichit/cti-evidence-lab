@@ -59,6 +59,12 @@ async function checkWidth(browser, width) {
         }
         await page.keyboard.press('Enter');
         assert.match(await verdict.textContent(), /Supported in this interpretation/);
+        const coreComparison = page.locator('#profile-comparison');
+        await coreComparison.getByText('3 of 3 profiles support this query with known mappings.', {exact: true}).waitFor();
+        await coreComparison.getByText('1 fully mapped action sequence is shared by every profile.', {exact: true}).waitFor();
+        await coreComparison.getByText('Actions and source evidence', {exact: true}).click();
+        await coreComparison.getByText('The ordering links use the same source locators across these profiles.', {exact: true}).waitFor();
+        assert.match(await coreComparison.locator('ul').textContent(), /Link 1: B1 \(paragraph .*\).*Link 2: B2 \(paragraph /);
         await assertLayout(page);
         await page.screenshot({path: path.join(output, `${prefix}-${width}.png`), fullPage: true});
 
@@ -103,6 +109,9 @@ async function checkWidth(browser, width) {
         const comparison = page.getByRole('region', {name: 'Compare interpretations'});
         const conditional = comparison.getByRole('row', {name: /Same execution/});
         assert.match(await conditional.textContent(), /Supported.*1 \/ 0/);
+        const liveComparison = comparison.locator('#profile-comparison');
+        await liveComparison.getByText('1 of 3 profiles support this query with known mappings.', {exact: true}).waitFor();
+        await liveComparison.getByText('0 fully mapped action sequences are shared by every profile.', {exact: true}).waitFor();
         assert.match(await comparison.locator('#profile-comparison h3').last().textContent(), /firewall_change.*payload_run.*persistence_task/);
         if (width === 1280 && process.argv[4]) {
             await page.getByLabel('Matching publisher HTML').setInputFiles(path.resolve(process.argv[4]));
@@ -136,7 +145,7 @@ async function checkWidth(browser, width) {
         assert.deepEqual(await replay.locator('.comparison-verdicts strong').allTextContents(),
                          ['No supporting sequence', 'Supported']);
         await replay.getByText('Show minimum conflicts', {exact: true}).click();
-        assert.match(await replay.locator('li').first().textContent(), /firewall_change before payload_run/);
+        assert.match(await replay.locator('.minimum-conflicts li').first().textContent(), /firewall_change before payload_run/);
         await assertLayout(page);
         if (width === 1280) {
             const [download] = await Promise.all([
@@ -150,7 +159,7 @@ async function checkWidth(browser, width) {
                          ['Mapping unresolved', 'Supported']);
         assert.match(await replay.textContent(), /Every pair of required facts appears together/);
         await replay.getByText('Show minimum conflicts', {exact: true}).click();
-        assert.equal(await replay.locator('li').count(), 3);
+        assert.equal(await replay.locator('.minimum-conflicts li').count(), 3);
         await assertLayout(page);
         if (width === 1280) {
             const [download] = await Promise.all([
