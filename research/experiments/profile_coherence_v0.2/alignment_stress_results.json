@@ -83,7 +83,23 @@
         }
       }
     },
-    "queries": 125
+    "queries": 125,
+    "swap_subsets": {
+      "same_known_mapping": {
+        "interventions": 2,
+        "with_fewer_shared_known": 0,
+        "with_pooled_only_known": 2,
+        "with_pooled_only_possible": 2,
+        "with_status_promotion": 0
+      },
+      "same_known_mapping_and_shared_paragraph": {
+        "interventions": 2,
+        "with_fewer_shared_known": 0,
+        "with_pooled_only_known": 2,
+        "with_pooled_only_possible": 2,
+        "with_status_promotion": 0
+      }
+    }
   },
   "netsupport-identity": {
     "baseline": {
@@ -161,7 +177,23 @@
         }
       }
     },
-    "queries": 3375
+    "queries": 3375,
+    "swap_subsets": {
+      "same_known_mapping": {
+        "interventions": 20,
+        "with_fewer_shared_known": 17,
+        "with_pooled_only_known": 10,
+        "with_pooled_only_possible": 16,
+        "with_status_promotion": 12
+      },
+      "same_known_mapping_and_shared_paragraph": {
+        "interventions": 2,
+        "with_fewer_shared_known": 2,
+        "with_pooled_only_known": 1,
+        "with_pooled_only_possible": 1,
+        "with_status_promotion": 0
+      }
+    }
   },
   "rdp": {
     "baseline": {
@@ -230,6 +262,22 @@
         }
       }
     },
-    "queries": 8
+    "queries": 8,
+    "swap_subsets": {
+      "same_known_mapping": {
+        "interventions": 6,
+        "with_fewer_shared_known": 0,
+        "with_pooled_only_known": 5,
+        "with_pooled_only_possible": 5,
+        "with_status_promotion": 3
+      },
+      "same_known_mapping_and_shared_paragraph": {
+        "interventions": 6,
+        "with_fewer_shared_known": 0,
+        "with_pooled_only_known": 5,
+        "with_pooled_only_possible": 5,
+        "with_status_promotion": 3
+      }
+    }
   }
 }

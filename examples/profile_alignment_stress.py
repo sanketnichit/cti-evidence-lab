@@ -20,7 +20,7 @@ def relabel(graph, replacements):
             {(replacements.get(a, a), replacements.get(b, b)) for a, b in edges})
 
 
-def evaluate(profiles):
+def evaluate(profiles, action_paragraphs):
     graphs = [(mappings, ordering_edges(relations)) for mappings, relations in profiles.values()]
     vocabulary = sorted({label for mappings, _ in graphs for labels in mappings.values() for label in labels})
     queries = tuple(product(vocabulary, repeat=3))
@@ -34,9 +34,12 @@ def evaluate(profiles):
     baseline = compare(graphs, vocabulary, reference)
     shared = sum(mask == all_profiles for mask in witness_masks(graphs).values())
     families = {}
+    measures = ("interventions", "with_status_promotion", "with_pooled_only_known",
+                "with_pooled_only_possible", "with_fewer_shared_known")
+    strata = {name: Counter(dict.fromkeys(measures, 0)) for name in
+              ("same_known_mapping", "same_known_mapping_and_shared_paragraph")}
     for family in ("detach", "swap"):
-        counts = Counter(interventions=0, with_status_promotion=0, with_pooled_only_known=0,
-                         with_pooled_only_possible=0, with_fewer_shared_known=0)
+        counts = Counter(dict.fromkeys(measures, 0))
         example = None
         for index, (name, graph) in enumerate(zip(profiles, graphs, strict=True)):
             ids = sorted(node for node in graph[0] if membership[node] > 1)
@@ -52,11 +55,22 @@ def evaluate(profiles):
                 shared_after = len(set.intersection(*(enumerate_witnesses(*profile) for profile in candidate)))
                 if shared_after != sum(mask == all_profiles for mask in masks.values()):
                     raise AssertionError("Shared witnesses differ from direct intersection")
-                counts["interventions"] += 1
-                counts["with_status_promotion"] += bool(result["promotions"])
-                counts["with_pooled_only_known"] += bool(result["witness_counts"]["known"]["pooled_only"])
-                counts["with_pooled_only_possible"] += bool(result["witness_counts"]["possible"]["pooled_only"])
-                counts["with_fewer_shared_known"] += shared_after < shared
+                observed = {
+                    "interventions": 1,
+                    "with_status_promotion": bool(result["promotions"]),
+                    "with_pooled_only_known": bool(result["witness_counts"]["known"]["pooled_only"]),
+                    "with_pooled_only_possible": bool(result["witness_counts"]["possible"]["pooled_only"]),
+                    "with_fewer_shared_known": shared_after < shared,
+                }
+                counts.update(observed)
+                if family == "swap":
+                    a, b = replacement
+                    if graph[0][a] and graph[0][a] == graph[0][b]:
+                        if candidate[index][0] != graph[0]:
+                            raise AssertionError("A same-mapping swap changed the mapping dictionary")
+                        strata["same_known_mapping"].update(observed)
+                        if action_paragraphs[a] & action_paragraphs[b]:
+                            strata["same_known_mapping_and_shared_paragraph"].update(observed)
                 if example is None and result["witness_counts"]["known"]["pooled_only"]:
                     path, query = min(witness for witness, mask in masks.items() if not mask)
                     example = {"changed_profile": name, "replacements": replacement,
@@ -64,11 +78,19 @@ def evaluate(profiles):
                                "promotions": result["promotions"]}
         families[family] = {"counts": dict(counts), "first_pooled_only_known_example": example}
     return {"queries": len(queries), "baseline": baseline["witness_counts"],
-            "baseline_shared_known": shared, "interventions": families}
+            "baseline_shared_known": shared, "interventions": families,
+            "swap_subsets": {name: dict(counts) for name, counts in strata.items()}}
 
 
 def run():
-    return {group: evaluate(comparison_context(group)[1]) for group in GROUPS}
+    results = {}
+    for group in GROUPS:
+        record, profiles = comparison_context(group)
+        paragraphs = {row["evidence_id"]: row["paragraph_number"] for row in record["evidence"]}
+        action_paragraphs = {row["event_id"]: {paragraphs[key] for key in row["evidence_ids"]}
+                             for row in record["occurrences"]}
+        results[group] = evaluate(profiles, action_paragraphs)
+    return results
 
 
 if __name__ == "__main__":

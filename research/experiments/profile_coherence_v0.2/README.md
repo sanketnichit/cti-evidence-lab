@@ -273,6 +273,19 @@ None of the 109 detachments promoted a pooled answer. A detachment can still mak
 
 Run `python -m examples.profile_alignment_stress` to verify the checked results. The evaluation checks every renamed profile against direct enumeration and verifies shared known witnesses by intersecting the per-profile witness sets.
 
+### Swaps with matching mappings and citations
+
+Filter the same swap set to pairs with equal, nonempty technique-label sets in the modified profile. Withheld mappings are excluded. For the narrower subset, require the two occurrence records to cite at least one common publisher paragraph. Use occurrence citations for this check. The narrower subset is included in the equal-mapping counts.
+
+| Group | Equal-mapping swaps | With pooled-only known witnesses | With any status promotion | Also share a paragraph | With pooled-only known witnesses | With any status promotion |
+|---|---:|---:|---:|---:|---:|---:|
+| Domain controller | 2 | 2 | 0 | 2 | 2 | 0 |
+| RDP | 6 | 5 | 3 | 6 | 5 | 3 |
+| NetSupport | 20 | 10 | 12 | 2 | 1 | 0 |
+| Total | 28 | 17 | 15 | 10 | 8 | 3 |
+
+In the unresolved-cleanup RDP profile, swapping the two RDP attempt IDs preserves every action's technique assignment and exchanges two actions citing the same paragraph. The pool then admits a known witness joining the first account removal to the first RDP attempt and then to the second account removal. No one of the modified profiles supplies that witness. These are controlled changes to the recorded graph. The counts describe how far two simple matching checks can go. They do not estimate how often a reviewer would confuse the actions. [Exact counts](alignment_stress_results.json)
+
 ## NetSupport action identity sensitivity
 
 The recorded NetSupport graph assigns two T1047 actions to paragraph P6. One represents the broad description of further remote execution. The other represents the specific payload run. The paragraph places a change to firewall settings before the broad activity and task creation after the specific run. Whether the opening description refers to that same payload run determines whether those ordering links share a middle action. [Recorded holdout interpretation](../incident_holdout_v0.1/README.md)
