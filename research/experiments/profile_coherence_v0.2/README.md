@@ -87,6 +87,12 @@ python -m examples.profile_coherence
 
 The complete study command verifies and includes `profile_coherence.json`.
 
+### Partial citation returns
+
+For each unknown ordering row, the lower bound assumes that none of its listed citation groups suffices. The upper bound assumes that each listed candidate suffices individually. Keep every assessed row fixed, including rows judged unsupported. For any paragraph withdrawal, the surviving edge set under an admissible completion lies between the two extremes. Known witness existence is monotone in that edge set. The least number of paragraphs needed to erase all known witnesses therefore lies between the two minimum cut sizes.
+
+A positive lower bound means every admissible completion has a known witness before withdrawals. A zero upper bound means none does. With a zero lower bound and positive upper bound, only some completions have a known witness. Equal bounds determine the minimum size under the declared candidates. They leave the identity of the minimum withdrawal sets open. The result conditions on the stated action identities, fixed mappings and issued citation candidates. Exact cuts are reserved for a completed assessment.
+
 ## Sensitivity to omitting interpretations
 
 For each of the three recorded groups, keep the full group's parent-technique vocabulary and evaluate every nonempty subset of profiles. Each query keeps the best status reached in one retained profile. The analysis holds the open mapping rule fixed and checks each retained subset against direct queries on its constituent profiles. It counts how many omissions are needed for the first status drop and records the affected supported queries.

@@ -42,6 +42,6 @@ python scripts/review_domain_controller_citations.py \
   --output outputs/review-intake/citation-comparison.json
 ```
 
-Keep that output private. Supply `--source-html` and `--second-source-html` to check the respective reviewer snapshots when available. The comparison retains exposure and snapshot status. A return with unknown rows still contributes assessed rows to the agreement count. Query cuts are replayed only for a return with a decision on every row.
+Keep that output private. Supply `--source-html` and `--second-source-html` to check the respective reviewer snapshots when available. The comparison retains exposure and snapshot status. Assessed rows from a partial return still contribute to agreement. Exact cuts require a decision on every row. For a partial return, report the bounds and unresolved status separately from the exact cuts. [Bounds and assumptions](experiments/profile_coherence_v0.2/README.md#partial-citation-returns)
 
 For the Unit 42 follow-up, use the two separate four-post packets. Compare post coverage before aligning episode and action boundaries. Report the shared, comparable witness universe and preserve unassessed posts in the denominator table. [Packet commands and analysis procedure](experiments/unit42_holdout_v0.2/PROTOCOL.md#independent-follow-up)

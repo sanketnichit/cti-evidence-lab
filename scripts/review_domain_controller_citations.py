@@ -101,6 +101,35 @@ def evidence_groups(groups):
     return {frozenset(group) for group in groups}
 
 
+def query_cut_bounds(submitted, support):
+    """Vary only unknown rows within the evidence candidates on the issued form."""
+    lower = {row: groups if groups is not None else [] for row, groups in support.items()}
+    upper = {
+        row["id"]: (support[row["id"]] if support[row["id"]] is not None
+                    else [[candidate] for candidate in row["candidates"]])
+        for row in submitted["rows"]
+    }
+    result = []
+    for low, high in zip(run(lower), run(upper), strict=True):
+        first = len(low["minimum_withdrawals"][0])
+        last = len(high["minimum_withdrawals"][0])
+        if low["profile"] != high["profile"] or low["query"] != high["query"] or first > last:
+            raise AssertionError("Citation bounds do not match the declared query or ordering")
+        support_across_completions = "ALL" if first else "SOME" if last else "NONE"
+        result.append({
+            "profile": low["profile"],
+            "query": low["query"],
+            "completions_with_known_witness": support_across_completions,
+            "minimum_withdrawal_size_lower": first,
+            "minimum_withdrawal_size_upper": last,
+        })
+    return {
+        "lower_assumption": "Unknown rows have no sufficient group.",
+        "upper_assumption": "Each listed candidate is individually sufficient on an unknown row.",
+        "queries": result,
+    }
+
+
 def review_result(submitted, support, raw, source_html, case):
     complete = all(groups is not None for groups in support.values())
     return {
@@ -113,6 +142,7 @@ def review_result(submitted, support, raw, source_html, case):
         "unknown_rows": [row for row, groups in support.items() if groups is None],
         "unsupported_rows": [row for row, groups in support.items() if groups == []],
         "query_cuts": run(support) if complete else None,
+        "query_cut_bounds": None if complete else query_cut_bounds(submitted, support),
     }
 
 
