@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 from examples.domain_controller_citation_roles import SUPPORT, run
 from scripts.audit_rdp_case import verify
 from scripts.investigate_sequence import load_case
+from src.record_json import load_object
 
 GUIDE = """# Review of ordering citations
 
@@ -58,10 +59,17 @@ def form(case, reviewer):
     }
 
 
-def analyze(case, raw, source_html):
-    submitted = json.loads(raw)
-    expected = form(case, submitted["reviewer"])
+def read_review(case, raw):
+    submitted = load_object(raw)
+    reviewer = submitted.get("reviewer")
+    if not isinstance(reviewer, str):
+        raise ValueError("Use the assigned reviewer ID")
+    expected = form(case, reviewer)
     fields = {"support_sets", "rationale"}
+    if not isinstance(submitted.get("rows"), list) or any(
+        not isinstance(row, dict) or not fields <= row.keys() for row in submitted["rows"]
+    ):
+        raise ValueError("Each citation row needs support_sets and rationale")
     fixed_rows = [{k: v for k, v in row.items() if k not in fields} for row in submitted["rows"]]
     expected_rows = [{k: v for k, v in row.items() if k not in fields} for row in expected["rows"]]
     if (fixed_rows != expected_rows or
@@ -86,6 +94,14 @@ def analyze(case, raw, source_html):
         if not isinstance(row["rationale"], str) or not row["rationale"].strip():
             raise ValueError(f"Explain the judgment for {row['id']}")
         support[row["id"]] = groups
+    return submitted, support
+
+
+def evidence_groups(groups):
+    return {frozenset(group) for group in groups}
+
+
+def review_result(submitted, support, raw, source_html, case):
     complete = all(groups is not None for groups in support.values())
     return {
         "reviewer": submitted["reviewer"],
@@ -93,10 +109,63 @@ def analyze(case, raw, source_html):
         "return_sha256": hashlib.sha256(raw).hexdigest(),
         "snapshot_check": verify(source_html.read_bytes(), case) if source_html else None,
         "matching_rows": [row for row, groups in support.items() if groups is not None and
-                          {frozenset(g) for g in groups} == {frozenset(g) for g in SUPPORT[row]}],
+                          evidence_groups(groups) == evidence_groups(SUPPORT[row])],
         "unknown_rows": [row for row, groups in support.items() if groups is None],
+        "unsupported_rows": [row for row, groups in support.items() if groups == []],
         "query_cuts": run(support) if complete else None,
     }
+
+
+def analyze(case, raw, source_html):
+    submitted, support = read_review(case, raw)
+    return review_result(submitted, support, raw, source_html, case)
+
+
+def compare_reviews(case, left, right, *, left_source=None, right_source=None):
+    submitted_left, support_left = read_review(case, left)
+    submitted_right, support_right = read_review(case, right)
+    if submitted_left["reviewer"] == submitted_right["reviewer"]:
+        raise ValueError("Use returns from two distinct reviewer IDs")
+    rows = []
+    for row, first in support_left.items():
+        second = support_right[row]
+        both_assessed = first is not None and second is not None
+        rows.append({
+            "row": row,
+            "left_status": citation_status(first),
+            "right_status": citation_status(second),
+            "exact_agreement": evidence_groups(first) == evidence_groups(second) if both_assessed else None,
+        })
+    comparisons = [
+        review_result(submitted_left, support_left, left, left_source, case),
+        review_result(submitted_right, support_right, right, right_source, case),
+    ]
+    if any(result["query_cuts"] is not None for result in comparisons):
+        baseline = run()
+        for result in comparisons:
+            cuts = result["query_cuts"]
+            if cuts is not None:
+                result["changed_query_cuts"] = [
+                    {"profile": actual["profile"], "query": actual["query"],
+                     "recorded": expected["minimum_withdrawals"],
+                     "reviewed": actual["minimum_withdrawals"]}
+                    for expected, actual in zip(baseline, cuts, strict=True) if expected != actual
+                ]
+    return {
+        "method": "domain-controller-citations-comparison-v1",
+        "rows_compared": len(rows),
+        "both_assessed_rows": sum(row["exact_agreement"] is not None for row in rows),
+        "exact_agreement_rows": sum(row["exact_agreement"] is True for row in rows),
+        "rows": rows,
+        "left": comparisons[0],
+        "right": comparisons[1],
+    }
+
+
+def citation_status(groups):
+    if groups is None:
+        return "UNKNOWN"
+    return "SUPPORTED" if groups else "UNSUPPORTED"
 
 
 def main():
@@ -106,7 +175,11 @@ def main():
     mode.add_argument("--return-form", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-html", type=Path)
+    parser.add_argument("--compare-with", type=Path, help="Second reviewer return for paired analysis")
+    parser.add_argument("--second-source-html", type=Path)
     args = parser.parse_args()
+    if (args.compare_with and not args.return_form) or (args.second_source_html and not args.compare_with):
+        parser.error("--compare-with requires --return-form and --second-source-html requires --compare-with")
     case = load_case("domain-controller")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.reviewer:
@@ -114,7 +187,12 @@ def main():
             packet.writestr("REVIEW_GUIDE.md", GUIDE)
             packet.writestr("review.json", json.dumps(form(case, args.reviewer), indent=2) + "\n")
     else:
-        result = analyze(case, args.return_form.read_bytes(), args.source_html)
+        raw = args.return_form.read_bytes()
+        if args.compare_with:
+            result = compare_reviews(case, raw, args.compare_with.read_bytes(),
+                                     left_source=args.source_html, right_source=args.second_source_html)
+        else:
+            result = analyze(case, raw, args.source_html)
         with args.output.open("x", encoding="utf-8") as file:
             file.write(json.dumps(result, indent=2) + "\n")
 
