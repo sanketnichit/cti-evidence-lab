@@ -134,6 +134,14 @@ To render the v0.2 manuscript draft, use ReportLab with Arial or DejaVu Sans ins
 python scripts/build_report_pdf.py --version 0.2
 ```
 
+To generate the standalone TeX source from the same v0.2 Markdown manuscript, run:
+
+```sh
+python scripts/build_report_tex.py
+```
+
+The command creates `outputs/submission/CTI_Evidence_Lab_v0.2_TeX.zip` with a single `main.tex`. It checks the bibliography and the repository paths and section anchors in the evidence index. The source ZIP uses fixed metadata so repeated builds produce the same bytes. Extract it and compile `main.tex` with a LaTeX distribution such as Tectonic. Keep the companion reproduction archive available for the evidence index.
+
 To package the draft with the computed results and source code, run:
 
 ```sh
