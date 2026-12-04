@@ -20,7 +20,7 @@
 | Five-publisher evaluation | Rank-three reports selected before text review | [Case results](experiments/external_sequence_evaluation_v0.1/README.md) |
 | Microsoft incident reports | First two installments fixed before full-report review | [Prose assessment and coverage](experiments/microsoft_incident_series_v0.1/README.md) |
 
-The source studies are exploratory. The RDP and domain-controller case studies were selected separately from AnnoCTR and before the DFIR holdout. Independent agreement remains unmeasured.
+The source studies are exploratory. The RDP and domain-controller case studies were selected separately from AnnoCTR and before the DFIR holdout. Independent source review of the primary profile groups remains pending. The separate Unit 42 follow-up reports descriptive comparisons of two reviewer returns.
 
 ## Data and source access
 
@@ -35,5 +35,6 @@ The RDP case uses a separately retrieved publisher page. Its [case record](case_
 - [Metric and decision records](metric_contract/), [sampling records](annoctr_sampling/) and [annotation drafts](annotation_drafts/AnnoCTR_Pilot_v0.1/).
 - Versioned validation and projection code for the reconstructed package. [Schema reconstruction](schema_reconstruction/)
 - Materials for collecting independent judgments. [Calibration protocol](reviewer_kit/COORDINATOR.md) · [Review guide](reviewer_kit/REVIEW_GUIDE.md)
+- [Extraction evaluation protocol draft](protocol/EXTRACTION_EVALUATION_v0.1.md) defines report coverage, claim retention and reference requirements for a future benchmark.
 
 The versioned audits document how the study developed. [Current study status](../docs/PROJECT_STATE.md) · [Reproduction guide](../docs/REPRODUCIBILITY.md)
