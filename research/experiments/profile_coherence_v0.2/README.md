@@ -259,6 +259,20 @@ python -m examples.profile_uncertainty
 
 Full reproduction includes `profile_uncertainty.json`.
 
+## Sensitivity to cross-profile action alignment
+
+For each recorded group, take every action ID present in at least two profiles. Within each profile, enumerate two changes separately. Detach each eligible ID by giving it a fresh ID unique to that profile. Swap each unordered pair of eligible IDs present in the profile. In each change, carry the action's mappings and all incident ordering edges with the renamed ID. Keep the declared vocabulary and open completion rule fixed. Each row counts changes confined to one profile, including changes that leave all reported measures unchanged.
+
+| Group | Detachments | Detachments with pooled-only known witness | Swaps | Swaps with pooled-only known witness | Swaps with any status promotion |
+|---|---:|---:|---:|---:|---:|
+| Domain controller | 15 | 7 | 33 | 33 | 31 |
+| RDP | 14 | 6 | 19 | 18 | 15 |
+| NetSupport | 80 | 3 | 1,027 | 949 | 1,016 |
+
+None of the 109 detachments promoted a pooled answer. A detachment can still make a pooled witness incompatible. In the recorded NetSupport reading, detaching the persistence task preserves the query status across profiles. The pool can then combine the firewall-to-execution link from the co-referent reading with the execution-to-detached-task link from the recorded reading. No one reading has that action triple. The three original profile groups still yield zero pooled-only witnesses. All changes here are controlled identity perturbations, and the denominators count the declared changes rather than independent reports. [Group counts and witness examples](alignment_stress_results.json)
+
+Run `python -m examples.profile_alignment_stress` to verify the checked results. The evaluation checks every renamed profile against direct enumeration and verifies shared known witnesses by intersecting the per-profile witness sets.
+
 ## NetSupport action identity sensitivity
 
 The recorded NetSupport graph assigns two T1047 actions to paragraph P6. One represents the broad description of further remote execution. The other represents the specific payload run. The paragraph places a change to firewall settings before the broad activity and task creation after the specific run. Whether the opening description refers to that same payload run determines whether those ordering links share a middle action. [Recorded holdout interpretation](../incident_holdout_v0.1/README.md)

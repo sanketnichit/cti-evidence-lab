@@ -1,0 +1,235 @@
+{
+  "domain-controller": {
+    "baseline": {
+      "known": {
+        "pooled": 4,
+        "pooled_only": 0
+      },
+      "possible": {
+        "pooled": 12,
+        "pooled_only": 0
+      }
+    },
+    "baseline_shared_known": 1,
+    "interventions": {
+      "detach": {
+        "counts": {
+          "interventions": 15,
+          "with_fewer_shared_known": 9,
+          "with_pooled_only_known": 7,
+          "with_pooled_only_possible": 7,
+          "with_status_promotion": 0
+        },
+        "first_pooled_only_known_example": {
+          "changed_profile": "core_transfer_execution",
+          "occurrences": [
+            "detached-action",
+            "execute_beacon",
+            "run_adfind_batch"
+          ],
+          "promotions": {},
+          "query": [
+            "T1570",
+            "T1218",
+            "T1059"
+          ],
+          "replacements": {
+            "transfer_beacon": "detached-action"
+          }
+        }
+      },
+      "swap": {
+        "counts": {
+          "interventions": 33,
+          "with_fewer_shared_known": 27,
+          "with_pooled_only_known": 33,
+          "with_pooled_only_possible": 33,
+          "with_status_promotion": 31
+        },
+        "first_pooled_only_known_example": {
+          "changed_profile": "core_transfer_execution",
+          "occurrences": [
+            "execute_beacon",
+            "run_adfind_batch",
+            "archive_results"
+          ],
+          "promotions": {
+            "NOT_SUPPORTED -> SUPPORTED": {
+              "count": 5,
+              "example_query": [
+                "T1021",
+                "T1059",
+                "T1560"
+              ]
+            },
+            "NOT_SUPPORTED -> UNRESOLVED_MAPPING": {
+              "count": 4,
+              "example_query": [
+                "T1021",
+                "T1059",
+                "T1021"
+              ]
+            }
+          },
+          "query": [
+            "T1021",
+            "T1059",
+            "T1560"
+          ],
+          "replacements": {
+            "execute_beacon": "rdp_dc",
+            "rdp_dc": "execute_beacon"
+          }
+        }
+      }
+    },
+    "queries": 125
+  },
+  "netsupport-identity": {
+    "baseline": {
+      "known": {
+        "pooled": 8,
+        "pooled_only": 0
+      },
+      "possible": {
+        "pooled": 1013,
+        "pooled_only": 0
+      }
+    },
+    "baseline_shared_known": 7,
+    "interventions": {
+      "detach": {
+        "counts": {
+          "interventions": 80,
+          "with_fewer_shared_known": 51,
+          "with_pooled_only_known": 3,
+          "with_pooled_only_possible": 6,
+          "with_status_promotion": 0
+        },
+        "first_pooled_only_known_example": {
+          "changed_profile": "recorded",
+          "occurrences": [
+            "firewall_change",
+            "payload_run",
+            "detached-action"
+          ],
+          "promotions": {},
+          "query": [
+            "T1562",
+            "T1047",
+            "T1053"
+          ],
+          "replacements": {
+            "persistence_task": "detached-action"
+          }
+        }
+      },
+      "swap": {
+        "counts": {
+          "interventions": 1027,
+          "with_fewer_shared_known": 901,
+          "with_pooled_only_known": 949,
+          "with_pooled_only_possible": 1023,
+          "with_status_promotion": 1016
+        },
+        "first_pooled_only_known_example": {
+          "changed_profile": "recorded",
+          "occurrences": [
+            "backup_rdp",
+            "firewall_change",
+            "payload_run"
+          ],
+          "promotions": {
+            "UNRESOLVED_MAPPING -> SUPPORTED": {
+              "count": 2,
+              "example_query": [
+                "T1021",
+                "T1562",
+                "T1047"
+              ]
+            }
+          },
+          "query": [
+            "T1021",
+            "T1562",
+            "T1047"
+          ],
+          "replacements": {
+            "backup_rdp": "dc_discovery",
+            "dc_discovery": "backup_rdp"
+          }
+        }
+      }
+    },
+    "queries": 3375
+  },
+  "rdp": {
+    "baseline": {
+      "known": {
+        "pooled": 3,
+        "pooled_only": 0
+      },
+      "possible": {
+        "pooled": 8,
+        "pooled_only": 0
+      }
+    },
+    "baseline_shared_known": 0,
+    "interventions": {
+      "detach": {
+        "counts": {
+          "interventions": 14,
+          "with_fewer_shared_known": 0,
+          "with_pooled_only_known": 6,
+          "with_pooled_only_possible": 12,
+          "with_status_promotion": 0
+        },
+        "first_pooled_only_known_example": {
+          "changed_profile": "unresolved_cleanup",
+          "occurrences": [
+            "detached-action",
+            "account_removal_1",
+            "rdp_attempt_2"
+          ],
+          "promotions": {},
+          "query": [
+            "T1021",
+            "T1070",
+            "T1021"
+          ],
+          "replacements": {
+            "rdp_attempt_1": "detached-action"
+          }
+        }
+      },
+      "swap": {
+        "counts": {
+          "interventions": 19,
+          "with_fewer_shared_known": 0,
+          "with_pooled_only_known": 18,
+          "with_pooled_only_possible": 18,
+          "with_status_promotion": 15
+        },
+        "first_pooled_only_known_example": {
+          "changed_profile": "unresolved_cleanup",
+          "occurrences": [
+            "account_removal_2",
+            "rdp_attempt_2",
+            "account_removal_1"
+          ],
+          "promotions": {},
+          "query": [
+            "T1070",
+            "T1021",
+            "T1070"
+          ],
+          "replacements": {
+            "account_removal_1": "account_removal_2",
+            "account_removal_2": "account_removal_1"
+          }
+        }
+      }
+    },
+    "queries": 8
+  }
+}

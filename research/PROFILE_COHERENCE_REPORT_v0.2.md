@@ -76,6 +76,10 @@ The eight queries supported by every interpretation each have one known action t
 
 Withdrawing a single ordering row from one profile yields pooled status promotions in 11 of 88 interventions. There are 18 unsupported-to-unresolved cases, six unresolved-to-supported cases and one unsupported-to-supported case. In the last case, pooling reconstructs the NetSupport WMI witness with ordering links from different profiles. These counts describe controlled changes in ordering and leave mappings fixed. [Single-profile ordering withdrawals](experiments/profile_coherence_v0.2/README.md#withdrawing-an-ordering-row-from-one-profile)
 
+### Sensitivity to action alignment
+
+Assigning a fresh ID to one shared action in one profile produced pooled-only known witnesses in 16 of 109 controlled detachments, without changing any pooled query status. Swapping two shared IDs in one profile raised at least one pooled query status in 1,062 of 1,079 swaps. Both changes preserve every individual profile's answers because they rename vertices together with their mappings and edges. The swap counts measure deliberately imposed identity errors across the full declared set of pairs. They give no estimate of how often those errors occur in source review. [Design and group results](experiments/profile_coherence_v0.2/README.md#sensitivity-to-cross-profile-action-alignment)
+
 ### Sensitivity to technique mapping substitutions
 
 Replacing one known mapping in one profile with another parent technique from its group's vocabulary produced pooled-only witnesses in 168 of 978 controlled substitutions. In 164 of those substitutions, pooling also introduced a query with no known witness in any one profile. The other four produced unsupported pooled witnesses while the pooled and profile-coherent views agreed on all known-support statuses. This intervention holds the recorded action identities and ordering fixed. Its denominator measures the declared substitution space. [Design and results](experiments/profile_coherence_v0.2/README.md#technique-mapping-substitutions)
