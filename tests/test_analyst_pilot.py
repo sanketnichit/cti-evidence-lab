@@ -23,9 +23,10 @@ class AnalystPilotTests(unittest.TestCase):
                 self.assertEqual(keys.setdefault(task, signature), signature)
 
     def completed_response(self, group, participant, abstain=False):
-        _, key = packet(group)
-        response = response_template(group, key)
+        body, key = packet(group)
+        response = response_template(group, body, key)
         response["participant_id"] = participant
+        response["prior_exposure"] = "NO"
         for row in response["responses"]:
             expected = key[row["task"]]
             row["status"] = "CANNOT_TELL" if abstain else expected["status"]
@@ -89,8 +90,8 @@ class AnalystPilotTests(unittest.TestCase):
             summarize([incomplete])
 
     def test_scores_witnesses_and_abstention_separately(self):
-        _, key = packet("A")
-        response = response_template("A", key)
+        body, key = packet("A")
+        response = response_template("A", body, key)
         for row in response["responses"]:
             expected = key[row["task"]]
             row["status"] = expected["status"]
@@ -108,3 +109,19 @@ class AnalystPilotTests(unittest.TestCase):
         response["responses"].reverse()
         with self.assertRaises(ValueError):
             score(response)
+
+    def test_rejects_stale_packets_and_retains_exposure_denominators(self):
+        first = self.completed_response("A", "P1")
+        exposed = dict(self.completed_response("B", "P2"), prior_exposure="YES")
+        uncertain = dict(self.completed_response("C", "P3"), prior_exposure="UNSURE")
+        report = summarize([first, exposed, uncertain])
+        self.assertEqual(report["completed_packets"], 3)
+        self.assertEqual(report["participants"], 1)
+        self.assertEqual(report["overall"]["assigned"], 8)
+        self.assertEqual(report["excluded_prior_exposure_by_packet"]["YES"]["B"], 1)
+        self.assertEqual(report["excluded_prior_exposure_by_packet"]["UNSURE"]["C"], 1)
+        self.assertEqual(summarize([exposed])["overall"]["assigned"], 0)
+        with self.assertRaisesRegex(ValueError, "fingerprint"):
+            score(dict(first, design_sha256="0" * 64))
+        with self.assertRaisesRegex(ValueError, "prior exposure"):
+            summarize([dict(first, prior_exposure="")])

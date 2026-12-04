@@ -13,7 +13,7 @@ Eight fixed questions use two existing intrusion reports. Each report contribute
 | C | Domain controller, occurrence | RDP, technique |
 | D | Domain controller, technique | RDP, occurrence |
 
-Generate the packets from a clean checkout and record its commit. Give each participant only their packet and matching response template. The script and repository contain the scoring rules and case interpretations, so they should stay outside the participant materials. Record previous exposure and exclude anyone who already knows the task answers from the primary pilot summary. Preserve any such responses in a separate rehearsal log. Use anonymous participant IDs. Record withdrawals and incomplete submissions and report their counts by assignment, without filling in missing answers.
+Generate the packets from a clean checkout and record its commit. Give each participant only their packet and matching response template. The script and repository contain the scoring rules and case interpretations, so they should stay outside the participant materials. Ask whether the participant already knew any task answer. The primary summary includes completed packets with `prior_exposure` set to `NO` and counts `YES` and `UNSURE` separately by packet. Preserve excluded responses privately. Use anonymous participant IDs. Record withdrawals and incomplete submissions and report their counts by assignment without filling in missing answers.
 
 ```sh
 python scripts/analyst_pilot.py --build outputs/analyst_pilot
@@ -25,9 +25,11 @@ python scripts/analyst_pilot.py --summarize path/to/completed-A.json path/to/com
 
 The generated response templates contain a blank `participant_id`. Assign a short, anonymous ID before collecting a completed packet; keep any name-to-ID linkage outside the project. Do not commit real participant responses, contact details or consent records to the public repository. Keep the script, case records and answer key outside the participant materials. The `--summarize` command accepts **explicitly named completed response JSON files**, not the blank templates. It validates unique IDs and exact eight-task ordering, and rejects malformed or incomplete packets instead of silently turning missing answers into errors. Store partial packets and withdrawals in a separate recruitment log and disclose them.
 
+Keep `packet` and `design_sha256` as issued. The fingerprint binds the displayed packet and reference answers. At intake, score against the frozen revision. A fingerprint mismatch means the packet and scoring revision must be reconciled before the response can be included.
+
 The summary reports per-participant counts, each participant's occurrence-minus-technique differences, view totals, report totals, first/second block totals, packet allocation and incomplete four-person rotations. A witness correctness rate uses only the predeclared supported and unresolved questions in its denominator. Four participants provide one complete A/B/C/D rotation; an uneven or smaller sample is still displayed, never silently presented as balanced. The output is descriptive, with no significance test or ungrounded population inference. Do not interpret constructed test responses as actual participants.
 
-The technique-view packet now retains relation IDs with an explicit `UNKNOWN` marker when an endpoint mapping is missing. This marker is **not** a technique or evidence of a known mapping and must not be joined as though it were a shared action. It preserves visibility of uncertain relations without disclosing their occurrence endpoints; the occurrence view retains action identities. The change to view content requires regeneration and version pinning of all packets before the first real participant.
+The technique view retains relation IDs with an explicit `UNKNOWN` marker when an endpoint mapping is missing. The marker preserves visibility of uncertain relations without disclosing occurrence endpoints. The occurrence view retains action identities.
 
 ## Scoring and reporting
 

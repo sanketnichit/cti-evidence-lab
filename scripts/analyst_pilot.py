@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import defaultdict
@@ -12,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.investigate_sequence import load_case, profile_graph
+from src.record_json import load_object
 from src.sequence_investigation import investigate
 
 # Each report contributes support, mapping uncertainty, and two negative items.
@@ -49,6 +51,9 @@ def packet(group):
         "When you choose SUPPORTED or UNRESOLVED_MAPPING, give the two relation IDs for one witness. "
         "Leave relation IDs empty for the other responses.", "",
         "Work in packet order. Complete each question before proceeding. Use the supplied views and notes only.", "",
+        "In the response form, record prior_exposure as YES if you already knew any task answer, "
+        "NO if you did not, or UNSURE if you cannot determine this. Keep the packet identifier "
+        "and design fingerprint as supplied.", "",
     ]
     key = {}
     for block_order, (case_key, view) in enumerate(GROUPS[group], 1):
@@ -64,7 +69,7 @@ def packet(group):
             witnesses = answer["known_witnesses"] if answer["status"] == "SUPPORTED" else answer["unresolved_witnesses"]
             key[task_id] = {"view": view, "case": case_key, "block_order": block_order,
                             "status": answer["status"],
-                            "witnesses": [sorted(aliases[r] for r in w["relation_ids"]) for w in witnesses]}
+                            "witnesses": sorted(sorted(aliases[r] for r in w["relation_ids"]) for w in witnesses)}
             lines.extend([f"### {task_id} · {' → '.join(query)}", "",
                           f"Retained actions: {len(nodes)}. Unknown mappings: {sum(not labels for labels in mappings.values())}.", ""])
             if view == "occurrence":
@@ -98,14 +103,26 @@ def packet(group):
     return "\n".join(lines), key
 
 
-def response_template(group, key):
-    return {"packet": group, "participant_id": "", "responses": [
+def design_digest(body, key):
+    fields = json.dumps({"packet_text": body, "answer_key": key}, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(fields.encode("utf-8")).hexdigest()
+
+
+def response_template(group, body, key):
+    return {"packet": group, "design_sha256": design_digest(body, key),
+            "participant_id": "", "prior_exposure": "", "responses": [
         {"task": task, "status": "", "relation_ids": []} for task in key
     ]}
 
 
 def score(response):
-    _, key = packet(response["packet"])
+    group = response.get("packet")
+    if not isinstance(group, str) or group not in GROUPS:
+        raise ValueError("Use the assigned packet ID")
+    body, key = packet(group)
+    fingerprint = design_digest(body, key)
+    if response.get("design_sha256") != fingerprint:
+        raise ValueError("Response fingerprint differs from the current packet and answer key")
     rows = response["responses"]
     if [row["task"] for row in rows] != list(key):
         raise ValueError("Response tasks must appear exactly once in assigned packet order")
@@ -130,7 +147,7 @@ def score(response):
             "unresolved_called_supported": status == "SUPPORTED" and target["status"] == "UNRESOLVED_MAPPING",
             "status_and_witness_correct": correct and sorted(ids) in target["witnesses"] if target["witnesses"] else None,
         })
-    return {"packet": response["packet"], "items": results}
+    return {"packet": group, "design_sha256": fingerprint, "items": results}
 
 
 
@@ -159,6 +176,7 @@ def summarize(responses):
     participant_ids = set()
     all_items = []
     by_packet = Counter()
+    excluded = {status: Counter() for status in ("YES", "UNSURE")}
     for response in responses:
         if not isinstance(response, dict):
             raise ValueError("Each response must be a JSON object")
@@ -172,6 +190,12 @@ def summarize(responses):
         participant_ids.add(identifier)
         scored = score(response)
         group = scored["packet"]
+        exposure = response.get("prior_exposure")
+        if exposure not in ("NO", "YES", "UNSURE"):
+            raise ValueError("Record prior exposure as YES, NO or UNSURE for every completed response")
+        if exposure != "NO":
+            excluded[exposure][group] += 1
+            continue
         by_packet[group] += 1
         items = scored["items"]
         views = {view: _metrics([row for row in items if row["view"] == view])
@@ -181,6 +205,7 @@ def summarize(responses):
         participants.append({
             "participant_id": identifier,
             "packet": group,
+            "design_sha256": scored["design_sha256"],
             "per_view": views,
             "per_case": {
                 case: _metrics([row for row in items if row["case"] == case])
@@ -205,8 +230,12 @@ def summarize(responses):
     rotations = min(by_packet.get(group, 0) for group in GROUPS)
     return {
         "analysis_type": "DESCRIPTIVE_ANALYST_PILOT",
-        "status": "OBSERVED_RESPONSES_NOT_SOURCE_GOLD",
+        "status": "DESCRIPTIVE_COMPLETE_PACKETS",
+        "completed_packets": len(responses),
         "participants": len(participants),
+        "excluded_prior_exposure_by_packet": {
+            status: {group: counts[group] for group in GROUPS} for status, counts in excluded.items()
+        },
         "packet_balance": {group: by_packet[group] for group in GROUPS},
         "complete_four_packet_rotations": rotations,
         "participants_in_incomplete_rotation": len(participants) - 4 * rotations,
@@ -237,17 +266,17 @@ def main():
     mode.add_argument("--summarize", type=Path, nargs="+", metavar="COMPLETED_RESPONSE")
     args = parser.parse_args()
     if args.summarize:
-        print(json.dumps(summarize([json.loads(path.read_text(encoding="utf-8"))
+        print(json.dumps(summarize([load_object(path.read_bytes())
                                     for path in args.summarize]), indent=2))
         return
     if args.score:
-        print(json.dumps(score(json.loads(args.score.read_text(encoding="utf-8"))), indent=2))
+        print(json.dumps(score(load_object(args.score.read_bytes())), indent=2))
         return
     args.build.mkdir(parents=True, exist_ok=True)
     for group in GROUPS:
         body, key = packet(group)
-        (args.build / f"packet-{group}.md").write_text(body, encoding="utf-8")
-        write_json(args.build / f"response-{group}.json", response_template(group, key))
+        (args.build / f"packet-{group}.md").write_text(body, encoding="utf-8", newline="\n")
+        write_json(args.build / f"response-{group}.json", response_template(group, body, key))
     print("Generated four packets and response templates.")
 
 
