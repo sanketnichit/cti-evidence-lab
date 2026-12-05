@@ -9,6 +9,19 @@ The [protocol](PROTOCOL.md) was committed before retrieving the feed. The [15-it
 | [Recent Trends and Tactics of Agentic AI Attacks](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | One bounded episode assessed under “Cloud Platform Abuse.” The post contains other episodes outside the computed graph. |
 | [Dialing for Data](https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/) | Incident boundary uncertain. The Cinder passages give apparent order, but their cluster framing leaves the scope of the reported sequence open. |
 
+## Source snapshot verification
+
+Run `python -m examples.unit42_holdout --verify-sources /path/to/unit42` with the saved `feed.xml` and these four files:
+
+- `ai-threat-horizon.html`
+- `cve-2026-123633-nginx-http2-vulnerability.html`
+- `autonomous-ai-agent-threat-campaigns.html`
+- `com-affiliate-vishing-attacks.html`
+
+The command checks the raw SHA-256 hashes, regenerates every metadata row from the RSS snapshot, and checks the four selected GUIDs under the declared UTC ordering and tie rule. The feed hash is in [frame.json](frame.json), and article hashes are in [assessment.json](assessment.json). Reproduction without these files checks the selection from the recorded metadata and marks it `RECORDED_FRAME_ONLY`. The raw inputs and reviewer snapshots stay outside the public archive. The audit verifies the original exploratory source snapshots. Equivalence with the copies the reviewers read remains unverified.
+
+On 5 December 2026, the live feed and the article containing the assessed episode both returned HTTP 200 with bytes different from the frozen copies. This check establishes a byte mismatch. Whether the report's relevant prose changed was outside its scope. [Publisher feed](https://unit42.paloaltonetworks.com/feed/) · [Article containing the assessed episode](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/)
+
 ## Scoped query comparison
 
 The cloud episode ties the failed first attempt and later acquisition to the same target and places service discovery after authentication. The primary reading assigns `T1552` to the first two actions and `T1526` to the reported service discovery. ATT&CK v12.1 places the metadata-access sub-technique under `T1552` and describes service enumeration under `T1526`. The second reading withholds the later acquisition mapping because the sentence may establish an intermediate token rather than the credential acquisition itself. It keeps the recorded chronology. [Pinned ATT&CK data](https://github.com/mitre-attack/attack-stix-data/blob/master/enterprise-attack/enterprise-attack-12.1.json)

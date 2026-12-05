@@ -36,7 +36,7 @@ The output archive is `outputs/submission/CTI_Evidence_Lab_Submission.zip`. It c
 
 ## Source verification
 
-Without source paths, reproduction uses the recorded audits and reports `RECORDED_AUDIT_ONLY`. Fresh checks require local copies:
+Without source paths, reproduction uses the recorded audits and labels their verification modes. Fresh checks require local copies:
 
 ```sh
 python scripts/reproduce_study.py --corpus-root /path/to/AnnoCTR/all --recover-crlf
@@ -64,12 +64,15 @@ python scripts/reproduce_study.py \
   --holdout-source-directory /path/to/dfir-holdout \
   --cisa-pdf-directory /path/to/cisa \
   --microsoft-pdf-directory /path/to/microsoft \
-  --attack-taxonomy /path/to/enterprise-attack-12.1.json
+  --attack-taxonomy /path/to/enterprise-attack-12.1.json \
+  --unit42-source-directory /path/to/unit42
 ```
 
 The DFIR holdout directory uses `21520.html` and `22587.html`. The CISA directory uses `AA24-046A.pdf` and `AA25-266A.pdf`. The Microsoft directory uses `report-1.pdf` and `excluded-report-4.pdf`, whose cover documents the link mismatch for installment 2. The taxonomy argument rechecks the discovery and execution parent lists against the pinned STIX file.
 
 Each source argument is optional. The archive's `validation.json` records the verification mode for each input group. If a provided file fails its integrity check, the run fails. The archive records source locators and audit results without including the downloaded files.
+
+The Unit 42 audit requires the original `feed.xml` and the four saved articles named by their URL slugs with `.html` appended. The standalone check is `python -m examples.unit42_holdout --verify-sources /path/to/unit42`. It replays the feed selection and checks the article hashes. Use the saved bytes from the recorded retrieval. Fetching the same URLs later may yield a different feed or different HTML. [Snapshot names and scope](../research/experiments/unit42_holdout_v0.2/README.md#source-snapshot-verification)
 
 ## Individual analyses
 
@@ -113,6 +116,7 @@ Run `python -m examples.profile_scaling --output outputs/profile-scaling.json` t
 | `profile_mapping_stress.json`, `profile_ordering_stress.json`, `recorded_profile_completion_rules.json` | Controlled interventions and mapping-completion rules |
 | `profile_alignment_stress.json` | Sensitivity to detaching or swapping shared action IDs in one interpretation |
 | `attack_flow_coverage.json`, `unit42_holdout.json` | External field coverage and queries for the scoped publisher holdout |
+| `unit42_source_integrity.json` | Unit 42 sampling replay and count of exact article snapshots checked |
 | `validation.json` | Suite results, commit, runtime and verification modes |
 | `manifest.json` | SHA-256 for every packaged file except the manifest itself |
 

@@ -22,6 +22,8 @@ python scripts/compare_sequence_profiles.py --verify outputs/review-wmi.json
 
 The [reproduction guide](../docs/REPRODUCIBILITY.md) lists optional publisher snapshots for fresh evidence-binding checks. A binding check confirms source identity and location. The source-review instruments ask whether those passages support the interpretation.
 
+The archived Unit 42 metadata reproduces the four-post selection. An exact source audit additionally requires the saved RSS feed and four article snapshots. The live feed and scoped article no longer matched the recorded bytes when checked on 5 December 2026. [Unit 42 snapshot verification](experiments/unit42_holdout_v0.2/README.md#source-snapshot-verification)
+
 ## Questions for the academic reviewer
 
 - Does an occurrence-level sequence capture the intended question, and do the assumptions about identifiers, order and missing labels hold for the evidence supplied?

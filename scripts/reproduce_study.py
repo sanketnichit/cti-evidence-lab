@@ -52,7 +52,7 @@ from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, r
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
 from examples.profile_alignment_stress import RESULTS as ALIGNMENT_STRESS_RESULTS, run as run_alignment_stress
 from examples.attack_flow_coverage import run as run_attack_flow_coverage
-from examples.unit42_holdout import run as run_unit42_holdout
+from examples.unit42_holdout import run as run_unit42_holdout, source_audit as audit_unit42
 from scripts.compare_sequence_profiles import GROUPS, NETSUPPORT_WITHDRAWAL, RDP_WITHDRAWAL
 from scripts.compare_sequence_profiles import compare_completion_rules, ordering_replay
 from scripts.compare_sequence_profiles import export as profile_export, verify as verify_profile_export
@@ -121,6 +121,7 @@ def main():
     parser.add_argument("--cisa-pdf-directory", type=Path, help="Saved PDFs for both CISA advisories")
     parser.add_argument("--microsoft-pdf-directory", type=Path, help="Saved Microsoft incident PDF and mislinked PDF")
     parser.add_argument("--attack-taxonomy", type=Path, help="Pinned ATT&CK STIX file for checking the discovery tactic lists")
+    parser.add_argument("--unit42-source-directory", type=Path, help="Saved Unit 42 feed.xml and four article HTML snapshots")
     parser.add_argument("--recover-crlf", action="store_true")
     parser.add_argument("--allow-dirty", action="store_true", help="Development only; manifest records uncommitted inputs")
     parser.add_argument("--pdf", action="store_true", help="Render the report; requires reportlab")
@@ -287,6 +288,9 @@ def main():
     write_json(destination / "profile_alignment_stress.json", alignment_stress)
     write_json(destination / "attack_flow_coverage.json", run_attack_flow_coverage())
     write_json(destination / "unit42_holdout.json", run_unit42_holdout())
+    unit42_audit = audit_unit42(args.unit42_source_directory)
+    write_json(destination / "unit42_source_integrity.json", unit42_audit)
+    result["unit42_source_audit_mode"] = unit42_audit["mode"]
     verify_unit42_alignment_aggregate()
     profile_example = profile_export("netsupport-identity", ["T1562", "T1047", "T1053"])
     verify_profile_export(profile_example)
@@ -341,6 +345,7 @@ def main():
                        "profile_mapping_stress.json", "profile_ordering_stress.json", "profile_alignment_stress.json",
                        "bounded_profile_example.json",
                        "recorded_profile_completion_rules.json", "attack_flow_coverage.json", "unit42_holdout.json",
+                       "unit42_source_integrity.json",
                        *withdrawal_examples]
     if args.pdf or args.profile_pdf:
         from scripts.build_report_pdf import REPORTS, build
