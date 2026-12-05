@@ -51,3 +51,12 @@ python scripts/review_domain_controller_citations.py \
 Keep that output private. Supply `--source-html` and `--second-source-html` to check the respective reviewer snapshots when available. The comparison retains exposure and snapshot status. Assessed rows from a partial return still contribute to agreement. Exact cuts require a decision on every row. For a partial return, report the bounds and unresolved status separately from the exact cuts. [Bounds and assumptions](experiments/profile_coherence_v0.2/README.md#partial-citation-returns)
 
 For the Unit 42 follow-up, use the two separate four-post packets. Compare post coverage before aligning episode and action boundaries. Report the shared, comparable witness universe and preserve unassessed posts in the denominator table. [Packet commands and analysis procedure](experiments/unit42_holdout_v0.2/PROTOCOL.md#independent-follow-up)
+
+For the RDP subset finding, use the separate answer-free instrument. It fixes four action prompts and four ordering pairs and asks reviewers to assess the occurrences, nominate parent labels where justified, and cite evidence. The instruction to assess each ordering pair directly preserves the distinction between a stated edge and transitive inference. [Reviewer instructions](case_studies/dfir_rdp_sequence_v0.2/REVIEW_GUIDE.md)
+
+```sh
+python scripts/review_rdp_interpretation.py --reviewer R03 --output outputs/rdp-interpretation-R03.zip
+python scripts/review_rdp_interpretation.py --return-form left.json --compare-with right.json --output outputs/review-intake/rdp-comparison.json
+```
+
+Freeze the original returns and their exposure declarations before comparison. Use `--source-html` and `--second-source-html` to check publisher snapshots when provided. Compare exact occurrence and ordering decisions among rows both reviewers assessed. For actions both reported, distinguish matching known labels from mappings unresolved by both. Replay the three affected queries separately on each return with fully assessed occurrence and ordering rows, retaining open completion for unresolved labels. Keep the individual returns and comparison private. Use these descriptive counts for the one selected case, conditional on the fixed action prompts. Unverified snapshots and prior exposure limit claims of independent corroboration.

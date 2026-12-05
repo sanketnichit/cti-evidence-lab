@@ -18,6 +18,7 @@ from scripts.build_report_tex import build as build_tex
 from scripts.incident_source_review import build as incident_packet
 from scripts.investigate_sequence import load_case
 from scripts.review_domain_controller_citations import write_packet as citation_packet
+from scripts.review_rdp_interpretation import write_packet as rdp_packet
 from scripts.verify_study_archive import verify_archive
 
 
@@ -57,7 +58,7 @@ used for reproduction. The standalone TeX source is in its own ZIP.
 
 Send each first-pass source reviewer only their assigned file from
 `instruments/`. Keep the manuscript, expected results and other returns
-outside that first pass. The brief covers both tasks and how to compare
+outside that first pass. The brief covers the source tasks and how to compare
 genuine returns privately. Independent primary source review and analyst
 evaluation remain open.
 """
@@ -75,11 +76,14 @@ evaluation remain open.
         build_tex(tex)
         files[tex.name] = tex.read_bytes()
         case = load_case("domain-controller")
+        rdp_case = load_case("rdp")
         for reviewer in reviewers:
             incident = incident_packet(directory, reviewer)
             citations = directory / f"domain-controller-citations-{reviewer}.zip"
             citation_packet(citations, case, reviewer)
-            for packet in (incident, citations):
+            rdp = directory / f"rdp-interpretation-{reviewer}.zip"
+            rdp_packet(rdp, rdp_case, reviewer)
+            for packet in (incident, citations, rdp):
                 files["instruments/" + packet.name] = packet.read_bytes()
 
     output.parent.mkdir(parents=True, exist_ok=True)

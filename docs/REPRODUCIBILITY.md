@@ -169,7 +169,7 @@ After reproducing with `--profile-pdf`, assemble the private review package from
 python scripts/build_academic_review.py --reproduction outputs/v02-reproduction/CTI_Evidence_Lab_Submission.zip --output outputs/v02-review.zip --reviewers R03 R04
 ```
 
-The command checks the study archive against Git and copies the draft PDF from that archive. It builds the TeX source and four blank packets from the same checkout and prints the review ZIP's SHA-256. Share the complete ZIP with an academic reviewer. For blinded first-pass source review, share only the assigned instrument ZIP.
+The command checks the study archive against Git and copies the draft PDF from that archive. It builds the TeX source and six blank packets from the same checkout and prints the review ZIP's SHA-256. Share the complete ZIP with an academic reviewer. For blinded first-pass source review, share only the assigned instrument ZIP.
 
 `--pdf` on the complete reproduction command includes the rendered manuscript in the archive. `scripts/build_query_figure.py` generates the vector counterexample figure. The archive includes recomputed `incident_holdout_results.json`, `cisa_extension_results.json` and `microsoft_series_results.json`. The main reproduction checks those results against the committed records. To verify paragraph or page hashes against saved publisher copies, use the optional source checks for [DFIR](../research/experiments/incident_holdout_v0.1/README.md), [CISA](../research/experiments/cisa_incident_extension_v0.1/README.md) and [Microsoft](../research/experiments/microsoft_incident_series_v0.1/README.md).
 
