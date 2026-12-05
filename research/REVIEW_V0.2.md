@@ -12,7 +12,7 @@ Read the [manuscript](PROFILE_COHERENCE_REPORT_v0.2.md) first. The question is w
 
 ## Reproduce
 
-Use Python 3.11 or later and Git from the checked-out revision recorded in the reproduction archive.
+Use Python 3.11 or later and Git. Check out the recorded revision or replay directly from the extracted study ZIP. [Archive replay instructions](../docs/REPRODUCIBILITY.md#replay-directly-from-the-study-zip)
 
 ```sh
 python scripts/reproduce_study.py

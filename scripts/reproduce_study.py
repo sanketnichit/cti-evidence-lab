@@ -12,6 +12,7 @@ import platform
 import subprocess
 import sys
 import zipfile
+from io import BytesIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +79,24 @@ def source_snapshot(root, commit, *, dirty):
     return {path: (root / path).read_bytes() for path in paths if (root / path).is_file()}
 
 
+def archive_source_snapshot(root, path):
+    raw = path.read_bytes()
+    verified = verify_archive(BytesIO(raw))
+    if verified["working_tree_dirty"]:
+        raise ValueError("Archive replay requires a study ZIP made from a clean source snapshot")
+    prefix = "cti-evidence-lab/"
+    with zipfile.ZipFile(BytesIO(raw)) as archive:
+        files = {name.removeprefix(prefix): archive.read(name)
+                 for name in archive.namelist() if name.startswith(prefix)}
+    if not files:
+        raise ValueError("Study ZIP contains no source files")
+    for name, data in files.items():
+        actual = (root / name).resolve()
+        if not actual.is_relative_to(root.resolve()) or not actual.is_file() or actual.read_bytes() != data:
+            raise ValueError(f"Extracted source differs from the study ZIP: {name}")
+    return verified["commit"], files, hashlib.sha256(raw).hexdigest()
+
+
 def verify_package_checksums():
     base = ROOT / "research/schema_reconstruction/CTI_Annotation_Schema_RECON_v0.1"
     paths = set()
@@ -124,7 +143,10 @@ def main():
     parser.add_argument("--attack-taxonomy", type=Path, help="Pinned ATT&CK STIX file for checking the discovery tactic lists")
     parser.add_argument("--unit42-source-directory", type=Path, help="Saved Unit 42 feed.xml and four article HTML snapshots")
     parser.add_argument("--recover-crlf", action="store_true")
-    parser.add_argument("--allow-dirty", action="store_true", help="Development only; manifest records uncommitted inputs")
+    source_mode = parser.add_mutually_exclusive_group()
+    source_mode.add_argument("--allow-dirty", action="store_true", help="Development only; manifest records uncommitted inputs")
+    source_mode.add_argument("--from-archive", type=Path,
+                             help="Replay from an extracted study source tree using its original verified ZIP")
     parser.add_argument("--pdf", action="store_true", help="Render the report; requires reportlab")
     parser.add_argument("--profile-pdf", action="store_true",
                         help="Package the v0.2 manuscript PDF (requires ReportLab and Arial or DejaVu Sans)")
@@ -132,12 +154,20 @@ def main():
     destination = args.output_dir.resolve()
     if not destination.is_relative_to((ROOT / "outputs").resolve()):
         parser.error("Output must be under ignored outputs/ to prevent committing generated source data")
-    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip())
-    if dirty and not args.allow_dirty:
-        parser.error("Commit the working tree first, or use --allow-dirty for a clearly marked development build")
+    archived_files = None
+    if args.from_archive is None:
+        dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip())
+        if dirty and not args.allow_dirty:
+            parser.error("Commit the working tree first, or use --allow-dirty for a clearly marked development build")
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        provenance = {"source_snapshot_mode": "WORKING_TREE" if dirty else "GIT_COMMIT"}
+    else:
+        commit, archived_files, archive_hash = archive_source_snapshot(ROOT, args.from_archive)
+        dirty = False
+        provenance = {"source_snapshot_mode": "VERIFIED_ARCHIVE", "input_study_zip_sha256": archive_hash}
     destination.mkdir(parents=True, exist_ok=True)
-    result = {"repository_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-              "working_tree_dirty": dirty, "python_version": platform.python_version(),
+    repository_state = {"repository_commit": commit, "working_tree_dirty": dirty}
+    result = {**repository_state, **provenance, "python_version": platform.python_version(),
               "package_checksums_verified": verify_package_checksums(), "test_suites": []}
     suites = ["tests"] + [f"research/schema_reconstruction/CTI_Annotation_Schema_RECON_v0.{v}/tests" for v in range(1, 5)]
     for suite in suites:
@@ -322,7 +352,7 @@ def main():
         external_audit = audit_external_sources(external_selection, external_review, args.corpus_root, args.recover_crlf)
         result["external_source_audit_mode"] = "LOCAL_CORPUS_RECHECKED"
     write_json(destination / "external_sequence_source_integrity.json", external_audit)
-    build_investigator(destination / "sequence_investigator.html")
+    build_investigator(destination / "sequence_investigator.html", repository_state=repository_state)
     result["status"] = "PASS_EXPLORATORY_REPRODUCTION_NOT_GOLD_VALIDATION"
     write_json(destination / "manuscript_counts.json", verify_manuscript_counts(destination))
     write_json(destination / "validation.json", result)
@@ -357,13 +387,13 @@ def main():
                 build(destination / name, version=version,
                       revision=result["repository_commit"] if not dirty else "main")
                 generated_names.append(name)
-    files = source_snapshot(ROOT, result["repository_commit"], dirty=dirty)
+    files = archived_files if archived_files is not None else source_snapshot(ROOT, commit, dirty=dirty)
     if any(p.startswith(("data/raw/", "outputs/")) and not p.endswith(".gitkeep") for p in files):
         raise ValueError("Refusing to package tracked raw sources or private outputs")
     package = destination / "CTI_Evidence_Lab_Submission.zip"
     payload = {"cti-evidence-lab/" + path: data for path, data in files.items()}
     payload.update({"generated/" + name: (destination / name).read_bytes() for name in generated_names})
-    manifest = {"repository_commit": result["repository_commit"], "working_tree_dirty": dirty,
+    manifest = {**repository_state, **provenance,
                 "files_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(payload.items())}}
     write_json(destination / "manifest.json", manifest)
     payload["manifest.json"] = (destination / "manifest.json").read_bytes()

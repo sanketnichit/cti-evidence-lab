@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from scripts.reproduce_study import source_snapshot
+from scripts.reproduce_study import archive_source_snapshot, source_snapshot
 from scripts.verify_study_archive import verify_archive
 
 
@@ -48,6 +48,11 @@ class StudyArchiveTests(unittest.TestCase):
             write_archive({path: b"result\n", "generated/result.json": b"{}\n"})
             result = verify_archive(archive_path, expected_commit=commit, git_repository=root)
             self.assertEqual(result["verified_git_source_members"], 1)
+            with self.assertRaisesRegex(ValueError, "Extracted source differs"):
+                archive_source_snapshot(root, archive_path)
+            source.write_bytes(b"result\n")
+            self.assertEqual(archive_source_snapshot(root, archive_path),
+                             (commit, {"result.txt": b"result\n"}, hashlib.sha256(archive_path.read_bytes()).hexdigest()))
             write_archive({path: b"result\r\n"})
             self.assertEqual(verify_archive(archive_path)["verified_members"], 1)
             with self.assertRaisesRegex(ValueError, "source differs from the Git commit"):
@@ -58,6 +63,8 @@ class StudyArchiveTests(unittest.TestCase):
             write_archive({path: b"result\n"}, dirty=True)
             with self.assertRaisesRegex(ValueError, "requires a clean"):
                 verify_archive(archive_path, git_repository=root)
+            with self.assertRaisesRegex(ValueError, "clean source snapshot"):
+                archive_source_snapshot(root, archive_path)
 
     def test_rewritten_member_with_valid_crc_fails_manifest_verification(self):
         data = b"recorded result"

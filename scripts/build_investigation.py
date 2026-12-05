@@ -58,7 +58,7 @@ def pooling_control():
                          ("A", "B", "C"), summary_only=True)
 
 
-def build(destination):
+def build(destination, *, repository_state=None):
     cases = []
     for key in AVAILABLE_CASES:
         case = load_case(key)
@@ -86,11 +86,15 @@ def build(destination):
             vocabulary = next(p["vocabulary"] for p in profiles if p["level"] == "parent")
             entry["comparison"] = browser_comparison(group, case, vocabulary)
         cases.append(entry)
+    if repository_state is None:
+        repository_state = {
+            "repository_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+            "working_tree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip()),
+        }
     payload = {"cases": cases, "pooling_control": pooling_control(),
                "ordering_replays": {group: ordering_replay(scenario)
                                     for scenario, (group, _, _, _) in ORDERING_WITHDRAWALS.items()},
-               "repository_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-               "working_tree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip())}
+               **repository_state}
     # JSON remains inert even if a future source title contains an HTML closing tag.
     serialized = json.dumps(payload, separators=(",", ":"), ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     template = (ROOT / "web/investigation.html").read_text(encoding="utf-8")
