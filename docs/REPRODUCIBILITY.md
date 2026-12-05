@@ -158,6 +158,8 @@ python verify_study_archive.py CTI_Evidence_Lab_Submission.zip
 
 The verifier reads the ZIP in place and checks exact membership and every SHA-256 against the enclosed manifest. It reports the manifest's commit and whether the package was built from a dirty checkout. Add `--expect-commit` with a full commit ID from the GitHub run to compare against that recorded revision. This verifies package integrity against the supplied manifest. The repository also provides a copy of the script. [Standalone verifier](../scripts/verify_study_archive.py)
 
+To check a clean package against a trusted clone containing the declared commit, add `--verify-git /path/to/cti-evidence-lab`. The verifier compares every bundled source path and its bytes with the committed Git blobs. The generated results still need to be reproduced to establish that they follow from those sources and the declared inputs. GitHub Actions runs the source check before uploading the draft artifact.
+
 `--pdf` on the complete reproduction command includes the rendered manuscript in the archive. `scripts/build_query_figure.py` generates the vector counterexample figure. The archive includes recomputed `incident_holdout_results.json`, `cisa_extension_results.json` and `microsoft_series_results.json`. The main reproduction checks those results against the committed records. To verify paragraph or page hashes against saved publisher copies, use the optional source checks for [DFIR](../research/experiments/incident_holdout_v0.1/README.md), [CISA](../research/experiments/cisa_incident_extension_v0.1/README.md) and [Microsoft](../research/experiments/microsoft_incident_series_v0.1/README.md).
 
 ## Continuous integration

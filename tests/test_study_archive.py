@@ -32,6 +32,33 @@ class StudyArchiveTests(unittest.TestCase):
             self.assertEqual(source_snapshot(root, commit, dirty=True),
                              {"result.txt": b"result\r\n", "draft.txt": b"draft\n"})
 
+            archive_path = root / "archive.zip"
+            path = "cti-evidence-lab/result.txt"
+
+            def write_archive(files, *, dirty=False):
+                manifest = {
+                    "repository_commit": commit, "working_tree_dirty": dirty,
+                    "files_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in files.items()},
+                }
+                with ZipFile(archive_path, "w") as archive:
+                    for name, data in files.items():
+                        archive.writestr(name, data)
+                    archive.writestr("manifest.json", json.dumps(manifest))
+
+            write_archive({path: b"result\n", "generated/result.json": b"{}\n"})
+            result = verify_archive(archive_path, expected_commit=commit, git_repository=root)
+            self.assertEqual(result["verified_git_source_members"], 1)
+            write_archive({path: b"result\r\n"})
+            self.assertEqual(verify_archive(archive_path)["verified_members"], 1)
+            with self.assertRaisesRegex(ValueError, "source differs from the Git commit"):
+                verify_archive(archive_path, git_repository=root)
+            write_archive({"generated/result.json": b"{}\n"})
+            with self.assertRaisesRegex(ValueError, "source membership differs"):
+                verify_archive(archive_path, git_repository=root)
+            write_archive({path: b"result\n"}, dirty=True)
+            with self.assertRaisesRegex(ValueError, "requires a clean"):
+                verify_archive(archive_path, git_repository=root)
+
     def test_rewritten_member_with_valid_crc_fails_manifest_verification(self):
         data = b"recorded result"
         member = "generated/results.json"

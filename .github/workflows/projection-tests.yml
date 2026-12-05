@@ -138,7 +138,7 @@ jobs:
         run: python scripts/reproduce_study.py --profile-pdf --output-dir outputs/ci-reproduction
       - name: Verify the study ZIP from its manifest
         run: |
-          python scripts/verify_study_archive.py outputs/ci-reproduction/CTI_Evidence_Lab_Submission.zip --expect-commit "${GITHUB_SHA}"
+          python scripts/verify_study_archive.py outputs/ci-reproduction/CTI_Evidence_Lab_Submission.zip --expect-commit "${GITHUB_SHA}" --verify-git .
           cp scripts/verify_study_archive.py outputs/ci-reproduction/verify_study_archive.py
       - name: Upload the v0.2 manuscript and reproduction package
         uses: actions/upload-artifact@v4

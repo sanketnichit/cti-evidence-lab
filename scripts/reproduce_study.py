@@ -12,7 +12,6 @@ import platform
 import subprocess
 import sys
 import zipfile
-from io import BytesIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +56,7 @@ from scripts.investigate_sequence import certificate as investigation_certificat
 from scripts.evaluate_incident_holdout import DIRECTORY as HOLDOUT, run as run_holdout
 from scripts.evaluate_cisa_extension import DIRECTORY as CISA, run as run_cisa
 from scripts.evaluate_microsoft_series import DIRECTORY as MICROSOFT, run as run_microsoft
-from scripts.verify_study_archive import verify_archive
+from scripts.verify_study_archive import committed_files, verify_archive
 
 
 def write_json(path, value):
@@ -66,25 +65,7 @@ def write_json(path, value):
 
 def source_snapshot(root, commit, *, dirty):
     if not dirty:
-        tree = subprocess.check_output(["git", "ls-tree", "-rz", commit], cwd=root)
-        blobs = {}
-        for entry in tree.split(b"\0")[:-1]:
-            metadata, path = entry.split(b"\t", 1)
-            _, kind, object_id = metadata.split()
-            if kind == b"blob":
-                blobs[path.decode("utf-8")] = object_id
-        raw = subprocess.check_output(["git", "cat-file", "--batch"], cwd=root,
-                                      input=b"".join(oid + b"\n" for oid in blobs.values()))
-        payload = {}
-        with BytesIO(raw) as stream:
-            for path, expected in blobs.items():
-                object_id, kind, byte_count = stream.readline().split()
-                if object_id != expected or kind != b"blob":
-                    raise ValueError(f"Unexpected committed Git object for {path}")
-                payload[path] = stream.read(int(byte_count))
-                if stream.read(1) != b"\n":
-                    raise ValueError(f"Incomplete committed Git object for {path}")
-        return payload
+        return committed_files(root, commit)
 
     raw = subprocess.check_output(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=root)
