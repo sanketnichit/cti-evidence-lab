@@ -79,6 +79,26 @@ def verify_omission_claim(omission):
         raise ValueError("The manuscript's profile-omission counts differ from the reproduced results")
 
 
+def verify_unit42_alignment_aggregate():
+    path = ARTIFACTS.parent / "unit42_holdout_v0.2/alignment_sensitivity_aggregate.json"
+    row = json.loads(path.read_bytes())
+    matches, shared = row["aligned_action_pairs"], row["shared_action_paths"]
+    histogram = row["shared_paths_remaining_after_one_pair_omission"]
+    minimum = row["minimum_pairs_to_remove_all_shared_paths"]
+    if (sum(histogram.values()) != matches
+            or sum((shared - int(left)) * n for left, n in histogram.items()) != 3 * shared
+            or any(side["paths_in_alignment"] + side["paths_outside_alignment"] != side["submitted_paths"]
+                   or side["paths_in_alignment"] < shared for side in row["returned_path_scope"])):
+        raise ValueError("The Unit 42 alignment and path counts do not reconcile")
+    known = row["shared_paths_with_matching_known_labels"]
+    compatible = row["shared_paths_with_compatible_partial_labels"]
+    one_sided = row["shared_paths_with_compatible_labels_and_one_fully_mapped_return"]
+    if known != 0 or compatible != one_sided or compatible != shared:
+        raise ValueError("Recheck the manuscript's Unit 42 mapping-compatibility result")
+    if f"at least {minimum} of {matches} matched action pairs" not in MANUSCRIPT.read_text(encoding="utf-8"):
+        raise ValueError("The manuscript's Unit 42 omission count differs from the checked aggregate")
+
+
 def verify_representation_comparison(comparison, uncertainty, identity):
     counts = comparison["finite"]["counts"]
     text = MANUSCRIPT.read_text(encoding="utf-8")

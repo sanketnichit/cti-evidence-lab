@@ -46,7 +46,7 @@ from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS,
 from examples.shared_source_sensitivity import JOINT_CUT_RESULTS, minimum_joint_cuts
 from examples.profile_coherence_summary import (
     verify_abstract, verify_branching_table, verify_omission_claim, verify_representation_comparison,
-    verify_table as verify_profile_table,
+    verify_table as verify_profile_table, verify_unit42_alignment_aggregate,
 )
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
@@ -287,6 +287,7 @@ def main():
     write_json(destination / "profile_alignment_stress.json", alignment_stress)
     write_json(destination / "attack_flow_coverage.json", run_attack_flow_coverage())
     write_json(destination / "unit42_holdout.json", run_unit42_holdout())
+    verify_unit42_alignment_aggregate()
     profile_example = profile_export("netsupport-identity", ["T1562", "T1047", "T1053"])
     verify_profile_export(profile_example)
     write_json(destination / "profile_comparison_example.json", profile_example)

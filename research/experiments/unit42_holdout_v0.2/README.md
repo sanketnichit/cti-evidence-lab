@@ -20,3 +20,13 @@ python -m examples.unit42_holdout
 ```
 
 Two reviewers subsequently completed the four-post packet separately. They agreed on coverage for two of three eligible posts. On the one post both found assessable, their aligned graphs shared three action sequences and zero fully mapped witnesses. The manuscript reports the aggregate results and the limits of the alignment. [Review results](../../PROFILE_COHERENCE_REPORT_v0.2.md#separately-completed-unit-42-source-reviews)
+
+## Sensitivity of the frozen alignment
+
+This post hoc analysis uses the two frozen returns for the one post that both reviewers found assessable. The reviewers submitted three and five ordered action paths respectively. The one-to-one alignment retains three from each return. The two excluded paths touch at least one action outside the common alignment. The calculation keeps original correspondence, directions and labels fixed.
+
+Removing one of the 16 matched action pairs leaves one shared path in 2 cases, two in 5 cases and all three in 9 cases. Losing all three requires two omissions. Six different sets of two matched pairs suffice. These deletion controls measure dependence on the existing alignment. Alternative correspondences remain unassessed.
+
+None of the three paths has matching known labels throughout in both returns. In all three, one return supplies a full assignment and the other supplies a compatible partial assignment. Here compatibility means no opposed known label at any aligned action in that path. Treating the supplied labels as admissible completions could recover all three matches. It gives no independent support to the missing labels. [Anonymized counts](alignment_sensitivity_aggregate.json)
+
+The analyst can recompute these aggregates locally with `scripts/analyze_unit42_alignment.py`, the two frozen return directories in alignment order, the private alignment file and its recorded SHA-256. The procedure verifies the original return and form checksums, then counts paths directly. The public aggregate contains no action IDs, evidence excerpts, individual rationales or private file hashes.

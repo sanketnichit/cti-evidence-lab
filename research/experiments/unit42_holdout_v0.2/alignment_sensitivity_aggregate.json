@@ -1,0 +1,26 @@
+{
+  "aligned_action_pairs": 16,
+  "returned_path_scope": [
+    {
+      "submitted_paths": 3,
+      "paths_in_alignment": 3,
+      "paths_outside_alignment": 0
+    },
+    {
+      "submitted_paths": 5,
+      "paths_in_alignment": 3,
+      "paths_outside_alignment": 2
+    }
+  ],
+  "shared_action_paths": 3,
+  "shared_paths_remaining_after_one_pair_omission": {
+    "1": 2,
+    "2": 5,
+    "3": 9
+  },
+  "minimum_pairs_to_remove_all_shared_paths": 2,
+  "number_of_minimum_removal_sets": 6,
+  "shared_paths_with_matching_known_labels": 0,
+  "shared_paths_with_compatible_partial_labels": 3,
+  "shared_paths_with_compatible_labels_and_one_fully_mapped_return": 3
+}
