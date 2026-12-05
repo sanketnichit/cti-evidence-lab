@@ -48,6 +48,7 @@ from examples.profile_coherence_summary import (
     verify_abstract, verify_branching_table, verify_omission_claim, verify_representation_comparison,
     verify_table as verify_profile_table, verify_unit42_alignment_aggregate,
 )
+from examples.profile_manuscript_counts import verify_counts as verify_manuscript_counts
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
 from examples.profile_alignment_stress import RESULTS as ALIGNMENT_STRESS_RESULTS, run as run_alignment_stress
@@ -323,6 +324,7 @@ def main():
     write_json(destination / "external_sequence_source_integrity.json", external_audit)
     build_investigator(destination / "sequence_investigator.html")
     result["status"] = "PASS_EXPLORATORY_REPRODUCTION_NOT_GOLD_VALIDATION"
+    write_json(destination / "manuscript_counts.json", verify_manuscript_counts(destination))
     write_json(destination / "validation.json", result)
     generated_names = ["representation_controls.json", "representation_controls.md", "finite_checks.json",
                        "source_integrity.json", "exploratory_review.json", "validation.json",
@@ -345,7 +347,7 @@ def main():
                        "profile_mapping_stress.json", "profile_ordering_stress.json", "profile_alignment_stress.json",
                        "bounded_profile_example.json",
                        "recorded_profile_completion_rules.json", "attack_flow_coverage.json", "unit42_holdout.json",
-                       "unit42_source_integrity.json",
+                       "unit42_source_integrity.json", "manuscript_counts.json",
                        *withdrawal_examples]
     if args.pdf or args.profile_pdf:
         from scripts.build_report_pdf import REPORTS, build

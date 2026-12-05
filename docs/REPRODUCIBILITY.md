@@ -117,10 +117,13 @@ Run `python -m examples.profile_scaling --output outputs/profile-scaling.json` t
 | `profile_alignment_stress.json` | Sensitivity to detaching or swapping shared action IDs in one interpretation |
 | `attack_flow_coverage.json`, `unit42_holdout.json` | External field coverage and queries for the scoped publisher holdout |
 | `unit42_source_integrity.json` | Unit 42 sampling replay and count of exact article snapshots checked |
+| `manuscript_counts.json` | Checked numerical claims in selected v0.2 paragraphs, with evidence paths and SHA-256 bindings |
 | `validation.json` | Suite results, commit, runtime and verification modes |
 | `manifest.json` | SHA-256 for every packaged file except the manifest itself |
 
 The [Unit 42 alignment aggregate](../research/experiments/unit42_holdout_v0.2/README.md#sensitivity-of-the-frozen-alignment) describes the sensitivity of the completed follow-up. Public reproduction checks its count identities and manuscript wording. Recomputing from the original forms requires the private returns and their frozen alignment.
+
+Run `python -m examples.profile_manuscript_counts outputs/submission` to repeat the paragraph checks against an existing reproduction directory. The checks cover selected numerical statements. The abstract, results table and Unit 42 alignment claims have separate checks. The raw reviewer forms and the meaning of the source passages remain outside these checks.
 
 The archive contains no `.git` directory. Reproduction from the identified revision requires cloning the repository and checking out the manifest's commit.
 

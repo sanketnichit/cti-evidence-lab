@@ -55,7 +55,9 @@ python verify_study_archive.py reproduction.zip --expect-commit {commit}
 
 Add `--verify-git /path/to/cti-evidence-lab` to compare the source files with
 a trusted clone. The validation record inside the archive describes the inputs
-used for reproduction. The standalone TeX source is in its own ZIP.
+used for reproduction. The study ZIP's `generated/manuscript_counts.json`
+links selected numerical claims to the exact results files checked. The
+standalone TeX source is in its own ZIP.
 
 Send each first-pass source reviewer only their assigned file from
 `instruments/`. Keep the manuscript, expected results and other returns

@@ -24,6 +24,8 @@ The [reproduction guide](../docs/REPRODUCIBILITY.md) lists optional publisher sn
 
 The archived Unit 42 metadata reproduces the four-post selection. An exact source audit additionally requires the saved RSS feed and four article snapshots. The live feed and scoped article no longer matched the recorded bytes when checked on 5 December 2026. [Unit 42 snapshot verification](experiments/unit42_holdout_v0.2/README.md#source-snapshot-verification)
 
+For the numerical claims, open `generated/manuscript_counts.json` inside the study ZIP. It identifies checked paragraphs by their opening text and lists the archive paths and hashes of the supporting result files. [How to rerun the checks](../docs/REPRODUCIBILITY.md)
+
 ## Questions for the academic reviewer
 
 - Does an occurrence-level sequence capture the intended question, and do the assumptions about identifiers, order and missing labels hold for the evidence supplied?
