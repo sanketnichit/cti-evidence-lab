@@ -51,6 +51,9 @@ REFERENCES = {
         r"Federico Valletta, Giacomo Longo, Enrico Russo, and Alessio Merlo. TRACE-CTI: "
         r"Auditable post-extraction governance of TTP claims with knowledge graphs. "
         r"arXiv:2607.24563v2, 2026.", "https://arxiv.org/abs/2607.24563v2"),
+    "zhang2024": (
+        "Yongheng Zhang et al. AttacKG+: Boosting attack knowledge graph construction "
+        "with large language models. arXiv:2405.04753v1, 2024.", "https://arxiv.org/abs/2405.04753v1"),
     "kim2026": (
         r"HyoungJu Kim and Junho Choi. Model comparison and sensitivity analysis of changes in "
         r"attack technique relations in temporal knowledge graphs built from CTI reports. "
@@ -67,6 +70,7 @@ CITATIONS = {
     "https://www.cs.ucdavis.edu/~green/papers/pods07.pdf": r"\cite[Sec.~3]{green2007}",
     "https://doi.org/10.1145/3530800.3534531": r"\cite{grahne2022}",
     "https://doi.org/10.3390/electronics15225254": r"\cite{kim2026}",
+    "https://arxiv.org/html/2405.04753v1#S2": r"\cite[Sec.~2]{zhang2024}",
     "https://arxiv.org/abs/1907.01129v2": r"\cite{freire2020}",
 }
 
@@ -157,7 +161,7 @@ def render():
                 tex.append(out)
     if is_code or is_table:
         raise ValueError("The manuscript ends inside a code block or table")
-    tex.extend(["", r"\begin{thebibliography}{9}"])
+    tex.extend(["", r"\begin{thebibliography}{99}"])
     for key, (entry, url) in REFERENCES.items():
         tex.append(r"\bibitem{" + key + "} " + entry + r" \url{" + url + "}")
     tex.extend([r"\end{thebibliography}", r"\appendix", r"\section{Reproduction file index}",

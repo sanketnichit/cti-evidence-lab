@@ -1,0 +1,180 @@
+{
+  "finite": {
+    "counts": {
+      "both_required": 2,
+      "coherent": 91,
+      "either_relaxation": 9,
+      "no_answer": 19,
+      "pooling_only": 7,
+      "projection_only": 8
+    },
+    "pairs": 136
+  },
+  "recorded": {
+    "domain-controller": {
+      "answers": {
+        "both_required": [],
+        "coherent": [
+          [
+            "T1021",
+            "T1570",
+            "T1218"
+          ],
+          [
+            "T1059",
+            "T1560",
+            "T1059"
+          ],
+          [
+            "T1218",
+            "T1059",
+            "T1560"
+          ],
+          [
+            "T1570",
+            "T1218",
+            "T1059"
+          ]
+        ],
+        "either_relaxation": [],
+        "pooling_only": [],
+        "projection_only": [
+          [
+            "T1560",
+            "T1059",
+            "T1560"
+          ]
+        ]
+      },
+      "no_answer": 120,
+      "profiles": [
+        "core_transfer_execution",
+        "extended_script_sequence",
+        "archive_mapping_withheld"
+      ],
+      "queries": 125
+    },
+    "netsupport-identity": {
+      "answers": {
+        "both_required": [],
+        "coherent": [
+          [
+            "T1003",
+            "T1059",
+            "T1560"
+          ],
+          [
+            "T1105",
+            "T1059",
+            "T1219"
+          ],
+          [
+            "T1136",
+            "T1098",
+            "T1021"
+          ],
+          [
+            "T1204",
+            "T1105",
+            "T1059"
+          ],
+          [
+            "T1219",
+            "T1003",
+            "T1560"
+          ],
+          [
+            "T1562",
+            "T1047",
+            "T1053"
+          ],
+          [
+            "T1566",
+            "T1204",
+            "T1105"
+          ],
+          [
+            "T1570",
+            "T1047",
+            "T1053"
+          ]
+        ],
+        "either_relaxation": [],
+        "pooling_only": [],
+        "projection_only": [
+          [
+            "T1003",
+            "T1059",
+            "T1219"
+          ],
+          [
+            "T1059",
+            "T1219",
+            "T1003"
+          ],
+          [
+            "T1105",
+            "T1059",
+            "T1560"
+          ],
+          [
+            "T1219",
+            "T1003",
+            "T1059"
+          ]
+        ]
+      },
+      "no_answer": 3363,
+      "profiles": [
+        "recorded",
+        "omit_summary_edge",
+        "co_referent_execution"
+      ],
+      "queries": 3375
+    },
+    "rdp": {
+      "answers": {
+        "both_required": [],
+        "coherent": [
+          [
+            "T1021",
+            "T1021",
+            "T1070"
+          ],
+          [
+            "T1021",
+            "T1070",
+            "T1021"
+          ],
+          [
+            "T1070",
+            "T1021",
+            "T1070"
+          ]
+        ],
+        "either_relaxation": [],
+        "pooling_only": [],
+        "projection_only": [
+          [
+            "T1021",
+            "T1021",
+            "T1021"
+          ],
+          [
+            "T1070",
+            "T1021",
+            "T1021"
+          ]
+        ]
+      },
+      "no_answer": 3,
+      "profiles": [
+        "unresolved_cleanup",
+        "proposed_cleanup_full_edges",
+        "proposed_cleanup_local_edges",
+        "reported_completed_actions"
+      ],
+      "queries": 8
+    }
+  }
+}

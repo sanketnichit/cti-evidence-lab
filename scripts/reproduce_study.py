@@ -35,6 +35,7 @@ from examples.bounded_mapping_checks import run_checks as run_bounded_mapping_ch
 from examples.discovery_bound_sensitivity import RESULTS as DISCOVERY_RESULTS, run as run_discovery_bounds
 from examples.sequence_index_storage import RESULTS as INDEX_RESULTS, run as run_index_storage
 from examples.profile_coherence import RESULTS as COHERENCE_RESULTS, run as run_profile_coherence
+from examples.profile_representation_comparison import RESULTS as REPRESENTATION_COMPARISON_RESULTS, run as run_representation_comparison
 from examples.profile_uncertainty import RESULTS as PROFILE_UNCERTAINTY_RESULTS, run as run_profile_uncertainty
 from examples.netsupport_identity_sensitivity import RESULTS as IDENTITY_RESULTS, run as run_netsupport_identity
 from examples.profile_conflicts import RESULTS as CONFLICT_RESULTS, run as run_profile_conflicts
@@ -43,7 +44,7 @@ from examples.domain_controller_citation_roles import run as run_citation_roles
 from examples.profile_omission import RESULTS as OMISSION_RESULTS, run as run_profile_omission
 from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS, run as run_shared_source
 from examples.shared_source_sensitivity import JOINT_CUT_RESULTS, minimum_joint_cuts
-from examples.profile_coherence_summary import verify_abstract, verify_branching_table, verify_table as verify_profile_table
+from examples.profile_coherence_summary import verify_abstract, verify_branching_table, verify_representation_comparison, verify_table as verify_profile_table
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
 from examples.profile_alignment_stress import RESULTS as ALIGNMENT_STRESS_RESULTS, run as run_alignment_stress
@@ -263,6 +264,11 @@ def main():
     verify_profile_table(profile_uncertainty, identity, shared_source)
     verify_abstract(profile_uncertainty, identity)
     verify_branching_table()
+    representation_comparison = run_representation_comparison()
+    if representation_comparison != json.loads(REPRESENTATION_COMPARISON_RESULTS.read_bytes()):
+        raise ValueError("Representation comparison differs from the recorded results")
+    verify_representation_comparison(representation_comparison, profile_uncertainty, identity)
+    write_json(destination / "profile_representation_comparison.json", representation_comparison)
     mapping_stress = run_mapping_stress()
     if mapping_stress != json.loads(MAPPING_STRESS_RESULTS.read_bytes()):
         raise ValueError("Recorded-profile mapping stress differs from the recorded results")
@@ -322,6 +328,7 @@ def main():
                        "external_sequence_results.json", "external_sequence_source_integrity.json",
                        "bounded_mapping_checks.json", "bounded_mapping_assumption_example.json",
                        "discovery_mapping_sensitivity.json", "answer_index_storage.json", "profile_coherence.json",
+                       "profile_representation_comparison.json",
                        "profile_uncertainty.json", "netsupport_identity_sensitivity.json", "profile_conflicts.json",
                        "profile_comparison_example.json", "ordering_evidence_sensitivity.json",
                        "domain_controller_citation_roles.json", "profile_omission.json", "shared_source_sensitivity.json",

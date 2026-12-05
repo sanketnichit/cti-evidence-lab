@@ -107,6 +107,7 @@ Run `python -m examples.profile_scaling --output outputs/profile-scaling.json` t
 | `rank_two_source_integrity.json` | Source hashes and 22 extension passage bindings |
 | `source_integrity.json` | AnnoCTR source and evidence-pointer audit |
 | `profile_coherence.json`, `profile_uncertainty.json`, `profile_conflicts.json` | Profile-aware witness checks and finite controls |
+| `profile_representation_comparison.json` | Known answers under the four combinations of action identity and profile separation |
 | `ordering_evidence_sensitivity.json`, `profile_omission.json`, `shared_source_sensitivity.json` | Sensitivity to ordering evidence and available interpretations |
 | `joint_citation_cuts.json` | Minimum joint paragraph withdrawals for queries supported in every recorded interpretation |
 | `profile_mapping_stress.json`, `profile_ordering_stress.json`, `recorded_profile_completion_rules.json` | Controlled interventions and mapping-completion rules |

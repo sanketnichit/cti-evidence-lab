@@ -62,6 +62,31 @@ def verify_marked_table(path, start, end, expected):
         raise ValueError(f"The {start} table in {path.name} differs from its research outputs")
 
 
+def verify_representation_comparison(comparison, uncertainty, identity):
+    counts = comparison["finite"]["counts"]
+    text = MANUSCRIPT.read_text(encoding="utf-8")
+    added = sum(len(row["answers"]["projection_only"]) for row in comparison["recorded"].values())
+    if (f"In {counts['both_required']} of {comparison['finite']['pairs']} edge-subset pairs" not in text
+            or f"projection alone adds {added} queries" not in text):
+        raise ValueError("The manuscript's crossed comparison differs from its research output")
+    headings = ("Both constraints", "Projection alone", "Pooling alone", "Either", "Both removed", "No answer")
+    keys = ("coherent", "projection_only", "pooling_only", "either_relaxation", "both_required")
+    lines = ["| Group | Queries | " + " | ".join(headings) + " |", "|---|" + "---:|" * 7]
+    lines.append("| " + " | ".join(map(str, ("Constructed edge pairs", comparison["finite"]["pairs"],
+                                           *(counts[key] for key in keys), counts["no_answer"]))) + " |")
+    for group, label, earlier in recorded_cases(uncertainty, identity):
+        row = comparison["recorded"][group]
+        answers = row["answers"]
+        if row["queries"] != earlier["query_count"] or len(answers["coherent"]) != earlier["coherent"]["SUPPORTED"]:
+            raise ValueError(f"Known-support count or query universe disagrees for {group}")
+        if any(answers[key] for key in ("pooling_only", "either_relaxation", "both_required")):
+            raise ValueError(f"Recheck the manuscript's recorded pooling result for {group}")
+        cells = (label, f"{row['queries']:,}", *(len(answers[key]) for key in keys), f"{row['no_answer']:,}")
+        lines.append("| " + " | ".join(map(str, cells)) + " |")
+    verify_marked_table(ARTIFACTS / "README.md", "<!-- representation-comparison:start -->",
+                        "<!-- representation-comparison:end -->", "\n".join(lines))
+
+
 def verify_branching_table():
     result = json.loads((ARTIFACTS / "branching_scaling_results.json").read_bytes())
     for row in result["workloads"] + result["repeat_measurements"]:

@@ -87,6 +87,25 @@ python -m examples.profile_coherence
 
 The complete study command verifies and includes `profile_coherence.json`.
 
+### Crossing action identity and profile separation
+
+Evaluate the same fully mapped queries four ways. The reference takes the union of known answers from each occurrence graph. The first relaxation projects each profile to technique pairs before joining the two hops, then takes the union of its answers. Same-technique edges stay in the projection. The second pools occurrence-level edges and labels before joining, while still requiring three distinct action IDs. The last pools those facts before projecting and joining. Each relaxation can only add known answers under these rules. An absent known answer may still have a possible witness under a separate mapping-completion rule.
+
+For the constructed comparison, fix four actions with labels `A,B,B,C`. Each profile can contain any subset of the four edges from the A action to either B action and from either B action to C. Use every unordered pair of the 16 edge subsets, including repeated subsets, and evaluate `A,B,C`. The independent check tests edge combinations directly. For example, put `A→B₁` in one profile and `B₂→C` in the other. Keeping either constraint rejects that apparent sequence. Put both in the same profile and projection alone suffices. Give the second profile `B₁→C` instead, and pooling alone suffices.
+
+In the table, “Either” means either relaxation suffices on its own. “Both removed” means neither relaxation alone suffices. Each row partitions the same query universe into mutually exclusive outcomes. The recorded rows use every ordered triple of known parent-level labels in the same three groups as the main study. Their counts describe those supplied interpretations.
+
+<!-- representation-comparison:start -->
+| Group | Queries | Both constraints | Projection alone | Pooling alone | Either | Both removed | No answer |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Constructed edge pairs | 136 | 91 | 8 | 7 | 9 | 2 | 19 |
+| Domain controller | 125 | 4 | 1 | 0 | 0 | 0 | 120 |
+| RDP | 8 | 3 | 2 | 0 | 0 | 0 | 3 |
+| NetSupport | 3,375 | 8 | 4 | 0 | 0 | 0 | 3,363 |
+<!-- representation-comparison:end -->
+
+Run `python -m examples.profile_representation_comparison` to reproduce the counts and the exact recorded queries. [Results by group](representation_comparison_results.json)
+
 ### Paragraph retention and query resilience
 
 Represent each paragraph by a Boolean variable that is true while the paragraph remains. An ordering row survives if every paragraph in at least one of its sufficient groups remains. Combine the two row expressions with AND for a known witness and OR across known witnesses for the query. This composition assumes fixed action identities, mappings and sufficient citation groups. A paragraph variable can occur in more than one row expression.

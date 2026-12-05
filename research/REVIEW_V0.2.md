@@ -26,6 +26,7 @@ The [reproduction guide](../docs/REPRODUCIBILITY.md) lists optional publisher sn
 
 - Does an occurrence-level sequence capture the intended question, and do the assumptions about identifiers, order and missing labels hold for the evidence supplied?
 - Which baseline could provide a comparable result on the same action and ordering units? Which result materially extends v0.1?
+- In the crossed comparison, does retaining same-technique edges isolate the effect of dropping action IDs? Do the two constructed cases that require both relaxations justify reporting profile membership and action identity separately? [Crossed comparison](experiments/profile_coherence_v0.2/README.md#crossing-action-identity-and-profile-separation)
 - Would disagreements about action boundaries, source scope or alternative evidence change the reported source findings?
 - What evidence would justify treating a candidate-label list as exhaustive, and how would incomplete lists affect the interpretation of unsupported queries?
 - Which new source population and sampling frame would test transfer beyond the recorded cases?

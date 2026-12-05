@@ -18,7 +18,7 @@ The v0.1 study shows how technique-pair projection merges actions even in one pr
 
 Conditional tables and event-table semirings already support query evaluation over alternatives. Graph provenance extends this analysis to regular path queries. The profile masks here encode a finite set of incident interpretations. Intersection keeps the profiles supporting all facts in a witness, and union combines alternative witnesses. The contribution is a controlled comparison of answer status and witness fidelity for supplied CTI readings. [Imieliński and Lipski, 1984, §5](https://www.inf.unibz.it/~nutt/Teaching/FDBs1718/FDBsPapers/imielinskiLipski-JACM-84.pdf) · [Green, Karvounarakis and Tannen, 2007, §3](https://www.cs.ucdavis.edu/~green/papers/pods07.pdf) · [Grahne, Liu and Shiri, 2022](https://doi.org/10.1145/3530800.3534531)
 
-ChronoCTI predicts temporal relations between technique pairs. Attack Flow preserves action identity and supports Boolean operators on input effects. TRACE-CTI records the evidence and validation state of individual technique claims. Each addresses a different unit of analysis from the joint support of two explicitly reported ordering facts and three mappings within one reading. We compare these published contracts and evaluate the representation on identical supplied inputs. Extraction accuracy and analyst performance require separate evaluations. [Closest-system comparison](RELATED_WORK_MATRIX.md#interpretation-coherence)
+ChronoCTI predicts temporal relations between technique pairs. Attack Flow preserves action identity and supports Boolean effect operators. TRACE-CTI records evidence for individual technique claims. AttacKG+ groups behavior graphs, technique labels and state summaries into ordered steps. Our comparison asks whether the five facts of a sequence coexist within one supplied reading. [Closest-system comparison](RELATED_WORK_MATRIX.md#interpretation-coherence) · [Zhang et al., §2](https://arxiv.org/html/2405.04753v1#S2)
 
 Across the ten supplied parent-level profiles, all 91 known mappings fit Attack Flow's single technique field. The records provide no structured action times for the 88 supplied ordering-pair instances. A strict end-to-start timestamp check therefore leaves all 34 known witness instances unassessable. This measures coverage of the supplied fields. Attack Flow effect links encode dependencies, so the comparison does not substitute them for observed ordering. [Field coverage and reproduction](RELATED_WORK_MATRIX.md#attack-flow-field-coverage-on-the-supplied-profiles)
 
@@ -52,7 +52,9 @@ The control with a second path preserves the supported answer and adds exactly o
 | NetSupport | 3,375 | 8 | 907 | 0 | 0 | 7 |
 <!-- profile-results:end -->
 
-In NetSupport, the co-referent reading connects a firewall change and task creation through the same reported WMI execution. The conventional technique-pair projection continues to return the separate script-action query in all three readings without a coherent witness. This latter finding concerns pooling across occurrences within a reading, while the table concerns pooling across readings. [Experiment records and source rationale](experiments/profile_coherence_v0.2/README.md)
+The co-referent NetSupport reading connects a firewall change and task creation through one reported WMI execution. In all three readings, technique-pair projection alone returns the separate script-action query without a coherent witness. [Experiment records and source rationale](experiments/profile_coherence_v0.2/README.md)
+
+Crossing the two choices separates their effects on known answers. In 2 of 136 edge-subset pairs, the query appears only after both action identity and profile separation are removed. In the recorded groups, projection alone adds 7 queries with no known coherent witness. Pooling alone adds none, and combining it with projection adds no further query. The projection retains same-technique edges to isolate the effect of dropping action IDs. [Crossed comparison](experiments/profile_coherence_v0.2/README.md#crossing-action-identity-and-profile-separation)
 
 ### Dependence on ordering evidence
 
@@ -126,11 +128,9 @@ With the original two-label vocabulary, pooling added no witnesses across the ei
 
 ## Artifact and limitations
 
-The constructed controls establish that pooling can introduce unsupported witnesses. The recorded groups show where the method instead finds shared citation dependence and unresolved mappings. These three groups are too few and were selected too narrowly to estimate the frequency of pooling failures in incident reporting.
+The three case groups describe the supplied readings. Estimating failure rates across incident reports requires a larger sample with a defined sampling frame. The export records profile support, conflicting facts, citations and the case hash. Its verifier recomputes the answers under the declared ordering, action alignment and mapping rules. Independent primary source review and analyst outcomes remain pending.
 
-The comparison command records each profile's answer, the profiles that support a sequence, the conflicting facts, the source citations and the case hash. The verifier recomputes the export. The results depend on which ordering links the case retains, how it aligns actions and which labels it allows for withheld mappings. The controlled tests establish where pooling can fail. Independent source review of the primary profile groups and analyst outcomes remain pending.
-
-The chronological holdout has an answer-free review instrument and a predefined analysis for two matching, completed returns. The witness audit restricts the comparison to actions both reviewers retained and aligned one to one, with each reviewer's edges and mappings kept separate. It reports how much of the submitted evidence falls outside that shared universe. This design measures witness agreement conditional on alignment. Reviewer choices about action boundaries remain visible through the split, merge and unmatched counts. [Independent review and analysis](experiments/incident_holdout_v0.1/README.md#independent-source-review)
+The chronological holdout specifies a blinded review and compares witnesses on one-to-one aligned actions. It keeps reviewer edges and mappings separate and reports splits, merges and unmatched actions outside that comparison. [Independent review and analysis](experiments/incident_holdout_v0.1/README.md#independent-source-review)
 
 ```sh
 python scripts/reproduce_study.py
