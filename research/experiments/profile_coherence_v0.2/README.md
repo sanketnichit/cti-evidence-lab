@@ -359,3 +359,22 @@ The benchmark times exhaustive masks, focused masks, and the full and compact co
 ```sh
 python -m examples.profile_scaling --output outputs/profile-scaling.json
 ```
+
+### Branching and output size
+
+The separate branching design uses three layers of width `n`, with every possible edge between consecutive layers. Each action has two labels, and the query selects one label per layer. Every profile supplies the same graph. With `p` profiles, there are `2pn²` supplied ordering rows. The query has `n³` distinct action sequences. Each profile has `n⁴` projected joins across its two layers of edges, of which `n³` share the middle action. The benchmark checks the resulting `p(n⁴ − n³)` incompatible joins against the tool and verifies every compact witness count. The compact answer retains the pooled witness list, which still grows with `n³` in this design.
+
+<!-- branching-results:start -->
+| Profiles | Actions per layer | Incompatible joins | Full median (ms) | Compact median (ms) | Full JSON (MB) | Compact JSON (MB) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 4 | 384 | 0.84 | 0.41 | 0.471 | 0.042 |
+| 2 | 8 | 7,168 | 14.76 | 2.46 | 7.950 | 0.272 |
+| 2 | 12 | 38,016 | 113.90 | 8.03 | 41.124 | 0.861 |
+| 4 | 8 | 14,336 | 29.09 | 3.04 | 15.727 | 0.371 |
+<!-- branching-results:end -->
+
+Each operation has 11 timed calls after warm-up. The times exclude input construction, serialization, compression and file I/O. Storage includes the synthetic inputs and uses decimal megabytes. At width 12, peak traced Python allocation was 23.55 MB for the full comparison and 1.65 MB for the compact comparison. Gzip reduced the inputs and answers to 556 kB and 15.7 kB, respectively. A second run on the same machine reproduced the counts and bytes, with medians of 111.98 ms and 7.92 ms at width 12. Actual case exports may spend most of their bytes on evidence records. The dense construction measures how enumerating projected joins can dominate an export. [Raw samples and sizes](branching_scaling_results.json)
+
+```sh
+python -m examples.profile_scaling --branching --output outputs/profile-branching-scaling.json
+```

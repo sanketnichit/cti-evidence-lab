@@ -1,0 +1,707 @@
+{
+  "netsupport_export_storage": {
+    "compact": {
+      "gzip_bytes": 5530,
+      "json_bytes": 43056
+    },
+    "full": {
+      "gzip_bytes": 5655,
+      "json_bytes": 44385
+    }
+  },
+  "repeat_measurements": [
+    {
+      "layer_width": 4,
+      "measurements": {
+        "compact_comparison": {
+          "median_ns": 383500,
+          "peak_python_bytes": 71724,
+          "samples_ns": [
+            380400,
+            388600,
+            414600,
+            392000,
+            383800,
+            381300,
+            408600,
+            383500,
+            381100,
+            378100,
+            379700
+          ]
+        },
+        "exhaustive_masks": {
+          "median_ns": 510900,
+          "peak_python_bytes": 181088,
+          "samples_ns": [
+            519300,
+            509400,
+            535200,
+            519700,
+            509400,
+            589900,
+            521100,
+            497300,
+            510900,
+            506100,
+            501400
+          ]
+        },
+        "focused_masks": {
+          "median_ns": 212400,
+          "peak_python_bytes": 32992,
+          "samples_ns": [
+            214800,
+            209500,
+            216900,
+            210700,
+            213100,
+            210500,
+            216800,
+            214600,
+            212400,
+            212400,
+            210000
+          ]
+        },
+        "full_comparison": {
+          "median_ns": 774500,
+          "peak_python_bytes": 326140,
+          "samples_ns": [
+            781000,
+            750600,
+            866600,
+            770500,
+            762200,
+            789200,
+            809400,
+            757300,
+            786500,
+            774500,
+            761000
+          ]
+        }
+      },
+      "profiles": 2
+    },
+    {
+      "layer_width": 8,
+      "measurements": {
+        "compact_comparison": {
+          "median_ns": 2368600,
+          "peak_python_bytes": 507696,
+          "samples_ns": [
+            2368600,
+            2301200,
+            3053700,
+            2333700,
+            2384300,
+            2332600,
+            2334800,
+            2366800,
+            2718800,
+            2436300,
+            2706600
+          ]
+        },
+        "exhaustive_masks": {
+          "median_ns": 4379700,
+          "peak_python_bytes": 1382104,
+          "samples_ns": [
+            4237000,
+            4131800,
+            4964400,
+            4379700,
+            4448200,
+            4275300,
+            4146800,
+            4126500,
+            4530600,
+            4396100,
+            4897200
+          ]
+        },
+        "focused_masks": {
+          "median_ns": 1230500,
+          "peak_python_bytes": 198456,
+          "samples_ns": [
+            1256500,
+            1187300,
+            1224700,
+            1230500,
+            1267200,
+            1182100,
+            1207300,
+            1253000,
+            1278300,
+            1198800,
+            1262500
+          ]
+        },
+        "full_comparison": {
+          "median_ns": 14046300,
+          "peak_python_bytes": 4769096,
+          "samples_ns": [
+            15048300,
+            8802200,
+            12868400,
+            14142100,
+            15944200,
+            9040500,
+            14046300,
+            14792500,
+            9707600,
+            13617600,
+            15158700
+          ]
+        }
+      },
+      "profiles": 2
+    },
+    {
+      "layer_width": 12,
+      "measurements": {
+        "compact_comparison": {
+          "median_ns": 7923900,
+          "peak_python_bytes": 1645168,
+          "samples_ns": [
+            8189100,
+            7923900,
+            7909500,
+            7484700,
+            8251000,
+            8555600,
+            7664400,
+            7964800,
+            7907300,
+            8090100,
+            7712400
+          ]
+        },
+        "exhaustive_masks": {
+          "median_ns": 15007600,
+          "peak_python_bytes": 4781408,
+          "samples_ns": [
+            15148500,
+            15803500,
+            15007600,
+            15778300,
+            14339700,
+            18418200,
+            14663900,
+            14505700,
+            15447800,
+            14585200,
+            14660500
+          ]
+        },
+        "focused_masks": {
+          "median_ns": 4030600,
+          "peak_python_bytes": 625088,
+          "samples_ns": [
+            4324500,
+            3912100,
+            4005900,
+            5376900,
+            4423100,
+            3866200,
+            4052500,
+            4030600,
+            4109600,
+            3953900,
+            4001800
+          ]
+        },
+        "full_comparison": {
+          "median_ns": 111977600,
+          "peak_python_bytes": 23546824,
+          "samples_ns": [
+            132435400,
+            108670800,
+            139930500,
+            107968100,
+            111977600,
+            136948300,
+            102309400,
+            106416300,
+            128954100,
+            101736100,
+            143207900
+          ]
+        }
+      },
+      "profiles": 2
+    },
+    {
+      "layer_width": 8,
+      "measurements": {
+        "compact_comparison": {
+          "median_ns": 2944400,
+          "peak_python_bytes": 542680,
+          "samples_ns": [
+            2944400,
+            2956100,
+            2964800,
+            2909000,
+            2975300,
+            2902500,
+            3017700,
+            2919800,
+            2980200,
+            2860000,
+            2911900
+          ]
+        },
+        "exhaustive_masks": {
+          "median_ns": 4714900,
+          "peak_python_bytes": 1382104,
+          "samples_ns": [
+            4485200,
+            13943800,
+            4855200,
+            4495700,
+            4895600,
+            4714900,
+            13694200,
+            4444400,
+            4609100,
+            4587600,
+            13035100
+          ]
+        },
+        "focused_masks": {
+          "median_ns": 1502200,
+          "peak_python_bytes": 198456,
+          "samples_ns": [
+            1416500,
+            1412300,
+            1437600,
+            1461000,
+            1647500,
+            1441700,
+            1573500,
+            1524900,
+            1681200,
+            1502200,
+            1794200
+          ]
+        },
+        "full_comparison": {
+          "median_ns": 27235700,
+          "peak_python_bytes": 9065480,
+          "samples_ns": [
+            27235700,
+            27613100,
+            33112000,
+            30489800,
+            27203900,
+            26924500,
+            25519500,
+            31658700,
+            30048000,
+            27069100,
+            25321800
+          ]
+        }
+      },
+      "profiles": 4
+    }
+  ],
+  "runtime": {
+    "architecture": "AMD64",
+    "implementation": "CPython",
+    "logical_cpus": 12,
+    "os": "Windows",
+    "os_release": "11",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "python": "3.12.14"
+  },
+  "synthetic_query": [
+    "A0",
+    "B0",
+    "C0"
+  ],
+  "timed_trials_per_operation": 11,
+  "workloads": [
+    {
+      "actions_per_profile": 12,
+      "exhaustive_witness_entries": 1024,
+      "focused_witness_entries": 128,
+      "labels_per_mapped_action": 2,
+      "layer_width": 4,
+      "listed_incompatible_joins": 384,
+      "measurements": {
+        "compact_comparison": {
+          "median_ns": 407300,
+          "peak_python_bytes": 71724,
+          "samples_ns": [
+            422100,
+            413900,
+            407300,
+            421800,
+            389100,
+            396900,
+            374000,
+            398000,
+            720400,
+            670000,
+            406400
+          ]
+        },
+        "exhaustive_masks": {
+          "median_ns": 542200,
+          "peak_python_bytes": 181088,
+          "samples_ns": [
+            580200,
+            542200,
+            524000,
+            607000,
+            536300,
+            529300,
+            570600,
+            510900,
+            748800,
+            893600,
+            518600
+          ]
+        },
+        "focused_masks": {
+          "median_ns": 219000,
+          "peak_python_bytes": 32992,
+          "samples_ns": [
+            227600,
+            214400,
+            214800,
+            219000,
+            219000,
+            216000,
+            226700,
+            396800,
+            245000,
+            396900,
+            218900
+          ]
+        },
+        "full_comparison": {
+          "median_ns": 838900,
+          "peak_python_bytes": 326140,
+          "samples_ns": [
+            806200,
+            848600,
+            838900,
+            800800,
+            764500,
+            825900,
+            765400,
+            1077100,
+            1126300,
+            1458000,
+            888800
+          ]
+        }
+      },
+      "pooled_only_known": 0,
+      "profiles": 2,
+      "storage": {
+        "inputs": {
+          "gzip_bytes": 455,
+          "json_bytes": 10673
+        },
+        "inputs_and_compact_answer": {
+          "gzip_bytes": 1400,
+          "json_bytes": 42419
+        },
+        "inputs_and_full_answer": {
+          "gzip_bytes": 6675,
+          "json_bytes": 470733
+        }
+      },
+      "total_relations": 64
+    },
+    {
+      "actions_per_profile": 24,
+      "exhaustive_witness_entries": 8192,
+      "focused_witness_entries": 1024,
+      "labels_per_mapped_action": 2,
+      "layer_width": 8,
+      "listed_incompatible_joins": 7168,
+      "measurements": {
+        "compact_comparison": {
+          "median_ns": 2460600,
+          "peak_python_bytes": 507696,
+          "samples_ns": [
+            2487000,
+            2302600,
+            2567700,
+            2388100,
+            2690400,
+            2420400,
+            2394200,
+            2473100,
+            2380000,
+            2460600,
+            2492500
+          ]
+        },
+        "exhaustive_masks": {
+          "median_ns": 4291500,
+          "peak_python_bytes": 1382104,
+          "samples_ns": [
+            4291500,
+            4587200,
+            4154700,
+            4255200,
+            4442400,
+            4320100,
+            4313700,
+            4292600,
+            4231000,
+            4173300,
+            4228400
+          ]
+        },
+        "focused_masks": {
+          "median_ns": 1253200,
+          "peak_python_bytes": 198456,
+          "samples_ns": [
+            1317200,
+            1282700,
+            1251400,
+            1253200,
+            1220500,
+            1294100,
+            1271800,
+            1207700,
+            1228900,
+            1207300,
+            1367500
+          ]
+        },
+        "full_comparison": {
+          "median_ns": 14759700,
+          "peak_python_bytes": 4769096,
+          "samples_ns": [
+            16744900,
+            8922900,
+            14759700,
+            16142600,
+            16200900,
+            9416100,
+            14703800,
+            14956400,
+            8835600,
+            14553900,
+            16199500
+          ]
+        }
+      },
+      "pooled_only_known": 0,
+      "profiles": 2,
+      "storage": {
+        "inputs": {
+          "gzip_bytes": 1170,
+          "json_bytes": 39761
+        },
+        "inputs_and_compact_answer": {
+          "gzip_bytes": 5161,
+          "json_bytes": 272025
+        },
+        "inputs_and_full_answer": {
+          "gzip_bytes": 92438,
+          "json_bytes": 7949997
+        }
+      },
+      "total_relations": 256
+    },
+    {
+      "actions_per_profile": 36,
+      "exhaustive_witness_entries": 27648,
+      "focused_witness_entries": 3456,
+      "labels_per_mapped_action": 2,
+      "layer_width": 12,
+      "listed_incompatible_joins": 38016,
+      "measurements": {
+        "compact_comparison": {
+          "median_ns": 8028700,
+          "peak_python_bytes": 1645168,
+          "samples_ns": [
+            7850500,
+            8267200,
+            8506600,
+            7983400,
+            8003600,
+            8028700,
+            8315000,
+            7963000,
+            9317700,
+            8352000,
+            7940900
+          ]
+        },
+        "exhaustive_masks": {
+          "median_ns": 14821900,
+          "peak_python_bytes": 4781408,
+          "samples_ns": [
+            15285100,
+            14582200,
+            14783100,
+            15859600,
+            15659500,
+            15139500,
+            14644400,
+            14671600,
+            14635600,
+            14821900,
+            14847700
+          ]
+        },
+        "focused_masks": {
+          "median_ns": 4152900,
+          "peak_python_bytes": 625088,
+          "samples_ns": [
+            3922200,
+            4077100,
+            4152900,
+            4780800,
+            4540000,
+            4059000,
+            4281800,
+            4263200,
+            4055200,
+            3923000,
+            4204600
+          ]
+        },
+        "full_comparison": {
+          "median_ns": 113903700,
+          "peak_python_bytes": 23546824,
+          "samples_ns": [
+            134699000,
+            111407600,
+            134563300,
+            113903700,
+            104928400,
+            128245400,
+            108605400,
+            103050400,
+            127316600,
+            104697500,
+            139059400
+          ]
+        }
+      },
+      "pooled_only_known": 0,
+      "profiles": 2,
+      "storage": {
+        "inputs": {
+          "gzip_bytes": 3625,
+          "json_bytes": 87409
+        },
+        "inputs_and_compact_answer": {
+          "gzip_bytes": 15723,
+          "json_bytes": 861183
+        },
+        "inputs_and_full_answer": {
+          "gzip_bytes": 556046,
+          "json_bytes": 41123597
+        }
+      },
+      "total_relations": 576
+    },
+    {
+      "actions_per_profile": 24,
+      "exhaustive_witness_entries": 8192,
+      "focused_witness_entries": 1024,
+      "labels_per_mapped_action": 2,
+      "layer_width": 8,
+      "listed_incompatible_joins": 14336,
+      "measurements": {
+        "compact_comparison": {
+          "median_ns": 3043200,
+          "peak_python_bytes": 542680,
+          "samples_ns": [
+            6111400,
+            3312500,
+            3043200,
+            3055800,
+            2906400,
+            3067500,
+            3045600,
+            2995000,
+            2904300,
+            2933200,
+            3005400
+          ]
+        },
+        "exhaustive_masks": {
+          "median_ns": 4619900,
+          "peak_python_bytes": 1382104,
+          "samples_ns": [
+            4608700,
+            12788800,
+            4759900,
+            4374800,
+            4619900,
+            4912600,
+            13284800,
+            4377000,
+            4493600,
+            4580400,
+            14662000
+          ]
+        },
+        "focused_masks": {
+          "median_ns": 1465800,
+          "peak_python_bytes": 198456,
+          "samples_ns": [
+            1459800,
+            3988700,
+            1459100,
+            1420200,
+            1488700,
+            1703900,
+            1465800,
+            1711700,
+            1462500,
+            1445800,
+            1482800
+          ]
+        },
+        "full_comparison": {
+          "median_ns": 29089800,
+          "peak_python_bytes": 9065480,
+          "samples_ns": [
+            45944500,
+            32634700,
+            32465700,
+            29089800,
+            27021400,
+            29196700,
+            24054200,
+            32498600,
+            26805400,
+            26251600,
+            28830100
+          ]
+        }
+      },
+      "pooled_only_known": 0,
+      "profiles": 4,
+      "storage": {
+        "inputs": {
+          "gzip_bytes": 1559,
+          "json_bytes": 79519
+        },
+        "inputs_and_compact_answer": {
+          "gzip_bytes": 5554,
+          "json_bytes": 370679
+        },
+        "inputs_and_full_answer": {
+          "gzip_bytes": 179553,
+          "json_bytes": 15726623
+        }
+      },
+      "total_relations": 512
+    }
+  ]
+}

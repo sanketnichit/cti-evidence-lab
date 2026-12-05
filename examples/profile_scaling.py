@@ -17,6 +17,8 @@ from scripts.compare_sequence_profiles import compare_query, export, verify
 QUERY = ("A0", "B0", "C0")
 DESIGN = ((2, 8, 4), (2, 32, 4), (2, 64, 4), (8, 32, 4), (16, 32, 4), (2, 32, 1))
 REPEATS = 7
+BRANCHING_DESIGN = ((2, 4), (2, 8), (2, 12), (4, 8))
+BRANCHING_REPEATS = 11
 
 
 def workload(profile_count, motifs, labels_per_action):
@@ -37,13 +39,27 @@ def workload(profile_count, motifs, labels_per_action):
     return profiles
 
 
-def measure(operations):
+def branching_workload(profile_count, width):
+    """Use two complete consecutive layer joins, with two labels per action."""
+    layers = [[f"{label}-{i:02}" for i in range(width)] for label in "ABC"]
+    mappings = {node: {f"{label}0", f"{label}1"}
+                for label, layer in zip("ABC", layers, strict=True) for node in layer}
+    relations = [
+        {"relation_id": f"B{side}-{i:02}-{j:02}", "relation": "BEFORE",
+         "source_event": source, "target_event": target}
+        for side, (left, right) in enumerate(zip(layers, layers[1:]))
+        for i, source in enumerate(left) for j, target in enumerate(right)
+    ]
+    return {f"profile-{i:02}": (mappings, relations) for i in range(profile_count)}
+
+
+def measure(operations, repeats=REPEATS):
     # Keep construction, validation of results, and memory tracing outside timing.
     for operation in operations.values():
         operation()
     samples = {name: [] for name in operations}
     names = list(operations)
-    for trial in range(REPEATS):
+    for trial in range(repeats):
         for name in names[trial % len(names):] + names[:trial % len(names)]:
             start = perf_counter_ns()
             result = operations[name]()
@@ -70,7 +86,10 @@ def storage(value):
 
 
 def evaluate(profile_count, motifs, labels_per_action):
-    profiles = workload(profile_count, motifs, labels_per_action)
+    return evaluate_profiles(workload(profile_count, motifs, labels_per_action), labels_per_action)
+
+
+def evaluate_profiles(profiles, labels_per_action, *, repeats=REPEATS):
     graphs = [(mappings, {(r["source_event"], r["target_event"]) for r in relations})
               for mappings, relations in profiles.values()]
 
@@ -111,8 +130,8 @@ def evaluate(profile_count, motifs, labels_per_action):
     snapshot = {name: {"mappings": {node: sorted(labels) for node, labels in mappings.items()},
                        "relations": relations} for name, (mappings, relations) in profiles.items()}
     return {
-        "profiles": profile_count,
-        "actions_per_profile": 3 * motifs,
+        "profiles": len(profiles),
+        "actions_per_profile": len(graphs[0][0]),
         "labels_per_mapped_action": labels_per_action,
         "total_relations": sum(len(relations) for _, relations in profiles.values()),
         "exhaustive_witness_entries": sum(map(len, full_masks)),
@@ -127,13 +146,25 @@ def evaluate(profile_count, motifs, labels_per_action):
         },
         "measurements": measure({"exhaustive_masks": exhaustive, "focused_masks": focused,
                                  "full_comparison": lambda: compare_query(profiles, QUERY),
-                                 "compact_comparison": lambda: compare_query(profiles, QUERY, summary_only=True)}),
+                                 "compact_comparison": lambda: compare_query(profiles, QUERY, summary_only=True)}, repeats),
     }
+
+
+def evaluate_branching(profile_count, width):
+    result = evaluate_profiles(branching_workload(profile_count, width), 2, repeats=BRANCHING_REPEATS)
+    # The query selects one label per layer. Every triple is a witness, while
+    # a projected join pairs any two edges even when the middle actions differ.
+    expected = (profile_count * 2 * width**2, 2 * width**3, profile_count * (width**4 - width**3))
+    actual = tuple(result[key] for key in ("total_relations", "focused_witness_entries", "listed_incompatible_joins"))
+    if actual != expected or result["pooled_only_known"]:
+        raise AssertionError("Branching workload disagrees with its closed-form counts")
+    return {"layer_width": width, **result}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--branching", action="store_true", help="Use complete consecutive layer joins")
     args = parser.parse_args()
     query = ("T1562", "T1047", "T1053")
     recorded_sizes = {}
@@ -145,9 +176,10 @@ def main():
         "runtime": {"python": platform.python_version(), "implementation": platform.python_implementation(),
                     "os": platform.system(), "os_release": platform.release(), "architecture": platform.machine(),
                     "processor": platform.processor(), "logical_cpus": os.cpu_count()},
-        "timed_trials_per_operation": REPEATS,
+        "timed_trials_per_operation": BRANCHING_REPEATS if args.branching else REPEATS,
         "synthetic_query": list(QUERY),
-        "workloads": [evaluate(*row) for row in DESIGN],
+        "workloads": ([evaluate_branching(*row) for row in BRANCHING_DESIGN] if args.branching
+                      else [evaluate(*row) for row in DESIGN]),
         "netsupport_export_storage": recorded_sizes,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

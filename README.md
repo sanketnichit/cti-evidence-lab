@@ -32,7 +32,7 @@ Two occurrence graphs can produce the same technique graph and give different an
 - A technique path can join two edges at a shared label even when the intermediate actions differ. Keeping occurrence IDs lets the query check that both edges use the same action.
 - A pooled witness can use facts from different interpretations. The controlled experiments show that a pairwise check can miss this conflict. [v0.2 results](research/experiments/profile_coherence_v0.2/README.md)
 
-The representation experiments enumerate 5,184 graphs with single-label mappings and 4,096 graphs with set-valued mappings. The DFIR and CISA cases illustrate the results on recorded interpretations. Independent source review and analyst evaluation remain pending. [v0.1 manuscript](research/FEASIBILITY_REPORT_v0.1.md)
+The representation experiments enumerate 5,184 graphs with single-label mappings and 4,096 graphs with set-valued mappings. The DFIR and CISA cases illustrate the results on recorded interpretations. The separate Unit 42 follow-up reports a descriptive comparison of two reviewer returns. Independent review of the primary profile groups and analyst evaluation remain pending. [v0.1 manuscript](research/FEASIBILITY_REPORT_v0.1.md) · [Unit 42 review results](research/PROFILE_COHERENCE_REPORT_v0.2.md#separately-completed-unit-42-source-reviews)
 
 ## Research artifacts
 
@@ -41,6 +41,7 @@ The representation experiments enumerate 5,184 graphs with single-label mappings
 | [Query fidelity](research/QUERY_FIDELITY_STUDY_v0.1.md) | Proof, controlled comparisons and confusion matrices |
 | [DFIR holdout](research/experiments/incident_holdout_v0.1/README.md) and [CISA extension](research/experiments/cisa_incident_extension_v0.1/README.md) | Source passages and incident query results |
 | [Analyst pilot](research/ANALYST_PILOT_v0.1.md) | Protocol and four task packets |
+| [Performance benchmark](research/experiments/profile_coherence_v0.2/README.md#runtime-and-storage-design) | Runtime, memory and export size for sparse and branching workloads |
 | [Research index](research/README.md) | Data access, protocols, sampling and provenance records |
 | [Study status](docs/PROJECT_STATE.md) | Current evidence and remaining research limitations |
 
