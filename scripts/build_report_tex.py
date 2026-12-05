@@ -163,7 +163,8 @@ def render():
     tex.extend([r"\end{thebibliography}", r"\appendix", r"\section{Reproduction file index}",
                 r"The paths below are relative to the cti-evidence-lab directory in the companion reproduction archive.",
                 r"The software repository is at \url{https://github.com/sanketnichit/cti-evidence-lab}.",
-                r"\begin{enumerate}\footnotesize\raggedright"])
+                r"\begin{enumerate}\footnotesize\raggedright",
+                r"\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}"])
     for (path, fragment), number in artifact_links.items():
         location = path + ("#" + fragment if fragment else "")
         tokens = re.split(r"(?<=[/_#-])", location)
