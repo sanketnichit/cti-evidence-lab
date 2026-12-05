@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Ordering citation review · CTI Evidence Lab</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f6f1; color: #18383e; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: auto; padding: 24px 16px 48px; }
+  h1 { line-height: 1.15; font-size: clamp(28px, 5vw, 38px); }
+  a { color: #006359; }
+  fieldset { min-width: 0; }
+  fieldset.row { margin: 20px 0; padding: 16px; border: 1px solid #9fb6b1; border-radius: 8px; background: white; }
+  legend, .field { font-weight: 650; }
+  .field { display: block; margin-top: 12px; }
+  p { margin: 8px 0; }
+  ol { margin: 8px 0; padding-left: 22px; }
+  .candidates { color: #405d61; }
+  select, textarea, button { font: inherit; border-radius: 6px; }
+  select, textarea { display: block; margin: 4px 0 12px; width: 100%; border: 1px solid #789493; padding: 8px; background: white; color: inherit; }
+  textarea { min-height: 78px; resize: vertical; }
+  .groups { margin: 12px 0; padding: 8px 12px; border: 1px solid #9fb6b1; }
+  .groups label { display: block; padding: 4px 0; }
+  button { background: #184648; color: white; border: 0; padding: 10px 16px; cursor: pointer; }
+  :focus-visible { outline: 3px solid #ad6a08; outline-offset: 3px; }
+  #message { margin-top: 12px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Review ordering citations</h1>
+  <p id="reviewer"></p>
+  <p><a id="source" target="_blank" rel="noopener noreferrer">Open publisher report</a></p>
+  <p>Assess whether the listed passages establish the stated order. Paragraph numbers count nonempty HTML paragraphs, including introductory paragraphs. Exclude captions outside paragraphs.</p>
+  <p>Select each smallest group of passages that establishes the order. Include a passage in a group only if the group needs it. Keep the page open until you download your return.</p>
+  <form id="review">
+    <label for="exposure" class="field">Have you seen the project's answers for these citations?</label>
+    <select id="exposure" required>
+      <option value="">Choose an answer</option>
+      <option value="NO">No</option><option value="YES">Yes</option><option value="UNSURE">Unsure</option>
+    </select>
+    <div id="rows"></div>
+    <button type="submit">Download completed review</button>
+    <p id="message" role="status"></p>
+  </form>
+  <noscript>Use the blank JSON form and review guide if JavaScript is unavailable.</noscript>
+</main>
+<script id="packet" type="application/json">__REVIEW_PACKET__</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const packet = JSON.parse(byId('packet').textContent);
+const element = (tag, text) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+byId('reviewer').textContent = 'Reviewer ' + packet.reviewer;
+byId('source').href = packet.source;
+
+const controls = packet.rows.map(row => {
+  const box = element('fieldset');
+  box.className = 'row';
+  box.append(element('legend', 'Ordering row ' + row.id));
+  const actions = element('ol');
+  actions.append(element('li', row.earlier_action), element('li', row.later_action));
+  box.append(actions);
+  const candidates = element('p', Object.entries(row.candidates).map(
+    ([id, paragraph]) => id + ' · paragraph ' + paragraph).join(' | '));
+  candidates.className = 'candidates';
+  box.append(candidates);
+
+  const decisionLabel = element('label', 'Citation judgment');
+  const decision = element('select');
+  decision.required = true;
+  decision.id = 'decision-' + row.id;
+  decisionLabel.htmlFor = decision.id;
+  decisionLabel.className = 'field';
+  for (const [value, label] of [
+    ['', 'Choose a judgment'], ['SUPPORTED', 'A group establishes order'],
+    ['UNSUPPORTED', 'No group establishes order'], ['UNKNOWN', 'Cannot decide'],
+  ]) {
+    decision.add(new Option(label, value));
+  }
+
+  const groups = element('fieldset');
+  groups.className = 'groups';
+  groups.hidden = true;
+  groups.append(element('legend', 'Smallest sufficient groups'));
+  const ids = Object.keys(row.candidates);
+  const choices = [];
+  for (let mask = 1; mask < (1 << ids.length); mask++) {
+    const group = ids.filter((_, i) => mask & (1 << i));
+    const checkbox = element('input');
+    checkbox.type = 'checkbox';
+    const label = element('label');
+    label.append(checkbox, ' ' + group.join(' + '));
+    groups.append(label);
+    choices.push({checkbox, group});
+  }
+  decision.addEventListener('change', () => {
+    groups.hidden = decision.value !== 'SUPPORTED';
+  });
+
+  const reasonLabel = element('label', 'Reason for this judgment');
+  const reason = element('textarea');
+  reason.required = true;
+  reason.id = 'reason-' + row.id;
+  reasonLabel.htmlFor = reason.id;
+  reasonLabel.className = 'field';
+  box.append(decisionLabel, decision, groups, reasonLabel, reason);
+  byId('rows').append(box);
+  return {row, decision, choices, reason};
+});
+
+byId('review').addEventListener('submit', event => {
+  event.preventDefault();
+  const rows = [];
+  const message = byId('message');
+  message.textContent = '';
+  for (const {row, decision, choices, reason} of controls) {
+    const rationale = reason.value.trim();
+    if (!rationale) {
+      message.textContent = 'Explain your judgment for row ' + row.id + '.';
+      reason.focus();
+      return;
+    }
+    let support = decision.value === 'UNKNOWN' ? null : [];
+    if (decision.value === 'SUPPORTED') {
+      support = choices.filter(({checkbox}) => checkbox.checked).map(({group}) => group);
+      const redundant = support.some((a, i) =>
+        support.some((b, j) => i !== j && a.every(id => b.includes(id))));
+      if (!support.length || redundant) {
+        message.textContent = 'Row ' + row.id + ': choose at least one group and remove groups that contain another selected group.';
+        choices[0].checkbox.focus();
+        return;
+      }
+    }
+    rows.push({...row, support_sets: support, rationale});
+  }
+  const result = {...packet, rows, prior_exposure: byId('exposure').value};
+  const link = element('a');
+  const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2) + '\n'], {type: 'application/json'}));
+  link.href = url;
+  link.download = 'review-' + packet.reviewer + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  message.textContent = 'Your review file is ready. Return the downloaded JSON to the coordinator.';
+});
+</script>
+</body>
+</html>

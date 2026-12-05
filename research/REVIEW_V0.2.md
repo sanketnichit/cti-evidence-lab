@@ -36,6 +36,8 @@ For the chronological holdout, validate both returns against the packet schema a
 
 For the domain-controller citation task, use the separate answer-free packet. The unit is one ordering row. Before comparison, validate evidence IDs against each row's candidate list. Count exact agreement on sets of sufficient evidence groups among rows both reviewers assessed. Report explicitly unsupported rows and unknown rows separately. Then compare each completed return with the recorded interpretation and show which of the six rule-sensitive query instances change under the returned citation rules. These are descriptive comparisons for one selected case, so keep the raw row counts alongside any proportion. [Citation task and interpretation](experiments/profile_coherence_v0.2/README.md#reading-the-citations-behind-the-six-rule-sensitive-instances)
 
+Reviewers can open `review.html` from the extracted packet and download their completed JSON. The form runs locally. A blank JSON template is also included.
+
 ```sh
 python scripts/review_domain_controller_citations.py \
   --return-form left.json --compare-with right.json \

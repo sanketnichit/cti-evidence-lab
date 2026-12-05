@@ -16,6 +16,10 @@ from src.record_json import load_object
 
 GUIDE = """# Review of ordering citations
 
+Extract the packet and open review.html in a browser. Complete each row and
+download your review. The form saves a JSON file on your device. The blank
+review.json is available if you prefer to fill the form by hand.
+
 Open the publisher report linked in the form. Paragraph numbers count nonempty
 HTML paragraphs from the start of the saved report, including the introductory
 paragraphs. The case record uses collapsed whitespace and excludes captions
@@ -57,6 +61,16 @@ def form(case, reviewer):
             "rationale": "",
         } for row in case["relations"]],
     }
+
+
+def write_packet(path, case, reviewer):
+    blank = json.dumps(form(case, reviewer), indent=2) + "\n"
+    template = (ROOT / "web/citation_review.html").read_text(encoding="utf-8")
+    page = template.replace("__REVIEW_PACKET__", blank.replace("<", r"\u003c"))
+    with ZipFile(path, "x", ZIP_DEFLATED) as packet:
+        packet.writestr("REVIEW_GUIDE.md", GUIDE)
+        packet.writestr("review.html", page)
+        packet.writestr("review.json", blank)
 
 
 def read_review(case, raw):
@@ -213,9 +227,7 @@ def main():
     case = load_case("domain-controller")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.reviewer:
-        with ZipFile(args.output, "x", ZIP_DEFLATED) as packet:
-            packet.writestr("REVIEW_GUIDE.md", GUIDE)
-            packet.writestr("review.json", json.dumps(form(case, args.reviewer), indent=2) + "\n")
+        write_packet(args.output, case, args.reviewer)
     else:
         raw = args.return_form.read_bytes()
         if args.compare_with:

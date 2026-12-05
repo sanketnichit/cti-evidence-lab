@@ -1,15 +1,36 @@
 import json
+import re
+import tempfile
 import unittest
 from itertools import combinations
+from pathlib import Path
+from zipfile import ZipFile
 
 from examples.domain_controller_citation_roles import SUPPORT, run
 from scripts.compare_sequence_profiles import comparison_context
 from scripts.investigate_sequence import load_case
-from scripts.review_domain_controller_citations import compare_reviews, form
+from scripts.review_domain_controller_citations import compare_reviews, form, write_packet
 from src.sequence_investigation import investigate
 
 
 class CitationReviewComparisonTests(unittest.TestCase):
+    def test_browser_packet_embeds_only_the_issued_blank_form(self):
+        case = load_case("domain-controller")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "review.zip"
+            write_packet(path, case, "R03")
+            with ZipFile(path) as archive:
+                self.assertEqual(set(archive.namelist()), {"REVIEW_GUIDE.md", "review.html", "review.json"})
+                html = archive.read("review.html").decode()
+                embedded = re.search(r'<script id="packet" type="application/json">(.*?)</script>', html, re.S)
+                self.assertIsNotNone(embedded)
+                blank = json.loads(archive.read("review.json"))
+                self.assertEqual(json.loads(embedded.group(1)), blank)
+                self.assertEqual(blank, form(case, "R03"))
+                self.assertTrue(all(row["support_sets"] is None and row["rationale"] == ""
+                                    for row in blank["rows"]))
+                self.assertIsNone(blank["prior_exposure"])
+
     def test_paragraph_expression_matches_session_transfer_execution_query(self):
         case, profiles = comparison_context("domain-controller")
         paragraph = {row["evidence_id"]: row["paragraph_number"] for row in case["evidence"]}
