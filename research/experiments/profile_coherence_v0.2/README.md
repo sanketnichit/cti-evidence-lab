@@ -167,6 +167,19 @@ Repeat each withdrawal with a second completion rule. Restrict the newly withhel
 
 The rule supplied a bound for 90 of 91 withdrawals. Each of those 90 bounds contained the withdrawn label. With these bounds, nine interventions yielded a status promotion. The 664 unsupported-to-unresolved promotions disappeared, and the 10 unresolved-to-supported promotions persisted. The NetSupport WMI example is among the latter. This sensitivity uses labels already in the supplied profiles, and agreement with the withheld label in these cases leaves the validity of the rule on new interpretations open. [Results by group](mapping_stress_results.json)
 
+### Excluding the withdrawn label
+
+For every singleton mapping, withhold the known label and constrain its allowed set to each other parent label in the group's vocabulary, one at a time. Retain original edges, other mappings and all other profiles. For each intervention, start with the queries that the affected profile originally supported. A profile-level loss means there is no longer a known or possible witness in that profile. A group-level loss requires every other profile to lack a known or possible witness as well.
+
+| Group | Deliberately incomplete bounds | Interventions with a profile loss | Profile intervention/query losses | Interventions with a group loss | Group intervention/query losses |
+|---|---:|---:|---:|---:|---:|
+| Domain controller | 56 | 51 | 83 | 0 | 0 |
+| RDP | 12 | 8 | 15 | 0 | 0 |
+| NetSupport | 910 | 601 | 797 | 41 | 41 |
+| Total | 978 | 660 | 895 | 41 | 41 |
+
+In the NetSupport same-execution profile, withholding the recorded firewall-change mapping and omitting its label from the allowed set makes the original WMI query unsupported. Permitting the original label restores a possible witness. The group-level result depends on the fixed competing profiles. The counts describe deliberately incomplete singleton bounds and do not estimate the accuracy of labels supplied by reviewers. [Raw counts and worked query](mapping_stress_results.json)
+
 ### Applying the rule to the recorded withheld mappings
 
 The comparison command can apply the same rule to every withheld mapping for which another profile records a label for the same action ID. The RDP bounds cover two cleanup actions. The domain-controller bound covers one archiving action. The NetSupport profiles provide no such additional labels.

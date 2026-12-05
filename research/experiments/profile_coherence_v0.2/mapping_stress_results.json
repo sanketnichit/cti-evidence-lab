@@ -147,6 +147,16 @@
           ]
         }
       },
+      "incomplete_singleton_bounds": {
+        "counts": {
+          "group_query_losses": 0,
+          "interventions": 56,
+          "profile_query_losses": 83,
+          "with_group_loss": 0,
+          "with_profile_loss": 51
+        },
+        "example": {}
+      },
       "other_profile_bounds": {
         "bounds_excluding_original": 0,
         "promotion_instances": {
@@ -385,6 +395,26 @@
         },
         "UNRESOLVED_MAPPING -> SUPPORTED": {
           "action": "firewall_change",
+          "original": "T1562",
+          "profile": "co_referent_execution",
+          "query": [
+            "T1562",
+            "T1047",
+            "T1053"
+          ]
+        }
+      },
+      "incomplete_singleton_bounds": {
+        "counts": {
+          "group_query_losses": 41,
+          "interventions": 910,
+          "profile_query_losses": 797,
+          "with_group_loss": 41,
+          "with_profile_loss": 601
+        },
+        "example": {
+          "action": "firewall_change",
+          "alternative": "T1003",
           "original": "T1562",
           "profile": "co_referent_execution",
           "query": [
@@ -742,6 +772,16 @@
             "T1070"
           ]
         }
+      },
+      "incomplete_singleton_bounds": {
+        "counts": {
+          "group_query_losses": 0,
+          "interventions": 12,
+          "profile_query_losses": 15,
+          "with_group_loss": 0,
+          "with_profile_loss": 8
+        },
+        "example": {}
       },
       "other_profile_bounds": {
         "bounds_excluding_original": 0,
