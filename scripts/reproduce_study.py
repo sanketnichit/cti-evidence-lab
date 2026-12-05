@@ -44,7 +44,10 @@ from examples.domain_controller_citation_roles import run as run_citation_roles
 from examples.profile_omission import RESULTS as OMISSION_RESULTS, run as run_profile_omission
 from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS, run as run_shared_source
 from examples.shared_source_sensitivity import JOINT_CUT_RESULTS, minimum_joint_cuts
-from examples.profile_coherence_summary import verify_abstract, verify_branching_table, verify_representation_comparison, verify_table as verify_profile_table
+from examples.profile_coherence_summary import (
+    verify_abstract, verify_branching_table, verify_omission_claim, verify_representation_comparison,
+    verify_table as verify_profile_table,
+)
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
 from examples.profile_alignment_stress import RESULTS as ALIGNMENT_STRESS_RESULTS, run as run_alignment_stress
@@ -252,6 +255,7 @@ def main():
     omission = run_profile_omission()
     if omission != json.loads(OMISSION_RESULTS.read_bytes()):
         raise ValueError("Profile omission differs from the recorded results")
+    verify_omission_claim(omission)
     write_json(destination / "profile_omission.json", omission)
     shared_source = run_shared_source()
     if shared_source != json.loads(SHARED_SOURCE_RESULTS.read_bytes()):

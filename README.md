@@ -20,7 +20,7 @@ For a worked example, choose **NetSupport intrusion** and select **Show the WMI 
 
 ## Research question
 
-Can a technique-level path establish a connected sequence of source-supported attack occurrences?
+Can a technique-level path establish a connected sequence of source-supported attack occurrences? When several readings of an incident are available, which reading supports the whole sequence?
 
 Two occurrence graphs can produce the same technique graph and give different answers. In the example below, the technique graph merges two distinct occurrences that share a label.
 
@@ -30,7 +30,7 @@ Two occurrence graphs can produce the same technique graph and give different an
 
 - An ordering link between two actions with the same technique label disappears if the projection drops same-technique edges.
 - A technique path can join two edges at a shared label even when the intermediate actions differ. Keeping occurrence IDs lets the query check that both edges use the same action.
-- A pooled witness can use facts from different interpretations. The controlled experiments show that a pairwise check can miss this conflict. [v0.2 results](research/experiments/profile_coherence_v0.2/README.md)
+- Pooling three subsets of the recorded RDP readings produced five known witness instances that no retained reading supported. The three full incident groups yielded zero pooled-only witnesses. [v0.2 subset results](research/experiments/profile_coherence_v0.2/README.md#pooling-only-the-retained-interpretations)
 
 The representation experiments enumerate 5,184 graphs with single-label mappings and 4,096 graphs with set-valued mappings. The DFIR and CISA cases illustrate the results on recorded interpretations. The separate Unit 42 follow-up reports a descriptive comparison of two reviewer returns. Independent review of the primary profile groups and analyst evaluation remain pending. [v0.1 manuscript](research/FEASIBILITY_REPORT_v0.1.md) · [Unit 42 review results](research/PROFILE_COHERENCE_REPORT_v0.2.md#separately-completed-unit-42-source-reviews)
 

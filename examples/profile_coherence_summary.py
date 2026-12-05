@@ -62,6 +62,23 @@ def verify_marked_table(path, start, end, expected):
         raise ValueError(f"The {start} table in {path.name} differs from its research outputs")
 
 
+def verify_omission_claim(omission):
+    affected = [(group, scenario) for group, row in omission.items() for scenario in row["scenarios"]
+                if scenario["pooling"]["pooled_only_known"]]
+    for group, scenario in affected:
+        covering = set(omission[group]["profiles_covering_full_pool"]["known"])
+        if group != "rdp" or not covering or not covering.issubset(scenario["omitted"]):
+            raise ValueError("Recheck the manuscript's profile-omission result")
+    promotions = sum(scenario["pooling"]["promotions"].get("UNRESOLVED_MAPPING -> SUPPORTED", 0)
+                     for _, scenario in affected)
+    queries = {tuple(witness["query"]) for _, scenario in affected
+               for witness in scenario["pooling"]["pooled_only_known"]}
+    text = MANUSCRIPT.read_text(encoding="utf-8")
+    if (f"{promotions} unresolved-to-supported promotions across {len(affected)} RDP subsets" not in text
+            or f"cover {len(queries)} distinct technique queries" not in text):
+        raise ValueError("The manuscript's profile-omission counts differ from the reproduced results")
+
+
 def verify_representation_comparison(comparison, uncertainty, identity):
     counts = comparison["finite"]["counts"]
     text = MANUSCRIPT.read_text(encoding="utf-8")

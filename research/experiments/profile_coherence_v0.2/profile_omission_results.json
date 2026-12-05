@@ -1,5 +1,10 @@
 {
   "domain-controller": {
+    "full_group_pooling": {
+      "pooled_only_known": [],
+      "pooled_only_possible_count": 0,
+      "promotions": {}
+    },
     "minimum_omissions_for_status_loss": {
       "SUPPORTED": {
         "1": 2,
@@ -15,12 +20,25 @@
       "extended_script_sequence",
       "archive_mapping_withheld"
     ],
+    "profiles_covering_full_pool": {
+      "known": [
+        "extended_script_sequence"
+      ],
+      "possible": [
+        "archive_mapping_withheld"
+      ]
+    },
     "query_count": 125,
     "scenarios": [
       {
         "omitted": [
           "core_transfer_execution"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {},
         "supported_losses": []
       },
@@ -28,6 +46,11 @@
         "omitted": [
           "extended_script_sequence"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> UNRESOLVED_MAPPING": 2
         },
@@ -54,6 +77,11 @@
         "omitted": [
           "archive_mapping_withheld"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 8
         },
@@ -64,6 +92,11 @@
           "core_transfer_execution",
           "extended_script_sequence"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> UNRESOLVED_MAPPING": 2
         },
@@ -91,6 +124,11 @@
           "core_transfer_execution",
           "archive_mapping_withheld"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 8
         },
@@ -101,6 +139,11 @@
           "extended_script_sequence",
           "archive_mapping_withheld"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> NOT_SUPPORTED": 3,
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 8
@@ -135,6 +178,11 @@
     ]
   },
   "netsupport-identity": {
+    "full_group_pooling": {
+      "pooled_only_known": [],
+      "pooled_only_possible_count": 0,
+      "promotions": {}
+    },
     "minimum_omissions_for_status_loss": {
       "SUPPORTED": {
         "1": 1,
@@ -150,12 +198,21 @@
       "omit_summary_edge",
       "co_referent_execution"
     ],
+    "profiles_covering_full_pool": {
+      "known": [],
+      "possible": []
+    },
     "query_count": 3375,
     "scenarios": [
       {
         "omitted": [
           "recorded"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {},
         "supported_losses": []
       },
@@ -163,6 +220,11 @@
         "omitted": [
           "omit_summary_edge"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {},
         "supported_losses": []
       },
@@ -170,6 +232,11 @@
         "omitted": [
           "co_referent_execution"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> NOT_SUPPORTED": 1
         },
@@ -189,6 +256,11 @@
           "recorded",
           "omit_summary_edge"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {},
         "supported_losses": []
       },
@@ -197,6 +269,11 @@
           "recorded",
           "co_referent_execution"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> NOT_SUPPORTED": 1,
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 14
@@ -217,6 +294,11 @@
           "omit_summary_edge",
           "co_referent_execution"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> NOT_SUPPORTED": 1
         },
@@ -234,6 +316,11 @@
     ]
   },
   "rdp": {
+    "full_group_pooling": {
+      "pooled_only_known": [],
+      "pooled_only_possible_count": 0,
+      "promotions": {}
+    },
     "minimum_omissions_for_status_loss": {
       "SUPPORTED": {
         "1": 1,
@@ -249,12 +336,25 @@
       "proposed_cleanup_local_edges",
       "reported_completed_actions"
     ],
+    "profiles_covering_full_pool": {
+      "known": [
+        "proposed_cleanup_full_edges"
+      ],
+      "possible": [
+        "unresolved_cleanup"
+      ]
+    },
     "query_count": 8,
     "scenarios": [
       {
         "omitted": [
           "unresolved_cleanup"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 2
         },
@@ -264,6 +364,26 @@
         "omitted": [
           "proposed_cleanup_full_edges"
         ],
+        "pooling": {
+          "pooled_only_known": [
+            {
+              "actions": [
+                "rdp_attempt_1",
+                "rdp_attempt_2",
+                "account_removal_2"
+              ],
+              "query": [
+                "T1021",
+                "T1021",
+                "T1070"
+              ]
+            }
+          ],
+          "pooled_only_possible_count": 0,
+          "promotions": {
+            "UNRESOLVED_MAPPING -> SUPPORTED": 1
+          }
+        },
         "status_losses": {
           "SUPPORTED -> UNRESOLVED_MAPPING": 1
         },
@@ -282,6 +402,11 @@
         "omitted": [
           "proposed_cleanup_local_edges"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {},
         "supported_losses": []
       },
@@ -289,6 +414,11 @@
         "omitted": [
           "reported_completed_actions"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {},
         "supported_losses": []
       },
@@ -297,6 +427,11 @@
           "unresolved_cleanup",
           "proposed_cleanup_full_edges"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> NOT_SUPPORTED": 1,
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 2
@@ -317,6 +452,11 @@
           "unresolved_cleanup",
           "proposed_cleanup_local_edges"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 2
         },
@@ -327,6 +467,11 @@
           "unresolved_cleanup",
           "reported_completed_actions"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 2
         },
@@ -337,6 +482,50 @@
           "proposed_cleanup_full_edges",
           "proposed_cleanup_local_edges"
         ],
+        "pooling": {
+          "pooled_only_known": [
+            {
+              "actions": [
+                "account_removal_1",
+                "rdp_attempt_2",
+                "account_removal_2"
+              ],
+              "query": [
+                "T1070",
+                "T1021",
+                "T1070"
+              ]
+            },
+            {
+              "actions": [
+                "rdp_attempt_1",
+                "account_removal_1",
+                "rdp_attempt_2"
+              ],
+              "query": [
+                "T1021",
+                "T1070",
+                "T1021"
+              ]
+            },
+            {
+              "actions": [
+                "rdp_attempt_1",
+                "rdp_attempt_2",
+                "account_removal_2"
+              ],
+              "query": [
+                "T1021",
+                "T1021",
+                "T1070"
+              ]
+            }
+          ],
+          "pooled_only_possible_count": 0,
+          "promotions": {
+            "UNRESOLVED_MAPPING -> SUPPORTED": 3
+          }
+        },
         "status_losses": {
           "SUPPORTED -> UNRESOLVED_MAPPING": 3
         },
@@ -372,6 +561,26 @@
           "proposed_cleanup_full_edges",
           "reported_completed_actions"
         ],
+        "pooling": {
+          "pooled_only_known": [
+            {
+              "actions": [
+                "rdp_attempt_1",
+                "rdp_attempt_2",
+                "account_removal_2"
+              ],
+              "query": [
+                "T1021",
+                "T1021",
+                "T1070"
+              ]
+            }
+          ],
+          "pooled_only_possible_count": 0,
+          "promotions": {
+            "UNRESOLVED_MAPPING -> SUPPORTED": 1
+          }
+        },
         "status_losses": {
           "SUPPORTED -> UNRESOLVED_MAPPING": 1
         },
@@ -391,6 +600,11 @@
           "proposed_cleanup_local_edges",
           "reported_completed_actions"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {},
         "supported_losses": []
       },
@@ -400,6 +614,11 @@
           "proposed_cleanup_full_edges",
           "proposed_cleanup_local_edges"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> NOT_SUPPORTED": 3,
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 2
@@ -437,6 +656,11 @@
           "proposed_cleanup_full_edges",
           "reported_completed_actions"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> NOT_SUPPORTED": 1,
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 2
@@ -458,6 +682,11 @@
           "proposed_cleanup_local_edges",
           "reported_completed_actions"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "UNRESOLVED_MAPPING -> NOT_SUPPORTED": 2
         },
@@ -469,6 +698,11 @@
           "proposed_cleanup_local_edges",
           "reported_completed_actions"
         ],
+        "pooling": {
+          "pooled_only_known": [],
+          "pooled_only_possible_count": 0,
+          "promotions": {}
+        },
         "status_losses": {
           "SUPPORTED -> UNRESOLVED_MAPPING": 3
         },

@@ -120,7 +120,7 @@ A positive lower bound means every admissible completion has a known witness bef
 
 ## Sensitivity to omitting interpretations
 
-For each of the three recorded groups, keep the full group's parent-technique vocabulary and evaluate every nonempty subset of profiles. Each query keeps the best status reached in one retained profile. The analysis holds the open mapping rule fixed and checks each retained subset against direct queries on its constituent profiles. It counts how many omissions are needed for the first status drop and records the affected supported queries.
+For each of the three recorded groups, keep the full group's parent-technique vocabulary and evaluate every nonempty subset of profiles. The coherent query result keeps the best status reached in one retained profile. The analysis holds the open mapping rule fixed, checks each retained subset against direct queries on its constituent profiles, and counts how many omissions produce the first status drop.
 
 | Group | Initially supported | Lose support after one omission | Need two omissions to lose support | Supported in every nonempty subset |
 |---|---:|---:|---:|---:|
@@ -129,6 +129,14 @@ For each of the three recorded groups, keep the full group's parent-technique vo
 | NetSupport | 8 | 1 | 0 | 7 |
 
 Omitting the co-referent NetSupport interpretation makes the WMI sequence unsupported within the remaining readings. The other three single-omission losses shift from supported to unresolved. For queries initially classified as unresolved, eight domain-controller queries and two RDP queries become unsupported under a single omission. In NetSupport, 14 require two omissions and 893 remain unresolved in every nonempty subset. These counts describe sensitivity to the supplied readings. Several profiles reuse the same evidence, so categorical stability does not establish independent corroboration. [Recorded results](profile_omission_results.json)
+
+### Pooling only the retained interpretations
+
+As a follow-up, pool the edges and mapping facts of each retained subset and compare with its coherent answers. The omitted readings contribute no facts. For possible witnesses, complete withheld labels within each retained profile using the fixed group vocabulary before pooling. Enumerate distinct action triples directly as a check on both pooled and coherent witness sets.
+
+Of the 26 proper subsets, three yield pooled-only known witnesses, all in RDP. They contain one, three, and one such witness respectively. Each yields a promotion from unresolved to supported for a distinct query within that subset. Across subsets these are five instances of three distinct queries. No subset adds a pooled-only possible witness. For `T1021,T1021,T1070`, the reading with unresolved cleanup supplies the attempt-to-attempt order, and the reading with local ordering or the completed-actions reading supplies the proposed cleanup label. None of those retained readings supplies both. [Subset counts and exact witnesses](profile_omission_results.json) · [RDP profiles](../../case_studies/dfir_rdp_sequence_v0.2/case.json)
+
+A profile that contains all pooled ordering edges and all eligible node-label facts necessarily supports every pooled witness. The RDP and domain-controller groups have such a profile for known witnesses and a different one under open completion. In RDP, each affected subset omits the known covering profile. NetSupport has no covering profile under either rule, yet each pooled witness is supported by at least one profile. Coverage of the full fact union is therefore sufficient for zero pooled-only witnesses and can be stronger than the query requires.
 
 ```sh
 python -m examples.profile_omission

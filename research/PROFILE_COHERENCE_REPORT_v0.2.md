@@ -4,7 +4,7 @@ Sanket Nichit · CTI Evidence Lab · v0.2 manuscript draft
 
 ## Abstract
 
-Pooling alternative readings of a threat report can produce a three-action sequence that no reading supports. We compare query answers and their witnesses, and identify smallest sets of facts that cannot coexist in a reading. In 2,935 of 5,886 constructed profile pairs, pooling raises the status of at least one query. In three recorded incident groups, it adds zero pooled-only witnesses across 3,508 queries. All eight queries supported in every reading reuse the same actions and ordering citations. In a separate four-post holdout, two reviewers share three aligned action sequences and zero fully mapped witnesses. These results separate a demonstrated failure of pooling from the evidence dependence and mapping uncertainty observed in the cases.
+Pooling alternative readings of a threat report can produce a three-action sequence that no reading supports. We compare query answers and their witnesses and identify smallest sets of facts that cannot coexist in a reading. In 2,935 of 5,886 constructed profile pairs, pooling raises the status of at least one query. With all profiles retained, three incident groups yield zero pooled-only witnesses across 3,508 queries. Three subsets of the RDP readings do yield pooled-only known witnesses. All eight queries supported in every reading reuse the same actions and ordering citations. In a separate four-post holdout, two reviewers share three aligned action sequences and zero fully mapped witnesses.
 
 ## Model
 
@@ -36,7 +36,7 @@ For a pooled witness that no profile supports, a minimum conflict is a smallest 
 
 ### Study design
 
-The finite experiment enumerates profile pairs from a three-occurrence graph with two candidate ordering edges and three mapping states per occurrence. The source comparison uses the existing RDP and domain-controller parent profiles and the recorded NetSupport reading with two declared identity alternatives. These three groups form a case series of available interpretations. The separate ordering-evidence sweep uses the six cases bundled in the investigator, retaining one unassessed profile. It varies the recorded ordering rows and citations while holding the actions and mappings fixed. The passage-level domain-controller audit was selected after observing sensitivity to the citation rules. [Experiment specifications](experiments/profile_coherence_v0.2/README.md)
+The finite experiment uses three actions, two candidate edges and three mapping states per action. The case series uses the RDP and domain-controller parent profiles and the recorded NetSupport reading with two identity alternatives. The ordering sweep varies rows and citations across the investigator's six cases, retaining one unassessed profile. The domain-controller passage audit followed the observed sensitivity to citation rules. [Experiment specifications](experiments/profile_coherence_v0.2/README.md)
 
 ### Pooling and witness fidelity
 
@@ -69,6 +69,8 @@ Query resilience counts the input tuples that must be deleted to make a Boolean 
 ### Dependence on interpretation profiles
 
 Across 26 leave-out scenarios in the three profile groups, four of 15 initially supported profile-group/query instances lose support when one profile is omitted. Three become unresolved, and the NetSupport WMI sequence becomes unsupported when the co-referent profile is omitted. Three further instances require two omissions. The remaining eight stay supported under every nonempty subset. [Omission design and results](experiments/profile_coherence_v0.2/README.md#sensitivity-to-omitting-interpretations)
+
+Pooling yields 5 unresolved-to-supported promotions across 3 RDP subsets. All three omit the reading containing every known pooled fact. The retained edges and labels stay intact. The promotions count repeated queries across subsets and cover 3 distinct technique queries. The domain-controller group also has a reading covering the full known fact union. NetSupport has no such reading, although every pooled witness belongs to some reading. [Omission and pooling results](experiments/profile_coherence_v0.2/profile_omission_results.json)
 
 Among the eight instances supported in every interpretation, seven lose support in every profile after withdrawal of one shared paragraph, even when rows survive on remaining citations. All seven come from NetSupport. The domain-controller instance survives each single withdrawal under that rule and loses support under the first citation rule. This analysis holds action identities and mappings fixed and measures how stability across readings can coexist with dependence on one source passage. [Shared-source analysis](experiments/profile_coherence_v0.2/README.md#shared-source-dependence-across-profiles)
 
@@ -112,7 +114,7 @@ With two profiles, three layers of 12 actions each and complete joins between co
 
 ## Separately completed Unit 42 source reviews
 
-A separate Unit 42 holdout selected four posts from a frozen publication feed before source review. In the exploratory analysis, one scoped episode yielded an assessed graph. Across eight queries, distinct technique pairs missed its known witness and ordinary loop-preserving traversal returned one unsupported query. Pooling two declared mapping readings added no witness. The episode illustrates occurrence loss in another publisher's reporting and is separate from the three primary profile groups. [Selection and case results](experiments/unit42_holdout_v0.2/README.md)
+The Unit 42 holdout selected four posts from a frozen feed before source review. One exploratory episode yielded an assessed graph. Across eight queries, distinct technique pairs missed its known witness, loop-preserving traversal returned one unsupported query, and pooling two declared mapping readings added no witness. [Selection and case results](experiments/unit42_holdout_v0.2/README.md)
 
 The project coordinator confirmed that two reviewers completed the same four-post instrument separately. The follow-up analysis was specified after the exploratory reading and before collecting returns. One post was outside the primary comparison because one reviewer had seen the project's interpretation. Actions were aligned by cited publisher section and occurrence description. Reviewer-supplied HTML snapshots were unavailable, so exact snapshot equivalence remains unverified. Reviewer qualifications and tool assistance remain unverified. The study reports anonymized aggregates and retains the individual returns privately. [Review and analysis protocol](experiments/unit42_holdout_v0.2/PROTOCOL.md#independent-follow-up)
 
