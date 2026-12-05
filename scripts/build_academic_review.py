@@ -18,6 +18,7 @@ from scripts.build_report_tex import build as build_tex
 from scripts.incident_source_review import build as incident_packet
 from scripts.investigate_sequence import load_case
 from scripts.review_domain_controller_citations import write_packet as citation_packet
+from scripts.review_netsupport_identity import write_packet as netsupport_packet
 from scripts.review_rdp_interpretation import write_packet as rdp_packet
 from scripts.verify_study_archive import verify_archive
 
@@ -77,13 +78,16 @@ evaluation remain open.
         files[tex.name] = tex.read_bytes()
         case = load_case("domain-controller")
         rdp_case = load_case("rdp")
+        netsupport_case = load_case("dfir-netsupport")
         for reviewer in reviewers:
             incident = incident_packet(directory, reviewer)
             citations = directory / f"domain-controller-citations-{reviewer}.zip"
             citation_packet(citations, case, reviewer)
             rdp = directory / f"rdp-interpretation-{reviewer}.zip"
             rdp_packet(rdp, rdp_case, reviewer)
-            for packet in (incident, citations, rdp):
+            netsupport = directory / f"netsupport-identity-{reviewer}.zip"
+            netsupport_packet(netsupport, netsupport_case, reviewer)
+            for packet in (incident, citations, rdp, netsupport):
                 files["instruments/" + packet.name] = packet.read_bytes()
 
     output.parent.mkdir(parents=True, exist_ok=True)

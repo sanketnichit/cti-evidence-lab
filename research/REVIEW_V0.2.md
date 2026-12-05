@@ -60,3 +60,12 @@ python scripts/review_rdp_interpretation.py --return-form left.json --compare-wi
 ```
 
 Freeze the original returns and their exposure declarations before comparison. Use `--source-html` and `--second-source-html` to check publisher snapshots when provided. Compare exact occurrence and ordering decisions among rows both reviewers assessed. For actions both reported, distinguish matching known labels from mappings unresolved by both. Replay the three affected queries separately on each return with fully assessed occurrence and ordering rows, retaining open completion for unresolved labels. Keep the individual returns and comparison private. Use these descriptive counts for the one selected case, conditional on the fixed action prompts. Unverified snapshots and prior exposure limit claims of independent corroboration.
+
+For NetSupport, use the separate three-row instrument for the identity-sensitive WMI example. It asks about each ordering independently and about whether two descriptions refer to the same execution. Share only the assigned packet before the first pass. [Reviewer instructions](experiments/incident_holdout_v0.1/NETSUPPORT_REVIEW_GUIDE.md)
+
+```sh
+python scripts/review_netsupport_identity.py --reviewer R03 --output outputs/netsupport-identity-R03.zip
+python scripts/review_netsupport_identity.py --return-form left.json --compare-with right.json --output outputs/review-intake/netsupport-comparison.json
+```
+
+Freeze returns before comparison. Use the optional snapshot flags to verify the local publisher copies when supplied. Compare exact decisions only on rows both reviewers assessed. For each return separately, the scoped sequence is supported if both forward orders and the shared identity are established. If any required fact is assessed and unestablished, the sequence is unestablished within this scope. Otherwise, undecided rows leave it unassessed. These outcomes condition on the recorded technique mappings and the proposed action descriptions. This instrument does not adjudicate the mappings or other NetSupport sequences. A report-level assessment would require a separate review.
