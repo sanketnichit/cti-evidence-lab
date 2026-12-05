@@ -1,4 +1,4 @@
-"""Check the manuscript's results table against the reproduced artifacts."""
+"""Check reported results against the reproduced artifacts."""
 import json
 from statistics import median
 
@@ -10,18 +10,21 @@ START = "<!-- profile-results:start -->"
 END = "<!-- profile-results:end -->"
 
 
-def results_table(uncertainty, identity, shared_source):
+def recorded_cases(uncertainty, identity):
     recorded = uncertainty["recorded_profiles"]
-    cases = (
+    return (
         ("domain-controller", "Domain controller", recorded["domain-controller/parent"]),
         ("rdp", "RDP", recorded["rdp/parent"]),
         ("netsupport-identity", "NetSupport", identity["pooling_comparison"]),
     )
+
+
+def results_table(uncertainty, identity, shared_source):
     lines = [
         "| Profile group | Queries | Supported | Unresolved | Pooled-only known witnesses | Pooled-only possible witnesses | Supported in every profile |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
-    for group, label, row in cases:
+    for group, label, row in recorded_cases(uncertainty, identity):
         cells = [
             label, f"{row['query_count']:,}", row["coherent"]["SUPPORTED"],
             f"{row['coherent']['UNRESOLVED_MAPPING']:,}", row["witness_counts"]["known"]["pooled_only"],
@@ -33,6 +36,22 @@ def results_table(uncertainty, identity, shared_source):
 
 def verify_table(uncertainty, identity, shared_source):
     verify_marked_table(MANUSCRIPT, START, END, results_table(uncertainty, identity, shared_source))
+
+
+def verify_abstract(uncertainty, identity):
+    text = MANUSCRIPT.read_text(encoding="utf-8")
+    _, _, remainder = text.partition("## Abstract\n")
+    abstract, _, _ = remainder.partition("\n## ")
+    finite = uncertainty["finite"]
+    finite_phrase = (f"In {finite['pairs_with_promotions']:,} of {finite['profile_pairs']:,} "
+                     "constructed profile pairs")
+    cases = recorded_cases(uncertainty, identity)
+    queries = sum(row["query_count"] for _, _, row in cases)
+    if finite_phrase not in abstract:
+        raise ValueError("The abstract's profile-pair counts differ from reproduced results")
+    if (f"zero pooled-only witnesses across {queries:,} queries" not in abstract or
+            any(witnesses["pooled_only"] for _, _, row in cases for witnesses in row["witness_counts"].values())):
+        raise ValueError("The abstract's recorded-query result differs from reproduced results")
 
 
 def verify_marked_table(path, start, end, expected):
@@ -67,6 +86,8 @@ def verify_branching_table():
 
 if __name__ == "__main__":
     inputs = ("uncertainty_results.json", "netsupport_identity_results.json", "shared_source_results.json")
-    verify_table(*(json.loads((ARTIFACTS / name).read_bytes()) for name in inputs))
+    uncertainty, identity, shared_source = (json.loads((ARTIFACTS / name).read_bytes()) for name in inputs)
+    verify_table(uncertainty, identity, shared_source)
+    verify_abstract(uncertainty, identity)
     verify_branching_table()
-    print("Verified the manuscript results and branching benchmark tables.")
+    print("Verified the abstract's headline counts, manuscript results table and branching benchmark table.")

@@ -44,7 +44,7 @@ from examples.domain_controller_citation_roles import run as run_citation_roles
 from examples.profile_omission import RESULTS as OMISSION_RESULTS, run as run_profile_omission
 from examples.shared_source_sensitivity import RESULTS as SHARED_SOURCE_RESULTS, run as run_shared_source
 from examples.shared_source_sensitivity import JOINT_CUT_RESULTS, minimum_joint_cuts
-from examples.profile_coherence_summary import verify_branching_table, verify_table as verify_profile_table
+from examples.profile_coherence_summary import verify_abstract, verify_branching_table, verify_table as verify_profile_table
 from examples.profile_mapping_stress import RESULTS as MAPPING_STRESS_RESULTS, run as run_mapping_stress
 from examples.profile_ordering_stress import RESULTS as ORDERING_STRESS_RESULTS, run as run_ordering_stress
 from examples.profile_alignment_stress import RESULTS as ALIGNMENT_STRESS_RESULTS, run as run_alignment_stress
@@ -280,6 +280,7 @@ def main():
         raise ValueError("Joint citation cuts differ from the recorded results")
     write_json(destination / "joint_citation_cuts.json", joint_cuts)
     verify_profile_table(profile_uncertainty, identity, shared_source)
+    verify_abstract(profile_uncertainty, identity)
     verify_branching_table()
     mapping_stress = run_mapping_stress()
     if mapping_stress != json.loads(MAPPING_STRESS_RESULTS.read_bytes()):
