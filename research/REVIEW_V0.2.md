@@ -8,6 +8,7 @@ Read the [manuscript](PROFILE_COHERENCE_REPORT_v0.2.md) first. The question is w
 2. **Profile support.** For each of the five facts in a witness, let its support set contain exactly the profiles that supply it. A profile supplies the entire witness if and only if it belongs to all five sets. For a fixed query, taking the union over witness intersections yields exactly its supporting profiles. This assumes consistent action IDs, explicit directed edges and distinct path actions. For possible witnesses, first substitute the declared allowed labels for a withheld mapping within its own profile.
 3. **Minimum conflict.** In an incompatible pooled witness, every fact occurs somewhere but no profile supplies all of them. For each of the *p* profiles choose one absent fact. Their deduplicated set excludes every profile, so a smallest conflict has size at most `min(5, p)`. To attain the bound for `p ≥ 2`, use `k = min(5, p)` facts that each exclude a different nonempty block in a partition into `k` blocks. Give every remaining fact full support. All `k` exclusions are needed. With three blocks, every pair of facts can coexist while the whole witness cannot.
 4. **Evidence dependence.** A withdrawal deletes facts according to a stated rule and reruns the query. A cut is a withdrawal set that eliminates all qualifying witnesses. These comparisons are conditional on fixed action alignment and mappings. They estimate neither the probability that a paragraph is wrong nor reviewer agreement. [Experiments and scope](experiments/profile_coherence_v0.2/README.md)
+5. **Mapping bounds.** A previously known witness remains possible after open withdrawal of one of its labels because the original label is still admissible. If a bound excludes that label, the witness can disappear. To lose query support, every admissible witness must disappear. A profile-level loss becomes a group-level loss only when no other profile has a known or possible witness. Check the 978 controls and the worked NetSupport example. [Design and counts](experiments/profile_coherence_v0.2/README.md#excluding-the-withdrawn-label)
 
 ## Reproduce
 
@@ -26,6 +27,7 @@ The [reproduction guide](../docs/REPRODUCIBILITY.md) lists optional publisher sn
 - Does an occurrence-level sequence capture the intended question, and do the assumptions about identifiers, order and missing labels hold for the evidence supplied?
 - Which baseline could provide a comparable result on the same action and ordering units? Which result materially extends v0.1?
 - Would disagreements about action boundaries, source scope or alternative evidence change the reported source findings?
+- What evidence would justify treating a candidate-label list as exhaustive, and how would incomplete lists affect the interpretation of unsupported queries?
 - Which new source population and sampling frame would test transfer beyond the recorded cases?
 
 ## Independent source review
