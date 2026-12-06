@@ -26,6 +26,8 @@ Use the version DOI to cite this exact paper and archive. The concept DOI points
 
 The v0.2 deposit contains the standalone LaTeX manuscript PDF, its source ZIP, a reproduction ZIP, and `SHA256SUMS.txt`. The reproduction ZIP is bound to commit `3843ed909c90d3e6193c446ac9b3803f8172f63a`. Use the separately supplied `CTI_Evidence_Lab_v0.2.pdf` as the published manuscript. The deposit's reproduction ZIP includes an alternate PDF rendered from the Markdown manuscript at that revision. Current GitHub Actions builds instead package the LaTeX PDF both inside and alongside their reproduction ZIP. [v0.2 record and files](https://zenodo.org/records/24886125) · [Version DOI](https://doi.org/10.5281/zenodo.24886125)
 
+The `preprint-v0.2` GitHub release targets the published research commit. All four uploaded files, including `SHA256SUMS.txt`, match the Zenodo copies by SHA-256. [GitHub release and downloads](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.2)
+
 The repository specifies CC BY 4.0 for the manuscript and LaTeX source. Zenodo's v0.2 record metadata listed MIT when checked on 6 December 2026. The author needs to reconcile the record metadata with the intended license. [Repository license statement](../README.md#citation-and-license) · [Zenodo metadata](https://zenodo.org/records/24886125)
 
 ## Complete reproduction

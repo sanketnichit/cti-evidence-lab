@@ -4,7 +4,7 @@
 
 CTI Evidence Lab asks whether three ATT&CK techniques form a sequence of connected actions in an incident report. Two edges can share a technique label even if they refer to different actions. The investigator shows the actions and passages behind each answer.
 
-[Interpretation coherence preprint v0.2](https://doi.org/10.5281/zenodo.24886125) · [Published source revision](https://github.com/sanketnichit/cti-evidence-lab/tree/3843ed909c90d3e6193c446ac9b3803f8172f63a) · [Published artifact and verification](docs/REPRODUCIBILITY.md#interpretation-coherence-preprint-v02)
+[Interpretation coherence preprint v0.2](https://doi.org/10.5281/zenodo.24886125) · [v0.2 GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.2) · [Published source revision](https://github.com/sanketnichit/cti-evidence-lab/tree/3843ed909c90d3e6193c446ac9b3803f8172f63a) · [Published artifact and verification](docs/REPRODUCIBILITY.md#interpretation-coherence-preprint-v02)
 
 [Methods preprint v0.1](https://doi.org/10.5281/zenodo.24533052) · [v0.1 GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.1) · [Reproduction and data access](docs/REPRODUCIBILITY.md#methods-preprint-v01)
 
