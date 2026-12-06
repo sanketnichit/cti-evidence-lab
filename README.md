@@ -1,12 +1,14 @@
 # CTI Evidence Lab
 
-[![DOI: 10.5281/zenodo.24533052](https://zenodo.org/badge/DOI/10.5281/zenodo.24533052.svg)](https://doi.org/10.5281/zenodo.24533052)
+[![DOI: 10.5281/zenodo.24886125](https://zenodo.org/badge/DOI/10.5281/zenodo.24886125.svg)](https://doi.org/10.5281/zenodo.24886125)
 
 CTI Evidence Lab asks whether three ATT&CK techniques form a sequence of connected actions in an incident report. Two edges can share a technique label even if they refer to different actions. The investigator shows the actions and passages behind each answer.
 
-[Methods preprint v0.1](https://doi.org/10.5281/zenodo.24533052) · [GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.1) · [Reproduction and data access](docs/REPRODUCIBILITY.md#methods-preprint-v01)
+[Methods preprint v0.2](https://doi.org/10.5281/zenodo.24886125) · [Published source revision](https://github.com/sanketnichit/cti-evidence-lab/tree/3843ed909c90d3e6193c446ac9b3803f8172f63a)
 
-The v0.2 draft tests what happens when several readings of one report are combined. Pooling creates unsupported witnesses in controlled experiments. The three recorded incident groups show no such witness, and agreement across readings can still depend on a shared passage. [v0.2 manuscript](research/PROFILE_COHERENCE_REPORT_v0.2.md) · [Review brief](research/REVIEW_V0.2.md)
+[Methods preprint v0.1](https://doi.org/10.5281/zenodo.24533052) · [v0.1 GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.1) · [Reproduction and data access](docs/REPRODUCIBILITY.md#methods-preprint-v01)
+
+The v0.2 preprint tests what happens when several readings of one report are combined. Pooling creates unsupported witnesses in controlled experiments. The three recorded incident groups show no such witness, and agreement across readings can still depend on a shared passage. [v0.2 manuscript](research/PROFILE_COHERENCE_REPORT_v0.2.md) · [Review brief](research/REVIEW_V0.2.md)
 
 ## Sequence investigator
 
@@ -53,12 +55,14 @@ Run this from a clean checkout with Python 3.11 or later and Git.
 python scripts/reproduce_study.py
 ```
 
-The command reruns the experiments and writes a ZIP with source code, results and file hashes. Source checks can use local copies of the reports. GitHub Actions builds a ZIP and the v0.2 draft PDF. [Reproduction guide](docs/REPRODUCIBILITY.md) · [Builds](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml)
+The command reruns the experiments and writes a ZIP with source code, results and file hashes. Source checks can use local copies of the reports. GitHub Actions builds the manuscript and reproduction package. For the published v0.2 files, use the version DOI above. [Reproduction guide](docs/REPRODUCIBILITY.md) · [Builds](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml)
 
 ## Citation and license
 
-Nichit, S. (2026). *When technique graphs lose incident sequence evidence* (v0.1). Zenodo. [Version DOI 10.5281/zenodo.24533052](https://doi.org/10.5281/zenodo.24533052)
+Nichit, S. (2026). *When pooled incident interpretations create unsupported sequence witnesses* (v0.2). Zenodo. [Version DOI 10.5281/zenodo.24886125](https://doi.org/10.5281/zenodo.24886125)
 
-Use the version DOI when citing v0.1. The concept DOI identifies the preprint across versions. Citation files cover both the paper and the software. [All versions](https://doi.org/10.5281/zenodo.24533051) · [CITATION.cff](CITATION.cff) · [CITATION.bib](CITATION.bib)
+Earlier version: Nichit, S. (2026). *When technique graphs lose incident sequence evidence* (v0.1). Zenodo. [Version DOI 10.5281/zenodo.24533052](https://doi.org/10.5281/zenodo.24533052)
 
-The project software and documentation use the MIT license. Source reports retain their own rights. Adapted AnnoCTR material retains CC BY-SA 4.0 attribution and terms. [License](LICENSE)
+Use the corresponding version DOI when citing either paper. The concept DOI identifies the preprint across versions. Citation files cover both the paper and the software. [All versions](https://doi.org/10.5281/zenodo.24533051) · [CITATION.cff](CITATION.cff) · [CITATION.bib](CITATION.bib)
+
+The published v0.2 manuscript and LaTeX source are licensed under CC BY 4.0. Original project software and associated documentation use the MIT license. Source reports retain their own rights. Adapted AnnoCTR material retains CC BY-SA 4.0 attribution and terms. [License](LICENSE)
