@@ -128,17 +128,18 @@ jobs:
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-withdrawal-export.json"
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-rdp-withdrawal-export.json"
           done
-      - name: Install XeLaTeX for the standalone manuscript
+      - name: Install the pinned Tectonic manuscript renderer
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-xetex lmodern cm-super-minimal
+          mkdir -p "$RUNNER_TEMP/cti-tectonic"
+          curl -fsSL --retry 3 https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/tectonic.tar.gz"
+          echo "8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  $RUNNER_TEMP/tectonic.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/tectonic.tar.gz" -C "$RUNNER_TEMP/cti-tectonic"
+          echo "$RUNNER_TEMP/cti-tectonic" >> "$GITHUB_PATH"
       - name: Compile the standalone v0.2 manuscript
         run: |
           python scripts/build_report_tex.py --output outputs/ci-tex/CTI_Evidence_Lab_v0.2_TeX.zip
           python -m zipfile -e outputs/ci-tex/CTI_Evidence_Lab_v0.2_TeX.zip outputs/ci-tex
-          for pass in 1 2; do
-            xelatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=outputs/ci-tex outputs/ci-tex/main.tex
-          done
+          tectonic -X compile --untrusted --keep-logs outputs/ci-tex/main.tex
           if grep -E 'Overfull|undefined|Missing character' outputs/ci-tex/main.log; then
             exit 1
           fi
