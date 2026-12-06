@@ -1,6 +1,6 @@
 # Study status
 
-The v0.1 methods preprint covers what technique graphs lose when they merge incident actions. The v0.2 draft studies what can go wrong when facts from several readings of one report are combined. [v0.1 preprint](https://doi.org/10.5281/zenodo.24533052) · [v0.2 draft](../research/PROFILE_COHERENCE_REPORT_v0.2.md)
+The v0.1 methods preprint covers what technique graphs lose when they merge incident actions. The v0.2 preprint studies what can go wrong when facts from several readings of one report are combined. [v0.1 preprint](https://doi.org/10.5281/zenodo.24533052) · [v0.2 preprint](https://doi.org/10.5281/zenodo.24886125)
 
 ## Results
 

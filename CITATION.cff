@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the methods preprint using preferred-citation. The top-level metadata identifies the software."
+message: "Cite the v0.2 interpretation study using preferred-citation. CITATION.bib also lists the v0.1 methods preprint. The top-level metadata identifies the software."
 title: "CTI Evidence Lab"
 authors:
   - family-names: Nichit

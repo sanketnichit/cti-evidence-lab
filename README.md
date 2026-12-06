@@ -4,11 +4,11 @@
 
 CTI Evidence Lab asks whether three ATT&CK techniques form a sequence of connected actions in an incident report. Two edges can share a technique label even if they refer to different actions. The investigator shows the actions and passages behind each answer.
 
-[Methods preprint v0.2](https://doi.org/10.5281/zenodo.24886125) · [Published source revision](https://github.com/sanketnichit/cti-evidence-lab/tree/3843ed909c90d3e6193c446ac9b3803f8172f63a)
+[Interpretation coherence preprint v0.2](https://doi.org/10.5281/zenodo.24886125) · [Published source revision](https://github.com/sanketnichit/cti-evidence-lab/tree/3843ed909c90d3e6193c446ac9b3803f8172f63a) · [Published artifact and verification](docs/REPRODUCIBILITY.md#interpretation-coherence-preprint-v02)
 
 [Methods preprint v0.1](https://doi.org/10.5281/zenodo.24533052) · [v0.1 GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.1) · [Reproduction and data access](docs/REPRODUCIBILITY.md#methods-preprint-v01)
 
-The v0.2 preprint tests what happens when several readings of one report are combined. Pooling creates unsupported witnesses in controlled experiments. The three recorded incident groups show no such witness, and agreement across readings can still depend on a shared passage. [v0.2 manuscript](research/PROFILE_COHERENCE_REPORT_v0.2.md) · [Review brief](research/REVIEW_V0.2.md)
+The v0.2 preprint tests what happens when several readings of one report are combined. Pooling creates unsupported witnesses in controlled experiments and in three subsets of the recorded RDP readings. The three full recorded groups show no pooled-only witnesses. Agreement across readings can still depend on a shared passage. [v0.2 manuscript](research/PROFILE_COHERENCE_REPORT_v0.2.md) · [Review brief](research/REVIEW_V0.2.md)
 
 ## Sequence investigator
 
