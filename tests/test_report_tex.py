@@ -20,6 +20,9 @@ class ReportTexTests(unittest.TestCase):
                 source = archive.read("main.tex").decode("utf-8")
                 self.assertIn(r"\begin{thebibliography}", source)
                 self.assertIn("10.5281/zenodo.24533052", source)
-                self.assertIn("Use of generative AI", source)
+                self.assertIn("Use of generative artificial intelligence (AI)", source)
+                self.assertEqual(source.count(r"\begin{picture}"), 2)
+                self.assertIn(r"\bigcap_{f \in F(w)} S(f)", source)
+                self.assertIn(r"\kappa(w) = \min", source)
                 self.assertTrue("README.md#swaps-with-matching-mappings-and-citations" in source,
                                 "Missing the alignment evidence index entry")
