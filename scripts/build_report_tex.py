@@ -51,9 +51,10 @@ REFERENCES = {
         r"Federico Valletta, Giacomo Longo, Enrico Russo, and Alessio Merlo. TRACE-CTI: "
         r"Auditable post-extraction governance of TTP claims with knowledge graphs. "
         r"arXiv:2607.24563v2, 2026.", "https://arxiv.org/abs/2607.24563v2"),
-    "zhang2024": (
-        "Yongheng Zhang et al. AttacKG+: Boosting attack knowledge graph construction "
-        "with large language models. arXiv:2405.04753v1, 2024.", "https://arxiv.org/abs/2405.04753v1"),
+    "zhang2025": (
+        r"Yongheng Zhang et al. AttacKG+: Boosting attack graph construction "
+        r"with large language models. \emph{Computers \& Security}, 150:104220, 2025.",
+        "https://doi.org/10.1016/j.cose.2024.104220"),
     "kim2026": (
         r"HyoungJu Kim and Junho Choi. Model comparison and sensitivity analysis of changes in "
         r"attack technique relations in temporal knowledge graphs built from CTI reports. "
@@ -61,7 +62,7 @@ REFERENCES = {
     "freire2020": (
         r"Cibele Freire, Wolfgang Gatterbauer, Neil Immerman, and Alexandra Meliou. New results for "
         r"the complexity of resilience for binary conjunctive queries with self-joins. "
-        r"In \emph{Proceedings of PODS}, 2020.", "https://arxiv.org/abs/1907.01129v2"),
+        r"In \emph{Proceedings of PODS}, pages 271--284, 2020.", "https://doi.org/10.1145/3375395.3387647"),
 }
 CITATIONS = {
     "https://doi.org/10.5281/zenodo.24533052": r"\cite{nichit2026}",
@@ -70,8 +71,8 @@ CITATIONS = {
     "https://www.cs.ucdavis.edu/~green/papers/pods07.pdf": r"\cite[Sec.~3]{green2007}",
     "https://doi.org/10.1145/3530800.3534531": r"\cite{grahne2022}",
     "https://doi.org/10.3390/electronics15225254": r"\cite{kim2026}",
-    "https://arxiv.org/html/2405.04753v1#S2": r"\cite[Sec.~2]{zhang2024}",
-    "https://arxiv.org/abs/1907.01129v2": r"\cite{freire2020}",
+    "https://doi.org/10.1016/j.cose.2024.104220": r"\cite{zhang2025}",
+    "https://doi.org/10.1145/3375395.3387647": r"\cite{freire2020}",
 }
 
 
@@ -98,8 +99,7 @@ def markup(line, artifact_links):
                 if parts.fragment not in anchors:
                     raise ValueError(f"Unknown manuscript evidence section: {target}")
             identifier = artifact_links.setdefault((path, parts.fragment), len(artifact_links) + 1)
-            rendered.append(r"\hyperlink{artifact-" + str(identifier) + "}{" +
-                            label.translate(ESCAPES) + "}")
+            rendered.append(r"\hyperlink{artifact-" + str(identifier) + "}{[A" + str(identifier) + "]}")
         pos = match.end()
     rendered.append(line[pos:].translate(ESCAPES))
     return "".join(rendered)
@@ -113,9 +113,10 @@ def render():
     if not lines[2].startswith("Sanket Nichit") or lines[4] != "## Abstract":
         raise ValueError("Unexpected manuscript header")
     tex = [
-        STYLE, r"\title{" + title.translate(ESCAPES) + "}",
+        STYLE, r"\hypersetup{pdftitle={" + title.translate(ESCAPES) + "},pdfauthor={Sanket Nichit}}",
+        r"\title{\parbox{0.8\textwidth}{\centering " + title.translate(ESCAPES) + "}}",
         r"\author{Sanket Nichit\\CTI Evidence Lab}",
-        r"\date{v0.2 manuscript draft}", r"\begin{document}", r"\maketitle",
+        r"\date{v0.2}", r"\begin{document}", r"\maketitle",
         r"\begin{abstract}", markup(lines[6], artifact_links), r"\end{abstract}", "",
     ]
     is_table = is_code = False
@@ -164,10 +165,12 @@ def render():
     tex.extend(["", r"\begin{thebibliography}{99}"])
     for key, (entry, url) in REFERENCES.items():
         tex.append(r"\bibitem{" + key + "} " + entry + r" \url{" + url + "}")
-    tex.extend([r"\end{thebibliography}", r"\appendix", r"\section{Reproduction file index}",
-                r"The paths below are relative to the cti-evidence-lab directory in the companion reproduction archive.",
+    tex.extend([r"\end{thebibliography}", r"\clearpage", r"\appendix", r"\section{Reproduction file index}",
+                r"References A1--A" + str(len(artifact_links)) +
+                r" point to paths relative to the cti-evidence-lab directory in the companion reproduction archive.",
                 r"The software repository is at \url{https://github.com/sanketnichit/cti-evidence-lab}.",
                 r"\begin{enumerate}\footnotesize\raggedright",
+                r"\renewcommand{\labelenumi}{A\arabic{enumi}.}",
                 r"\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}"])
     for (path, fragment), number in artifact_links.items():
         location = path + ("#" + fragment if fragment else "")

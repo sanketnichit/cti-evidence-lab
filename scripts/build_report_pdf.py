@@ -12,7 +12,7 @@ from posixpath import normpath
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = {
     "0.1": ("FEASIBILITY_REPORT_v0.1.md", "Methods preprint v0.1", "CTI_Evidence_Lab_Report.pdf"),
-    "0.2": ("PROFILE_COHERENCE_REPORT_v0.2.md", "Interpretation coherence v0.2 draft",
+    "0.2": ("PROFILE_COHERENCE_REPORT_v0.2.md", "Interpretation coherence v0.2",
             "CTI_Evidence_Lab_v0.2_Draft.pdf"),
 }
 

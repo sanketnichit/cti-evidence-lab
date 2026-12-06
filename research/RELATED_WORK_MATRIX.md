@@ -58,7 +58,7 @@ Run `python -m examples.attack_flow_coverage` for per-profile counts. A construc
 | [Deidda et al., preprint v2, §§4–5](https://arxiv.org/html/2609.07280v2) | Enriches analyst-defined attack steps with retrieved passages and candidate descriptions, preconditions and effects. Its evidence alignment analysis concerns generated fields. CTI Evidence Lab treats the occurrence mappings and ordering assertions as inputs and checks whether one declared reading supplies a whole witness. |
 | [LODESTONE preprint, §§III–IV](https://arxiv.org/html/2611.29932v1) | Links provenance-graph events from telemetry to CTI descriptions and evaluates investigation report quality and evidence retrieval. The v0.2 task starts from supplied incident readings and tests whether a reported sequence has a consistent witness. LODESTONE's results measure a complementary telemetry-grounding task. |
 
-The supported contribution is a controlled CTI-specific representation comparison with a reproducible witness audit and a source-backed sensitivity analysis. The three recorded groups showed no pooled-only witnesses. Establishing real-world frequency or analyst impact requires additional evidence. [v0.2 manuscript](PROFILE_COHERENCE_REPORT_v0.2.md)
+The supported contribution is a controlled CTI representation comparison with a reproducible witness audit and source-backed sensitivity analysis. The three full recorded groups showed no pooled-only witnesses. A post hoc subset analysis found pooled-only known witnesses in three RDP subsets. Establishing real-world frequency or analyst impact requires additional evidence. [v0.2 manuscript](PROFILE_COHERENCE_REPORT_v0.2.md)
 
 ## Historical breadth and discovery notes
 
