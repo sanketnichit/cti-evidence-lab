@@ -166,7 +166,7 @@ To package the draft with the computed results and source code, run:
 python scripts/reproduce_study.py --profile-pdf --output-dir outputs/v02-reproduction
 ```
 
-The archive manifest records the PDF's SHA-256 alongside the generated results. On a clean checkout the PDF links point to the manifest's commit. GitHub Actions exposes the PDF and ZIP together in the `cti-evidence-lab-v02-draft` artifact for each full run. [Workflow runs](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml)
+The archive manifest records the PDF's SHA-256 alongside the generated results. On a clean checkout the Markdown-rendered PDF links point to the manifest's commit. To package the standalone LaTeX edition, substitute `--profile-pdf-file /path/to/main.pdf` and supply the PDF compiled from the same revision. GitHub Actions compiles the standalone source and checks that the uploaded PDF and the PDF inside the reproduction ZIP have identical bytes. The `cti-evidence-lab-v02-draft` artifact contains both the PDF and its LaTeX source ZIP. [Workflow runs](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml)
 
 The same download includes a standalone verifier. Run it beside the study ZIP with Python 3.11 or later.
 

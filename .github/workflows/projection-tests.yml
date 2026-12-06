@@ -128,18 +128,29 @@ jobs:
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-withdrawal-export.json"
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-rdp-withdrawal-export.json"
           done
-      - name: Install the pinned manuscript renderer
+      - name: Install LaTeX for the standalone manuscript
         run: |
-          python -m pip install reportlab==4.4.9
-          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf ]; then
-            sudo apt-get install -y fonts-dejavu-core
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended cm-super-minimal
+      - name: Compile the standalone v0.2 manuscript
+        run: |
+          python scripts/build_report_tex.py --output outputs/ci-tex/CTI_Evidence_Lab_v0.2_TeX.zip
+          python -m zipfile -e outputs/ci-tex/CTI_Evidence_Lab_v0.2_TeX.zip outputs/ci-tex
+          for pass in 1 2; do
+            pdflatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=outputs/ci-tex outputs/ci-tex/main.tex
+          done
+          if grep -E 'Overfull|undefined|Missing character' outputs/ci-tex/main.log; then
+            exit 1
           fi
-      - name: Reproduce the full study and render the v0.2 manuscript
-        run: python scripts/reproduce_study.py --profile-pdf --output-dir outputs/ci-reproduction
+      - name: Reproduce the full study with the compiled manuscript
+        run: python scripts/reproduce_study.py --profile-pdf-file outputs/ci-tex/main.pdf --output-dir outputs/ci-reproduction
       - name: Verify the study ZIP from its manifest
         run: |
           python scripts/verify_study_archive.py outputs/ci-reproduction/CTI_Evidence_Lab_Submission.zip --expect-commit "${GITHUB_SHA}" --verify-git .
+          unzip -p outputs/ci-reproduction/CTI_Evidence_Lab_Submission.zip generated/CTI_Evidence_Lab_v0.2_Draft.pdf | cmp - outputs/ci-tex/main.pdf
+          cmp outputs/ci-reproduction/CTI_Evidence_Lab_v0.2_Draft.pdf outputs/ci-tex/main.pdf
           cp scripts/verify_study_archive.py outputs/ci-reproduction/verify_study_archive.py
+          cp outputs/ci-tex/CTI_Evidence_Lab_v0.2_TeX.zip outputs/ci-reproduction/
       - name: Upload the v0.2 manuscript and reproduction package
         uses: actions/upload-artifact@v4
         with:
@@ -148,6 +159,7 @@ jobs:
             outputs/ci-reproduction/CTI_Evidence_Lab_v0.2_Draft.pdf
             outputs/ci-reproduction/CTI_Evidence_Lab_Submission.zip
             outputs/ci-reproduction/verify_study_archive.py
+            outputs/ci-reproduction/CTI_Evidence_Lab_v0.2_TeX.zip
           if-no-files-found: error
           retention-days: 14
       - name: Upload the offline investigator

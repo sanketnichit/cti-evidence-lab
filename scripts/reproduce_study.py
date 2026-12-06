@@ -148,8 +148,11 @@ def main():
     source_mode.add_argument("--from-archive", type=Path,
                              help="Replay from an extracted study source tree using its original verified ZIP")
     parser.add_argument("--pdf", action="store_true", help="Render the report; requires reportlab")
-    parser.add_argument("--profile-pdf", action="store_true",
-                        help="Package the v0.2 manuscript PDF (requires ReportLab and Arial or DejaVu Sans)")
+    profile_pdf = parser.add_mutually_exclusive_group()
+    profile_pdf.add_argument("--profile-pdf", action="store_true",
+                             help="Render and package the v0.2 Markdown PDF (requires ReportLab)")
+    profile_pdf.add_argument("--profile-pdf-file", type=Path,
+                             help="Package an already compiled v0.2 LaTeX manuscript")
     args = parser.parse_args()
     destination = args.output_dir.resolve()
     if not destination.is_relative_to((ROOT / "outputs").resolve()):
@@ -379,7 +382,7 @@ def main():
                        "recorded_profile_completion_rules.json", "attack_flow_coverage.json", "unit42_holdout.json",
                        "unit42_source_integrity.json", "manuscript_counts.json",
                        *withdrawal_examples]
-    if args.pdf or args.profile_pdf:
+    if args.pdf or args.profile_pdf or args.profile_pdf_file:
         from scripts.build_report_pdf import REPORTS, build
         for version, requested in (("0.1", args.pdf), ("0.2", args.profile_pdf)):
             if requested:
@@ -387,6 +390,13 @@ def main():
                 build(destination / name, version=version,
                       revision=result["repository_commit"] if not dirty else "main")
                 generated_names.append(name)
+        if args.profile_pdf_file:
+            name = REPORTS["0.2"][2]
+            compiled = args.profile_pdf_file.read_bytes()
+            if not compiled.startswith(b"%PDF-"):
+                raise ValueError("--profile-pdf-file must point to a compiled PDF")
+            (destination / name).write_bytes(compiled)
+            generated_names.append(name)
     files = archived_files if archived_files is not None else source_snapshot(ROOT, commit, dirty=dirty)
     if any(p.startswith(("data/raw/", "outputs/")) and not p.endswith(".gitkeep") for p in files):
         raise ValueError("Refusing to package tracked raw sources or private outputs")
