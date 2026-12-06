@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="96" viewBox="0 0 430 96" role="img">
+<g fill="#202020" stroke="#202020" font-family="sans-serif" font-size="12">
+<text x="1" y="37" stroke="none">Occurrences</text>
+<rect x="137" y="23" width="46" height="20" fill="white"/>
+<text x="160" y="37" stroke="none" text-anchor="middle">u: A</text>
+<rect x="215" y="23" width="46" height="20" fill="white"/>
+<text x="238" y="37" stroke="none" text-anchor="middle">v: B</text>
+<rect x="293" y="23" width="46" height="20" fill="white"/>
+<text x="316" y="37" stroke="none" text-anchor="middle">w: B</text>
+<rect x="371" y="23" width="46" height="20" fill="white"/>
+<text x="394" y="37" stroke="none" text-anchor="middle">x: C</text>
+<path d="M183 33H213"/><path d="M209 30L215 33L209 36Z"/>
+<path d="M339 33H369"/><path d="M365 30L371 33L365 36Z"/>
+<text x="1" y="67" stroke="none">Technique projection</text>
+<rect x="137" y="53" width="46" height="20" fill="white"/>
+<text x="160" y="67" stroke="none" text-anchor="middle">A</text>
+<rect x="215" y="53" width="46" height="20" fill="white"/>
+<text x="238" y="67" stroke="none" text-anchor="middle">B</text>
+<rect x="293" y="53" width="46" height="20" fill="white"/>
+<text x="316" y="67" stroke="none" text-anchor="middle">C</text>
+<path d="M183 63H213"/><path d="M209 60L215 63L209 66Z"/>
+<path d="M261 63H291"/><path d="M287 60L293 63L287 66Z"/>
+</g>
+</svg>

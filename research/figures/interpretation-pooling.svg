@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="96" viewBox="0 0 430 96" role="img">
+<g fill="#202020" stroke="#202020" font-family="sans-serif" font-size="12">
+<text x="1" y="22" stroke="none">Profile 1</text>
+<rect x="137" y="8" width="46" height="20" fill="white"/>
+<text x="160" y="22" stroke="none" text-anchor="middle">u: A</text>
+<rect x="215" y="8" width="46" height="20" fill="white"/>
+<text x="238" y="22" stroke="none" text-anchor="middle">v: B</text>
+<rect x="293" y="8" width="46" height="20" fill="white"/>
+<text x="316" y="22" stroke="none" text-anchor="middle">x: C</text>
+<path d="M183 18H213"/><path d="M209 15L215 18L209 21Z"/>
+<text x="1" y="52" stroke="none">Profile 2</text>
+<rect x="137" y="38" width="46" height="20" fill="white"/>
+<text x="160" y="52" stroke="none" text-anchor="middle">u: A</text>
+<rect x="215" y="38" width="46" height="20" fill="white"/>
+<text x="238" y="52" stroke="none" text-anchor="middle">v: B</text>
+<rect x="293" y="38" width="46" height="20" fill="white"/>
+<text x="316" y="52" stroke="none" text-anchor="middle">x: C</text>
+<path d="M261 48H291"/><path d="M287 45L293 48L287 51Z"/>
+<text x="1" y="82" stroke="none">Pooled graph</text>
+<rect x="137" y="68" width="46" height="20" fill="white"/>
+<text x="160" y="82" stroke="none" text-anchor="middle">u: A</text>
+<rect x="215" y="68" width="46" height="20" fill="white"/>
+<text x="238" y="82" stroke="none" text-anchor="middle">v: B</text>
+<rect x="293" y="68" width="46" height="20" fill="white"/>
+<text x="316" y="82" stroke="none" text-anchor="middle">x: C</text>
+<path d="M183 78H213"/><path d="M209 75L215 78L209 81Z"/>
+<path d="M261 78H291"/><path d="M287 75L293 78L287 81Z"/>
+</g>
+</svg>

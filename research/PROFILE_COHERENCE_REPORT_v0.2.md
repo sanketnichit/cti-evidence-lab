@@ -4,15 +4,23 @@ Sanket Nichit · CTI Evidence Lab · v0.2
 
 ## Abstract
 
-Pooling alternative readings of a threat report can produce a three-action sequence that no reading supports. We compare query answers and their witnesses and find the smallest sets of facts that cannot coexist in one reading. In 2,935 of 5,886 constructed profile pairs, pooling raises the status of at least one query. The three full recorded incident groups yield zero pooled-only witnesses across 3,508 queries. A post hoc analysis finds pooled-only known witnesses in three subsets of the RDP readings. Each of the eight queries supported by every profile reuses the same actions and ordering citations within its group. In a separate four-post holdout, two reviewers share three aligned action sequences and zero fully mapped witnesses.
+Pooling alternative readings of a cyber threat intelligence (CTI) report can produce a three-action sequence that no reading supports. We compare query answers and their witnesses and find the smallest sets of facts that cannot coexist in one reading. In 2,935 of 5,886 constructed profile pairs, pooling raises the status of at least one query. The three full recorded incident groups yield zero pooled-only witnesses across 3,508 queries. A post hoc analysis finds pooled-only known witnesses in three subsets of the Remote Desktop Protocol (RDP) readings. Each of the eight queries supported by every profile reuses the same actions and ordering citations within its group. In a separate four-post holdout, two reviewers share three aligned action sequences and zero fully mapped witnesses.
+
+## Introduction
+
+An investigator who sees two technique-level ordering links needs to know whether they share a concrete action and whether one reading supports the whole sequence. Collapsing actions to technique labels can erase the first distinction. Pooling alternative readings can erase the second even when action identities are retained. The question is how these choices affect both a query's status and the sequences offered as evidence for it.
+
+This study makes three contributions. It formalizes support for a three-action witness within a reading and identifies a smallest conflicting set of facts for an unsupported pooled witness. It compares action projection and interpretation pooling separately and together on the same inputs. It traces sensitivity to citations, action alignment and technique mappings in supplied incident readings, with a reproducible artifact and a separate descriptive source-review comparison.
 
 ## Model
 
-Each profile contains distinct action IDs, ATT&CK label sets and explicit directed BEFORE edges. The graph of each profile is acyclic. Profiles in a group describe one incident at one taxonomy level, and shared IDs denote the same action across profiles. The query requires three distinct occurrences with the requested labels and two explicit BEFORE edges from the supplied profile.
+Each profile contains distinct action identifiers (IDs), label sets from MITRE Adversarial Tactics, Techniques, and Common Knowledge (ATT&CK), and explicit directed BEFORE edges. The graph of each profile is acyclic. Profiles in a group describe one incident at one taxonomy level, and shared IDs denote the same action across profiles. The query requires three distinct occurrences with the requested labels and two explicit BEFORE edges from the supplied profile.
 
 A known witness uses three assigned labels. A possible witness may also use an allowed label at a withheld mapping. Open completion admits the query's labels at withheld mappings. Bounded completion uses a stated domain for each constrained action, within its own profile. The query is supported if any profile has a known witness, unresolved if at least one has a possible witness and none has a known witness, and unsupported otherwise. These statuses concern the supplied readings, direct ordering links and completion rule. They make no claim about actions absent from the reports.
 
 The v0.1 study shows how technique-pair projection merges actions even in one profile. Our comparison keeps occurrence identities and varies whether the five witness facts must coexist in a profile. [v0.1 preprint](https://doi.org/10.5281/zenodo.24533052)
+
+![Occurrence identity loss. Separate B-labeled actions v and w appear as one B in the projection, which displays A to B to C without a shared middle action.](figures/occurrence-identity-loss.svg)
 
 ## Related work and contribution
 
@@ -26,11 +34,28 @@ Kim and Choi study technique co-occurrence across reports and test the sensitivi
 
 ## Witness support and explanation
 
-For each of the two required edges and three occurrence-label assignments, let the fact's support set contain the profiles that supply it. A profile supplies the witness exactly when it supplies every required fact, so intersecting the five sets gives its exact profile support. Taking the union of these intersections over all witnesses gives the query's profile support. A query can hold in every profile through different witnesses. A shared witness requires one intersection covering every profile.
+Let P be the profile group. For a fact f, let S(f) be the set of profiles in P that supply it under the chosen rule for known or possible labels. For a query q with labels (a, b, c), a candidate witness w uses distinct actions (u, v, x). Its required facts F(w) are the two edges u→v and v→x and the three assignments (u, a), (v, b) and (x, c). Let W(q) be the set of candidate witnesses formed from the pooled facts.
+
+<!-- math: S(w) = ⋂ [f ∈ F(w)] S(f),     S(q) = ⋃ [w ∈ W(q)] S(w). -->
+$$
+S(w) = \bigcap_{f \in F(w)} S(f), \qquad S(q) = \bigcup_{w \in W(q)} S(w).
+$$
+
+A profile supplies w exactly when it supplies every fact in F(w), which proves the intersection rule. A query can hold in every profile through different witnesses. A shared witness requires S(w) to equal P for one witness.
 
 Pooling checks whether each fact has a nonempty support set before joining. Two nonempty sets can be disjoint, so checking nonemptiness before the join can introduce a witness. Even per-fact support counts cannot recover that joint information. Suppose the two required edges each occur in one of two profiles. Both edges can be in the first profile, or one edge can be in each profile. The pooled edges and counts are identical. With the three labels fixed in both profiles, the first arrangement supports the witness and the split arrangement does not. Add the same second path carrying the same three labels to both profiles in both arrangements. Both now answer the query as supported, but the split arrangement still contains an unsupported pooled witness.
 
-For a pooled witness that no profile supports, a minimum conflict is a smallest subset of facts whose support sets have empty intersection. Its size is at most five because the full witness has five facts. Its size is also at most the number of profiles because selecting one missing fact per profile excludes every profile. Pairwise checks can miss such a conflict. With three profiles, three facts can each exclude a different profile, so every pair shares a profile while all three share none.
+![Interpretation pooling. With the labels and occurrences fixed, Profile 1 provides the first edge and Profile 2 provides the second. The pooled graph shows both edges, although neither profile supplies the full path.](figures/interpretation-pooling.svg)
+
+For a pooled witness w whose support set is empty, define its minimum conflict size as follows.
+
+<!-- math: κ(w) = min { |C| : ∅ ≠ C ⊆ F(w),  ⋂ [f ∈ C] S(f) = ∅ } ≤ min(5, |P|). -->
+$$
+\kappa(w) = \min \left\{ |C| : \emptyset \ne C \subseteq F(w),\ \bigcap_{f \in C} S(f) = \emptyset \right\}
+\le \min(5, |P|).
+$$
+
+Any set attaining this minimum is a minimum conflict. The full set of five facts has empty intersection, and choosing one missing fact per profile also excludes every profile. Pairwise compatibility need not imply joint support. With three profiles, three facts can each exclude a different profile, so every pair shares a profile while all three share none.
 
 ## Verification and results
 
@@ -52,7 +77,7 @@ The control with a second path preserves the supported answer and adds exactly o
 | NetSupport | 3,375 | 8 | 907 | 0 | 0 | 7 |
 <!-- profile-results:end -->
 
-The co-referent NetSupport reading connects a firewall change and task creation through one reported WMI execution. In all three readings, technique-pair projection alone returns the separate script-action query without a coherent witness. [Experiment records and source rationale](experiments/profile_coherence_v0.2/README.md)
+The co-referent NetSupport reading connects a firewall change and task creation through one reported Windows Management Instrumentation (WMI) execution. In all three readings, technique-pair projection alone returns the separate script-action query without a coherent witness. [Experiment records and source rationale](experiments/profile_coherence_v0.2/README.md)
 
 Crossing the two choices separates their effects on known answers. In 2 of 136 edge-subset pairs, the query appears only after both action identity and profile separation are removed. In the recorded groups, projection alone adds 7 queries with no known coherent witness. Pooling alone adds none, and combining it with projection adds no further query. The projection retains same-technique edges to isolate the effect of dropping action IDs. [Crossed comparison](experiments/profile_coherence_v0.2/README.md#crossing-action-identity-and-profile-separation)
 
@@ -60,7 +85,7 @@ Crossing the two choices separates their effects on known answers. In 2 of 136 e
 
 The ordering sweep includes 11 parent profiles, one of them unassessed. Every one of the 23 supported profile/query instances depended on at least one individual ordering row. Grouped withdrawals use two citation rules. The first-citation rule drops a row when any of its cited units is withdrawn. The last-citation rule keeps it while any cited unit remains. In NetSupport, the largest single-row loss was 387 of 907 unresolved answers. The largest single-paragraph loss was 611 under the first-citation rule. [Design, scope and results](experiments/profile_coherence_v0.2/README.md#ordering-evidence-sensitivity-design)
 
-Allowing a row to survive while any cited unit remains reduces the maximum NetSupport loss to 596. In CISA AA25-266A this alternative reduces the maximum from 34 to 28, equal to the largest single-row loss. Exhaustive search finds that six domain-controller profile/query instances require at least two citation units to be withdrawn under the last citation rule. Each loses all known witnesses after one unit under the first citation rule. These are bounds under stated citation-retention assumptions. They do not adjudicate the individual citations. [Exact cuts and intervention results](experiments/profile_coherence_v0.2/ordering_evidence_results.json)
+Allowing a row to survive while any cited unit remains reduces the maximum NetSupport loss to 596. In Cybersecurity and Infrastructure Security Agency (CISA) advisory AA25-266A this alternative reduces the maximum from 34 to 28, equal to the largest single-row loss. Exhaustive search finds that six domain-controller profile/query instances require at least two citation units to be withdrawn under the last citation rule. Each loses all known witnesses after one unit under the first citation rule. These are bounds under stated citation-retention assumptions. They do not adjudicate the individual citations. [Exact cuts and intervention results](experiments/profile_coherence_v0.2/ordering_evidence_results.json)
 
 The post hoc passage reading examines the six rule-sensitive instances with action identities held fixed. Under that reading, the unique smallest cut for each of three session–transfer–execution instances is the pair of paragraphs 9 and 54. The other three depend on a temporal reference across paragraphs 9 and 10, and withdrawal of either paragraph removes support. These citation judgments remain open to independent review. [Passage-level rationale and reproducible cuts](experiments/profile_coherence_v0.2/README.md#reading-the-citations-behind-the-six-rule-sensitive-instances)
 
@@ -106,11 +131,11 @@ An exhaustive assignment of nonempty profile support sets to the five facts find
 
 ## Computational cost and storage
 
-For a single query, the focused evaluator tests the three requested labels on each candidate path and avoids enumerating every label combination. Across five workloads with four labels per mapped action, it matched the exhaustive mask results and was 1.5–3.3 times as fast, using about 17% of the peak Python allocations. At one label per mapped action, the speed difference was small. These figures are from one Windows machine with CPython 3.12.14 and exclude input construction, file I/O and serialization.
+For a single query, the focused evaluator tests the three requested labels on each candidate path and avoids enumerating every label combination. Across five workloads with four labels per mapped action, it matched the exhaustive mask results and was 1.5–3.3 times as fast, using about 17% of the peak Python allocations. At one label per mapped action, the speed difference was small. These figures are from one Windows machine with CPython 3.12.14 and exclude input construction, file input and output, and serialization.
 
-The number of incompatible projected joins can grow with the product of the two edge counts, even in sparse graphs. On a sparse workload with 16 profiles and 96 actions per profile, the compact comparison reduced median time from 32.9 ms to 13.6 ms. The storage difference was smaller in the source-backed NetSupport export, where evidence and case data make up most of the record. [Sparse workloads and storage](experiments/profile_coherence_v0.2/README.md#runtime-and-storage-design) · [Raw measurements](experiments/profile_coherence_v0.2/scaling_results.json)
+The number of incompatible projected joins can grow with the product of the two edge counts, even in sparse graphs. On a sparse workload with 16 profiles and 96 actions per profile, the compact comparison reduced median time from 32.9 milliseconds (ms) to 13.6 ms. The storage difference was smaller in the source-backed NetSupport export, where evidence and case data make up most of the record. [Sparse workloads and storage](experiments/profile_coherence_v0.2/README.md#runtime-and-storage-design) · [Raw measurements](experiments/profile_coherence_v0.2/scaling_results.json)
 
-With two profiles, three layers of 12 actions each and complete joins between consecutive layers, the selected query has 1,728 distinct witnesses. The full comparison lists 38,016 incompatible joins across profiles. Its median time was 113.9 ms, compared with 8.0 ms for the compact comparison. Inputs and answers occupied 41.1 MB and 0.86 MB of JSON, respectively. The compact answer preserves exact counts and the pooled witnesses, whose number grows cubically with layer width in this construction. [Branching design, repeat and raw data](experiments/profile_coherence_v0.2/README.md#branching-and-output-size)
+With two profiles, three layers of 12 actions each and complete joins between consecutive layers, the selected query has 1,728 distinct witnesses. The full comparison lists 38,016 incompatible joins across profiles. Its median time was 113.9 ms, compared with 8.0 ms for the compact comparison. Inputs and answers occupied 41.1 megabytes (MB) and 0.86 MB of JavaScript Object Notation (JSON), respectively. The compact answer preserves exact counts and the pooled witnesses, whose number grows cubically with layer width in this construction. [Branching design, repeat and raw data](experiments/profile_coherence_v0.2/README.md#branching-and-output-size)
 
 ## Separately completed Unit 42 source reviews
 
@@ -139,6 +164,6 @@ python scripts/compare_sequence_profiles.py --group netsupport-identity \
 python scripts/compare_sequence_profiles.py --verify outputs/profile-comparison.json
 ```
 
-## Use of generative AI
+## Use of generative artificial intelligence (AI)
 
 Generative AI tools assisted manuscript drafting and editing, software implementation, and preparation and checking of computational experiments. The recorded interpretations are exploratory. The Unit 42 reviewer results are reported descriptively, and any tool assistance in those reviews remains unspecified. The study reports no analyst outcomes.

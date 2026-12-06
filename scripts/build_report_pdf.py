@@ -75,6 +75,7 @@ def build(destination, *, revision="main", version="0.1"):
     lines = (ROOT / "research" / filename).read_text(encoding="utf-8").splitlines()
     story = []
     i = 0
+    figure_number = 0
     while i < len(lines):
         line = lines[i]
         if not line.strip() or line.startswith("<!--"):
@@ -90,6 +91,21 @@ def build(destination, *, revision="main", version="0.1"):
                 figure = story[-2:] + figure
                 del story[-2:]
             story.append(KeepTogether(figure))
+        elif version == "0.2" and line.startswith("!["):
+            if __package__:
+                from .publication_figures import drawing
+            else:
+                from publication_figures import drawing
+            caption, path = re.fullmatch(r"!\[([^\]]+)\]\(([^)]+)\)", line).groups()
+            figure_number += 1
+            story.append(KeepTogether([drawing(Path(path).name, normal),
+                                       Paragraph(markup(f"Figure {figure_number}. {caption}"), styles["ReportBody"])]))
+        elif version == "0.2" and line == "$$":
+            formula = lines[i - 1].removeprefix("<!-- math: ").removesuffix(" -->")
+            if not lines[i - 1].startswith("<!-- math: "):
+                raise ValueError("Display equation requires a plain-text rendering")
+            story.append(Paragraph(markup(formula), styles["ReportBody"]))
+            i = lines.index("$$", i + 1)
         elif line.startswith("```"):
             i += 1
             code = []

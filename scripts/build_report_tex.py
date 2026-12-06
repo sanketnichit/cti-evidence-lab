@@ -7,18 +7,24 @@ from posixpath import normpath
 from urllib.parse import urlsplit
 from zipfile import ZipFile, ZipInfo
 
+if __package__:
+    from .publication_figures import latex, svg
+else:
+    from publication_figures import latex, svg
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "research/PROFILE_COHERENCE_REPORT_v0.2.md"
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 ESCAPES = str.maketrans({
     "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
     "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
-    "–": "--", "—": "---", "·": r"\textperiodcentered{}",
+    "–": "--", "—": "---", "·": r"\textperiodcentered{}", "→": r"\ensuremath{\to}",
 })
 STYLE = r"""
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{microtype}
+\usepackage{amsmath}
 \usepackage[a4paper,margin=24mm]{geometry}
 \usepackage{booktabs,tabularx}
 \usepackage[hidelinks]{hyperref}
@@ -119,11 +125,23 @@ def render():
         r"\date{v0.2}", r"\begin{document}", r"\maketitle",
         r"\begin{abstract}", markup(lines[6], artifact_links), r"\end{abstract}", "",
     ]
-    is_table = is_code = False
+    is_table = is_code = is_math = False
     for line in lines[7:]:
         if line.startswith("<!--"):
             continue
-        if line.startswith("```"):
+        if line == "$$":
+            tex.append(r"\]" if is_math else r"\[")
+            is_math = not is_math
+        elif is_math:
+            tex.append(line)
+        elif line.startswith("!["):
+            caption, path = LINK.fullmatch(line[1:]).groups()
+            figure = Path(path).name
+            if (ROOT / "research" / path).read_text(encoding="utf8") != svg(figure):
+                raise ValueError(f"Diagram differs from its source: {path}")
+            tex.extend([r"\begin{figure}[htbp]", r"\centering", *latex(figure),
+                        r"\caption{" + caption.translate(ESCAPES) + "}", r"\end{figure}"])
+        elif line.startswith("```"):
             tex.append(r"\end{verbatim}\end{samepage}" if is_code
                        else r"\begin{samepage}\small\begin{verbatim}")
             is_code = not is_code
@@ -160,8 +178,8 @@ def render():
                 if "The table counts parent-level" in out:
                     out = out.replace("The table counts", r"Table~\ref{tab:recorded} counts")
                 tex.append(out)
-    if is_code or is_table:
-        raise ValueError("The manuscript ends inside a code block or table")
+    if is_code or is_table or is_math:
+        raise ValueError("The manuscript ends inside a code block, table or equation")
     tex.extend(["", r"\begin{thebibliography}{99}"])
     for key, (entry, url) in REFERENCES.items():
         tex.append(r"\bibitem{" + key + "} " + entry + r" \url{" + url + "}")
