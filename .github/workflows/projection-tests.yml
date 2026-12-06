@@ -128,16 +128,16 @@ jobs:
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-withdrawal-export.json"
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-rdp-withdrawal-export.json"
           done
-      - name: Install LaTeX for the standalone manuscript
+      - name: Install XeLaTeX for the standalone manuscript
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-recommended cm-super-minimal
+          sudo apt-get install -y --no-install-recommends texlive-xetex lmodern cm-super-minimal
       - name: Compile the standalone v0.2 manuscript
         run: |
           python scripts/build_report_tex.py --output outputs/ci-tex/CTI_Evidence_Lab_v0.2_TeX.zip
           python -m zipfile -e outputs/ci-tex/CTI_Evidence_Lab_v0.2_TeX.zip outputs/ci-tex
           for pass in 1 2; do
-            pdflatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=outputs/ci-tex outputs/ci-tex/main.tex
+            xelatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=outputs/ci-tex outputs/ci-tex/main.tex
           done
           if grep -E 'Overfull|undefined|Missing character' outputs/ci-tex/main.log; then
             exit 1
