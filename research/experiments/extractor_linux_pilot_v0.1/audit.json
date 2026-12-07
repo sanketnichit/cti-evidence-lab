@@ -1,0 +1,49 @@
+{
+  "archive_sha256": "2b4b436004ee5854ab9396e19ff8af941f753c96b8e3a82f27290b0cdd9504d6",
+  "verified_manifest_entries": 9,
+  "graphviz_version": "dot - graphviz version 2.42.4 (0)",
+  "source_revision": "f868ce1cee1f9f2b3d4fde34bfdc2c6b0080e438",
+  "reported_source_status": "?? srl-model.tar.gz",
+  "reported_model_sha256": "84209ace5bef6497b215c6e2a3cbc69dd57944fbadb3cac1ed891f58c74190a2",
+  "reported_image_id": "sha256:406b6945c1e46cced6a356de7c540dc5421a9594dc83d576eda9dde4249c4af2",
+  "reported_container_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-07T17:57:15.045930417Z",
+    "FinishedAt": "2026-12-07T18:06:23.875010045Z"
+  },
+  "dot_sha256": "1ded8356a8915f311bf01b6a84f946e3868fb0edce6bec6a91d86b0c308a2d92",
+  "graph": {
+    "directed": true,
+    "unique_vertices": 21,
+    "edges_including_parallel_edges": 94,
+    "self_loop_edges": 47,
+    "edges_with_literal_asterisk_in_either_endpoint": 90,
+    "edges_with_literal_asterisk_in_both_endpoints": 64,
+    "distinct_numeric_edge_labels": 72,
+    "numeric_labels_used_more_than_once": 22,
+    "unique_directed_endpoint_pairs": 29,
+    "unique_endpoint_action_triples": 47,
+    "vertices_without_node_type_attribute": 6
+  },
+  "log": {
+    "sentence_records": 36,
+    "new_exception_markers": 59,
+    "exception_banner_markers": 24,
+    "traceback_markers": 0
+  },
+  "limitations": [
+    "Manifest verifies internal consistency, not authenticity or provenance.",
+    "Model weights and Docker image bytes not included; their reported hashes are not independently recomputed.",
+    "Literal asterisk counts are structural, not a semantic classification of wildcard behavior.",
+    "Numeric labels are not assumed to be timestamps or occurrence IDs.",
+    "Structural counts do not establish source-supported or unsupported incident sequences."
+  ]
+}
