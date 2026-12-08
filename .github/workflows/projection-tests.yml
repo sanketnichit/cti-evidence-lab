@@ -58,6 +58,8 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m unittest discover -s tests -v
+      - name: Check exact split search against an exhaustive reference
+        run: python -m unittest discover -s research/experiments/external_temporal_verification_v0.1/minimum_splits -v
       - name: Smoke-test synthetic projection demo
         run: python -m examples.toy_projection_demo
       - name: Reproduce the frozen five-publisher evaluation

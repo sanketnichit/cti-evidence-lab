@@ -18,6 +18,8 @@
 | Unit 42 holdout | Four posts from a frozen RSS frame, with one scoped episode assessed | [Protocol](experiments/unit42_holdout_v0.2/PROTOCOL.md), [results](experiments/unit42_holdout_v0.2/README.md) |
 | CISA extension | Two advisories selected before full text review | [Case results](experiments/cisa_incident_extension_v0.1/README.md) |
 | Five-publisher evaluation | Rank-three reports selected before text review | [Case results](experiments/external_sequence_evaluation_v0.1/README.md) |
+| External software reproduction | Pinned EXTRACTOR and ChronoCTI artifact audit, including a separate Linux pilot | [Reproduction](experiments/external_software_reproduction_v0.1/REPORT.md), [Linux pilot](experiments/extractor_linux_pilot_v0.1/README.md) |
+| External temporal verification | Independent ChronoCTI graph audit, bounded realizability and exact minimum occurrence expansion | [Study](experiments/external_temporal_verification_v0.1/REPORT.md), [proof and replay](experiments/external_temporal_verification_v0.1/minimum_splits/README.md) |
 | Microsoft incident reports | First two installments fixed before full-report review | [Prose assessment and coverage](experiments/microsoft_incident_series_v0.1/README.md) |
 
 The source studies are exploratory. The RDP and domain-controller case studies were selected separately from AnnoCTR and before the DFIR holdout. Independent source review of the primary profile groups remains pending. The separate Unit 42 follow-up reports descriptive comparisons of two reviewer returns.

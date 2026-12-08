@@ -11,6 +11,8 @@ The v0.1 methods preprint covers what technique graphs lose when they merge inci
 | Does agreement across readings mean several passages support the sequence? | Each of the eight queries supported by every profile reused the same actions and ordering citations across readings. In NetSupport, seven lost support across all profiles after removing a shared paragraph under the stated citation rule. [Shared source evidence](../research/experiments/profile_coherence_v0.2/README.md#shared-source-dependence-across-profiles) |
 | Can pairwise checks detect every conflict? | The exhaustive test finds incompatible witnesses that pass every pairwise check with three or more profiles. The controlled RDP replay shows a three-fact conflict on a supplied incident graph. [Pairwise experiment](../research/experiments/profile_coherence_v0.2/README.md#exhaustive-check-of-pairwise-compatibility) |
 
+The ChronoCTI v3 deposit has 18 graphs with 308 vertices and 156 unique NEXT edges. Under freely selectable endpoint bindings, the exact minimum expansion totals 17 additional slots across 16 cyclic strongly connected components. These are graph-model requirements. Actual incident occurrence counts remain unresolved. [Proof, certificates and replay](../research/experiments/external_temporal_verification_v0.1/minimum_splits/README.md)
+
 ## Cases and review
 
 The investigator includes four DFIR reports and two CISA advisories. Five have query results. Separate AnnoCTR and Microsoft studies record what evidence the selected reports supplied, including cases where a sequence could not be assessed. The study uses Enterprise ATT&CK v12.1 for its parent-technique comparisons. [Study and case index](../research/README.md)
