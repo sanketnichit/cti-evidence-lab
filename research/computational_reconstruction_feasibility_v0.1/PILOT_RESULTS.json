@@ -1,0 +1,877 @@
+{
+  "scope": "general-domain controlled annotation loss, not a CTI source evaluation",
+  "lock_sha256": "251dd3236c31af7daad60ff7bdc2a32c92d1f10dd97ef4f9d0a38a8373c19a91",
+  "versions": {
+    "python": "3.12.14",
+    "z3": "4.13.3",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "results": {
+    "development/full": {
+      "counts": {
+        "instances": 6,
+        "assigned": 23,
+        "base_sat": 6,
+        "gold_binding_feasible": 6,
+        "nonunique_partition": 0,
+        "reference_negative": 8,
+        "certified_despite_nonunique": 0,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0,
+        "reference_positive": 15
+      },
+      "decisions": {
+        "all_worlds": {
+          "excluded": 8,
+          "agrees_with_reference": 23,
+          "necessary": 15,
+          "positive_reference_confirmed": 15
+        },
+        "minimum": {
+          "excluded": 8,
+          "agrees_with_reference": 23,
+          "necessary": 15,
+          "positive_reference_confirmed": 15
+        },
+        "projected": {
+          "asserted": 23,
+          "against_reference": 8,
+          "agrees_with_reference": 15,
+          "positive_reference_confirmed": 15
+        },
+        "free": {
+          "ambiguous": 23,
+          "positive_reference_retained_possible": 15
+        },
+        "oracle_all": {
+          "excluded": 8,
+          "agrees_with_reference": 23,
+          "necessary": 15,
+          "positive_reference_confirmed": 15
+        },
+        "oracle_minimum": {
+          "excluded": 8,
+          "agrees_with_reference": 23,
+          "necessary": 15,
+          "positive_reference_confirmed": 15
+        }
+      }
+    },
+    "development/half_identity": {
+      "counts": {
+        "instances": 6,
+        "assigned": 23,
+        "base_sat": 6,
+        "gold_binding_feasible": 6,
+        "nonunique_partition": 1,
+        "reference_negative": 8,
+        "certified_despite_nonunique": 4,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0,
+        "reference_positive": 15
+      },
+      "decisions": {
+        "all_worlds": {
+          "excluded": 8,
+          "agrees_with_reference": 23,
+          "necessary": 15,
+          "positive_reference_confirmed": 15
+        },
+        "minimum": {
+          "excluded": 8,
+          "agrees_with_reference": 23,
+          "necessary": 15,
+          "positive_reference_confirmed": 15
+        },
+        "projected": {
+          "asserted": 23,
+          "against_reference": 8,
+          "agrees_with_reference": 15,
+          "positive_reference_confirmed": 15
+        },
+        "free": {
+          "ambiguous": 23,
+          "positive_reference_retained_possible": 15
+        },
+        "oracle_all": {
+          "excluded": 8,
+          "agrees_with_reference": 23,
+          "necessary": 15,
+          "positive_reference_confirmed": 15
+        },
+        "oracle_minimum": {
+          "excluded": 8,
+          "agrees_with_reference": 23,
+          "necessary": 15,
+          "positive_reference_confirmed": 15
+        }
+      }
+    },
+    "development/identity_mask": {
+      "counts": {
+        "instances": 6,
+        "assigned": 23,
+        "base_sat": 6,
+        "gold_binding_feasible": 6,
+        "nonunique_partition": 2,
+        "reference_negative": 8,
+        "certified_despite_nonunique": 7,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 2,
+        "reference_positive": 15
+      },
+      "decisions": {
+        "all_worlds": {
+          "ambiguous": 2,
+          "necessary": 15,
+          "agrees_with_reference": 21,
+          "positive_reference_confirmed": 15,
+          "excluded": 6
+        },
+        "minimum": {
+          "necessary": 17,
+          "against_reference": 2,
+          "agrees_with_reference": 21,
+          "positive_reference_confirmed": 15,
+          "excluded": 6
+        },
+        "projected": {
+          "asserted": 23,
+          "against_reference": 8,
+          "agrees_with_reference": 15,
+          "positive_reference_confirmed": 15
+        },
+        "free": {
+          "ambiguous": 23,
+          "positive_reference_retained_possible": 15
+        },
+        "oracle_all": {
+          "ambiguous": 2,
+          "necessary": 15,
+          "agrees_with_reference": 21,
+          "positive_reference_confirmed": 15,
+          "excluded": 6
+        },
+        "oracle_minimum": {
+          "necessary": 17,
+          "against_reference": 2,
+          "agrees_with_reference": 21,
+          "positive_reference_confirmed": 15,
+          "excluded": 6
+        }
+      }
+    },
+    "development/type_projection": {
+      "counts": {
+        "instances": 6,
+        "assigned": 23,
+        "base_sat": 6,
+        "gold_binding_feasible": 6,
+        "nonunique_partition": 2,
+        "reference_negative": 8,
+        "certified_despite_nonunique": 0,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 4,
+        "reference_positive": 15
+      },
+      "decisions": {
+        "all_worlds": {
+          "ambiguous": 14,
+          "positive_reference_retained_possible": 6,
+          "necessary": 9,
+          "agrees_with_reference": 9,
+          "positive_reference_confirmed": 9
+        },
+        "minimum": {
+          "necessary": 13,
+          "against_reference": 2,
+          "agrees_with_reference": 11,
+          "positive_reference_confirmed": 11,
+          "ambiguous": 10,
+          "positive_reference_retained_possible": 4
+        },
+        "projected": {
+          "asserted": 23,
+          "against_reference": 8,
+          "agrees_with_reference": 15,
+          "positive_reference_confirmed": 15
+        },
+        "free": {
+          "ambiguous": 23,
+          "positive_reference_retained_possible": 15
+        },
+        "oracle_all": {
+          "ambiguous": 14,
+          "positive_reference_retained_possible": 6,
+          "necessary": 9,
+          "agrees_with_reference": 9,
+          "positive_reference_confirmed": 9
+        },
+        "oracle_minimum": {
+          "necessary": 13,
+          "against_reference": 2,
+          "agrees_with_reference": 11,
+          "positive_reference_confirmed": 11,
+          "ambiguous": 10,
+          "positive_reference_retained_possible": 4
+        }
+      }
+    },
+    "development/temporal_removal": {
+      "counts": {
+        "instances": 6,
+        "assigned": 23,
+        "base_sat": 6,
+        "gold_binding_feasible": 6,
+        "nonunique_partition": 1,
+        "reference_negative": 5,
+        "certified_despite_nonunique": 2,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0,
+        "reference_positive": 6
+      },
+      "decisions": {
+        "all_worlds": {
+          "excluded": 5,
+          "agrees_with_reference": 11,
+          "missing_target": 12,
+          "necessary": 6,
+          "positive_reference_confirmed": 6
+        },
+        "minimum": {
+          "excluded": 5,
+          "agrees_with_reference": 11,
+          "missing_target": 12,
+          "necessary": 6,
+          "positive_reference_confirmed": 6
+        },
+        "projected": {
+          "asserted": 11,
+          "against_reference": 5,
+          "missing_target": 12,
+          "agrees_with_reference": 6,
+          "positive_reference_confirmed": 6
+        },
+        "free": {
+          "ambiguous": 11,
+          "missing_target": 12,
+          "positive_reference_retained_possible": 6
+        },
+        "oracle_all": {
+          "excluded": 5,
+          "agrees_with_reference": 11,
+          "missing_target": 12,
+          "necessary": 6,
+          "positive_reference_confirmed": 6
+        },
+        "oracle_minimum": {
+          "excluded": 5,
+          "agrees_with_reference": 11,
+          "missing_target": 12,
+          "necessary": 6,
+          "positive_reference_confirmed": 6
+        }
+      }
+    },
+    "development/entity_merge": {
+      "counts": {
+        "instances": 6,
+        "assigned": 23,
+        "base_sat": 3,
+        "gold_binding_feasible": 3,
+        "nonunique_partition": 1,
+        "reference_negative": 8,
+        "certified_despite_nonunique": 0,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0,
+        "reference_positive": 6,
+        "base_inapplicable": 3
+      },
+      "decisions": {
+        "all_worlds": {
+          "ambiguous": 9,
+          "positive_reference_retained_possible": 4,
+          "excluded": 3,
+          "agrees_with_reference": 5,
+          "necessary": 2,
+          "positive_reference_confirmed": 2
+        },
+        "minimum": {
+          "ambiguous": 9,
+          "positive_reference_retained_possible": 4,
+          "excluded": 3,
+          "agrees_with_reference": 5,
+          "necessary": 2,
+          "positive_reference_confirmed": 2
+        },
+        "projected": {
+          "asserted": 14,
+          "against_reference": 8,
+          "agrees_with_reference": 6,
+          "positive_reference_confirmed": 6
+        },
+        "free": {
+          "ambiguous": 14,
+          "positive_reference_retained_possible": 6
+        },
+        "oracle_all": {
+          "ambiguous": 9,
+          "positive_reference_retained_possible": 4,
+          "excluded": 3,
+          "agrees_with_reference": 5,
+          "necessary": 2,
+          "positive_reference_confirmed": 2
+        },
+        "oracle_minimum": {
+          "ambiguous": 9,
+          "positive_reference_retained_possible": 4,
+          "excluded": 3,
+          "agrees_with_reference": 5,
+          "necessary": 2,
+          "positive_reference_confirmed": 2
+        }
+      }
+    },
+    "development/corruption": {
+      "counts": {
+        "instances": 6,
+        "assigned": 23,
+        "base_inconsistent": 6,
+        "gold_binding_feasible": 0,
+        "nonunique_partition": 0,
+        "certified_despite_nonunique": 0,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0
+      },
+      "decisions": {
+        "all_worlds": {
+          "inconsistent": 23
+        },
+        "minimum": {
+          "inconsistent": 23
+        },
+        "projected": {
+          "asserted": 23
+        },
+        "free": {
+          "ambiguous": 23
+        },
+        "oracle_all": {
+          "inconsistent": 23
+        },
+        "oracle_minimum": {
+          "inconsistent": 23
+        }
+      }
+    },
+    "evaluation/full": {
+      "counts": {
+        "instances": 16,
+        "assigned": 55,
+        "base_sat": 16,
+        "gold_binding_feasible": 16,
+        "nonunique_partition": 0,
+        "reference_positive": 49,
+        "certified_despite_nonunique": 0,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0,
+        "reference_negative": 6
+      },
+      "decisions": {
+        "all_worlds": {
+          "necessary": 49,
+          "agrees_with_reference": 55,
+          "positive_reference_confirmed": 49,
+          "excluded": 6
+        },
+        "minimum": {
+          "necessary": 49,
+          "agrees_with_reference": 55,
+          "positive_reference_confirmed": 49,
+          "excluded": 6
+        },
+        "projected": {
+          "asserted": 55,
+          "agrees_with_reference": 49,
+          "positive_reference_confirmed": 49,
+          "against_reference": 6
+        },
+        "free": {
+          "ambiguous": 55,
+          "positive_reference_retained_possible": 49
+        },
+        "oracle_all": {
+          "necessary": 49,
+          "agrees_with_reference": 55,
+          "positive_reference_confirmed": 49,
+          "excluded": 6
+        },
+        "oracle_minimum": {
+          "necessary": 49,
+          "agrees_with_reference": 55,
+          "positive_reference_confirmed": 49,
+          "excluded": 6
+        }
+      }
+    },
+    "evaluation/half_identity": {
+      "counts": {
+        "instances": 16,
+        "assigned": 55,
+        "base_sat": 16,
+        "gold_binding_feasible": 16,
+        "nonunique_partition": 7,
+        "reference_positive": 49,
+        "certified_despite_nonunique": 19,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0,
+        "reference_negative": 6
+      },
+      "decisions": {
+        "all_worlds": {
+          "necessary": 46,
+          "agrees_with_reference": 52,
+          "positive_reference_confirmed": 46,
+          "ambiguous": 3,
+          "positive_reference_retained_possible": 3,
+          "excluded": 6
+        },
+        "minimum": {
+          "necessary": 46,
+          "agrees_with_reference": 52,
+          "positive_reference_confirmed": 46,
+          "ambiguous": 3,
+          "positive_reference_retained_possible": 3,
+          "excluded": 6
+        },
+        "projected": {
+          "asserted": 55,
+          "agrees_with_reference": 49,
+          "positive_reference_confirmed": 49,
+          "against_reference": 6
+        },
+        "free": {
+          "ambiguous": 55,
+          "positive_reference_retained_possible": 49
+        },
+        "oracle_all": {
+          "necessary": 46,
+          "agrees_with_reference": 52,
+          "positive_reference_confirmed": 46,
+          "ambiguous": 3,
+          "positive_reference_retained_possible": 3,
+          "excluded": 6
+        },
+        "oracle_minimum": {
+          "necessary": 46,
+          "agrees_with_reference": 52,
+          "positive_reference_confirmed": 46,
+          "ambiguous": 3,
+          "positive_reference_retained_possible": 3,
+          "excluded": 6
+        }
+      }
+    },
+    "evaluation/identity_mask": {
+      "counts": {
+        "instances": 16,
+        "assigned": 55,
+        "base_sat": 16,
+        "gold_binding_feasible": 16,
+        "nonunique_partition": 7,
+        "reference_positive": 49,
+        "certified_despite_nonunique": 18,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 1,
+        "reference_negative": 6
+      },
+      "decisions": {
+        "all_worlds": {
+          "necessary": 46,
+          "agrees_with_reference": 51,
+          "positive_reference_confirmed": 46,
+          "ambiguous": 4,
+          "positive_reference_retained_possible": 3,
+          "excluded": 5
+        },
+        "minimum": {
+          "necessary": 47,
+          "agrees_with_reference": 51,
+          "positive_reference_confirmed": 46,
+          "ambiguous": 3,
+          "positive_reference_retained_possible": 3,
+          "excluded": 5,
+          "against_reference": 1
+        },
+        "projected": {
+          "asserted": 55,
+          "agrees_with_reference": 49,
+          "positive_reference_confirmed": 49,
+          "against_reference": 6
+        },
+        "free": {
+          "ambiguous": 55,
+          "positive_reference_retained_possible": 49
+        },
+        "oracle_all": {
+          "necessary": 46,
+          "agrees_with_reference": 51,
+          "positive_reference_confirmed": 46,
+          "ambiguous": 4,
+          "positive_reference_retained_possible": 3,
+          "excluded": 5
+        },
+        "oracle_minimum": {
+          "necessary": 47,
+          "agrees_with_reference": 51,
+          "positive_reference_confirmed": 46,
+          "ambiguous": 3,
+          "positive_reference_retained_possible": 3,
+          "excluded": 5,
+          "against_reference": 1
+        }
+      }
+    },
+    "evaluation/type_projection": {
+      "counts": {
+        "instances": 16,
+        "assigned": 55,
+        "base_sat": 16,
+        "gold_binding_feasible": 16,
+        "nonunique_partition": 7,
+        "reference_positive": 49,
+        "certified_despite_nonunique": 12,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 5,
+        "reference_negative": 6
+      },
+      "decisions": {
+        "all_worlds": {
+          "necessary": 41,
+          "agrees_with_reference": 41,
+          "positive_reference_confirmed": 41,
+          "ambiguous": 14,
+          "positive_reference_retained_possible": 8
+        },
+        "minimum": {
+          "necessary": 46,
+          "agrees_with_reference": 45,
+          "positive_reference_confirmed": 45,
+          "ambiguous": 9,
+          "positive_reference_retained_possible": 4,
+          "against_reference": 1
+        },
+        "projected": {
+          "asserted": 55,
+          "agrees_with_reference": 49,
+          "positive_reference_confirmed": 49,
+          "against_reference": 6
+        },
+        "free": {
+          "ambiguous": 55,
+          "positive_reference_retained_possible": 49
+        },
+        "oracle_all": {
+          "necessary": 41,
+          "agrees_with_reference": 41,
+          "positive_reference_confirmed": 41,
+          "ambiguous": 14,
+          "positive_reference_retained_possible": 8
+        },
+        "oracle_minimum": {
+          "necessary": 46,
+          "agrees_with_reference": 45,
+          "positive_reference_confirmed": 45,
+          "ambiguous": 9,
+          "positive_reference_retained_possible": 4,
+          "against_reference": 1
+        }
+      }
+    },
+    "evaluation/temporal_removal": {
+      "counts": {
+        "instances": 16,
+        "assigned": 55,
+        "base_sat": 16,
+        "gold_binding_feasible": 16,
+        "nonunique_partition": 8,
+        "certified_despite_nonunique": 7,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0,
+        "reference_positive": 18,
+        "reference_negative": 1
+      },
+      "decisions": {
+        "all_worlds": {
+          "missing_target": 36,
+          "necessary": 18,
+          "agrees_with_reference": 19,
+          "positive_reference_confirmed": 18,
+          "excluded": 1
+        },
+        "minimum": {
+          "missing_target": 36,
+          "necessary": 18,
+          "agrees_with_reference": 19,
+          "positive_reference_confirmed": 18,
+          "excluded": 1
+        },
+        "projected": {
+          "missing_target": 36,
+          "asserted": 19,
+          "agrees_with_reference": 18,
+          "positive_reference_confirmed": 18,
+          "against_reference": 1
+        },
+        "free": {
+          "missing_target": 36,
+          "ambiguous": 19,
+          "positive_reference_retained_possible": 18
+        },
+        "oracle_all": {
+          "missing_target": 36,
+          "necessary": 18,
+          "agrees_with_reference": 19,
+          "positive_reference_confirmed": 18,
+          "excluded": 1
+        },
+        "oracle_minimum": {
+          "missing_target": 36,
+          "necessary": 18,
+          "agrees_with_reference": 19,
+          "positive_reference_confirmed": 18,
+          "excluded": 1
+        }
+      }
+    },
+    "evaluation/entity_merge": {
+      "counts": {
+        "instances": 16,
+        "assigned": 55,
+        "base_sat": 8,
+        "gold_binding_feasible": 8,
+        "nonunique_partition": 7,
+        "reference_positive": 21,
+        "certified_despite_nonunique": 12,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 2,
+        "reference_negative": 6,
+        "base_inapplicable": 8
+      },
+      "decisions": {
+        "all_worlds": {
+          "necessary": 13,
+          "agrees_with_reference": 13,
+          "positive_reference_confirmed": 13,
+          "ambiguous": 14,
+          "positive_reference_retained_possible": 8
+        },
+        "minimum": {
+          "necessary": 15,
+          "agrees_with_reference": 15,
+          "positive_reference_confirmed": 15,
+          "ambiguous": 12,
+          "positive_reference_retained_possible": 6
+        },
+        "projected": {
+          "asserted": 27,
+          "agrees_with_reference": 21,
+          "positive_reference_confirmed": 21,
+          "against_reference": 6
+        },
+        "free": {
+          "ambiguous": 27,
+          "positive_reference_retained_possible": 21
+        },
+        "oracle_all": {
+          "necessary": 13,
+          "agrees_with_reference": 13,
+          "positive_reference_confirmed": 13,
+          "ambiguous": 14,
+          "positive_reference_retained_possible": 8
+        },
+        "oracle_minimum": {
+          "necessary": 15,
+          "agrees_with_reference": 15,
+          "positive_reference_confirmed": 15,
+          "ambiguous": 12,
+          "positive_reference_retained_possible": 6
+        }
+      }
+    },
+    "evaluation/corruption": {
+      "counts": {
+        "instances": 16,
+        "assigned": 55,
+        "base_inconsistent": 16,
+        "gold_binding_feasible": 0,
+        "nonunique_partition": 0,
+        "certified_despite_nonunique": 0,
+        "minimum_excludes_possible": 0,
+        "minimum_asserts_necessary": 0
+      },
+      "decisions": {
+        "all_worlds": {
+          "inconsistent": 55
+        },
+        "minimum": {
+          "inconsistent": 55
+        },
+        "projected": {
+          "asserted": 55
+        },
+        "free": {
+          "ambiguous": 55
+        },
+        "oracle_all": {
+          "inconsistent": 55
+        },
+        "oracle_minimum": {
+          "inconsistent": 55
+        }
+      }
+    }
+  },
+  "timing": {
+    "development/full": {
+      "enumeration_seconds": {
+        "median_seconds": 4.530000023805769e-05,
+        "max_seconds": 8.619999971415382e-05
+      },
+      "smt_seconds": {
+        "median_seconds": 0.015633449999768345,
+        "max_seconds": 0.01927849999992759
+      }
+    },
+    "development/half_identity": {
+      "enumeration_seconds": {
+        "median_seconds": 4.875000013271347e-05,
+        "max_seconds": 8.479999996779952e-05
+      },
+      "smt_seconds": {
+        "median_seconds": 0.015604000000166707,
+        "max_seconds": 0.017040900000210968
+      }
+    },
+    "development/identity_mask": {
+      "enumeration_seconds": {
+        "median_seconds": 4.7649999942223076e-05,
+        "max_seconds": 0.0002631999996083323
+      },
+      "smt_seconds": {
+        "median_seconds": 0.01612070000010135,
+        "max_seconds": 0.018459200000506826
+      }
+    },
+    "development/type_projection": {
+      "enumeration_seconds": {
+        "median_seconds": 0.0004559999997582054,
+        "max_seconds": 0.004334400000516325
+      },
+      "smt_seconds": {
+        "median_seconds": 0.01901710000129242,
+        "max_seconds": 0.027996599999823957
+      }
+    },
+    "development/temporal_removal": {
+      "enumeration_seconds": {
+        "median_seconds": 4.2649999159039e-05,
+        "max_seconds": 8.370000068680383e-05
+      },
+      "smt_seconds": {
+        "median_seconds": 0.010509650000130932,
+        "max_seconds": 0.013446200000544195
+      }
+    },
+    "development/entity_merge": {
+      "enumeration_seconds": {
+        "median_seconds": 0.0004616999995050719,
+        "max_seconds": 0.0008792000007815659
+      },
+      "smt_seconds": {
+        "median_seconds": 0.02443679999851156,
+        "max_seconds": 0.025769399999262532
+      }
+    },
+    "development/corruption": {
+      "enumeration_seconds": {
+        "median_seconds": 4.535000152827706e-05,
+        "max_seconds": 7.170000026235357e-05
+      },
+      "smt_seconds": {
+        "median_seconds": 0.00561319999906118,
+        "max_seconds": 0.005802900001071976
+      }
+    },
+    "evaluation/full": {
+      "enumeration_seconds": {
+        "median_seconds": 4.495000030146912e-05,
+        "max_seconds": 6.120000034570694e-05
+      },
+      "smt_seconds": {
+        "median_seconds": 0.015228149999529705,
+        "max_seconds": 0.01815129999886267
+      }
+    },
+    "evaluation/half_identity": {
+      "enumeration_seconds": {
+        "median_seconds": 4.850000004807953e-05,
+        "max_seconds": 8.97999998414889e-05
+      },
+      "smt_seconds": {
+        "median_seconds": 0.014858499999718333,
+        "max_seconds": 0.023924299999634968
+      }
+    },
+    "evaluation/identity_mask": {
+      "enumeration_seconds": {
+        "median_seconds": 4.7000000449770596e-05,
+        "max_seconds": 0.0001238999993802281
+      },
+      "smt_seconds": {
+        "median_seconds": 0.015305099999750382,
+        "max_seconds": 0.02342540000063309
+      }
+    },
+    "evaluation/type_projection": {
+      "enumeration_seconds": {
+        "median_seconds": 4.7849999646132346e-05,
+        "max_seconds": 0.005279699998936849
+      },
+      "smt_seconds": {
+        "median_seconds": 0.015512850000050094,
+        "max_seconds": 0.0300520000000688
+      }
+    },
+    "evaluation/temporal_removal": {
+      "enumeration_seconds": {
+        "median_seconds": 4.044999968755292e-05,
+        "max_seconds": 8.259999958681874e-05
+      },
+      "smt_seconds": {
+        "median_seconds": 0.010234049999780837,
+        "max_seconds": 0.01345949999995355
+      }
+    },
+    "evaluation/entity_merge": {
+      "enumeration_seconds": {
+        "median_seconds": 0.00020635000055335695,
+        "max_seconds": 0.0005242000006546732
+      },
+      "smt_seconds": {
+        "median_seconds": 0.01856555000085791,
+        "max_seconds": 0.02922220000073139
+      }
+    },
+    "evaluation/corruption": {
+      "enumeration_seconds": {
+        "median_seconds": 4.475000059755985e-05,
+        "max_seconds": 9.839999984251335e-05
+      },
+      "smt_seconds": {
+        "median_seconds": 0.00557204999950045,
+        "max_seconds": 0.007274999999935972
+      }
+    }
+  }
+}

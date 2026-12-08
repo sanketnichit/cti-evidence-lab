@@ -1,0 +1,5 @@
+# Preserve the exact preregistered method file bytes used in SPLIT_LOCK.json.
+BENCHMARK_PROTOCOL.md -text
+FORMAL_PROBLEM_SPECIFICATION.md -text
+BASELINE_SPECIFICATION.md -text
+FEASIBILITY_GATE.md -text

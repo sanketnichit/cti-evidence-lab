@@ -1,0 +1,153 @@
+{
+  "seed": "CTI-RECOVERY-B04-MAVEN-20261208",
+  "dataset_sha256": "6faea0e4e16b4a2d5d9631e09ef6e1c6bac6e3f912490bfc48eeaceaf98c6153",
+  "dataset_inventory": {
+    "documents": 710,
+    "mentions": 17780,
+    "temporal_rows": 188928
+  },
+  "eligible": {
+    "repeated_type": 373,
+    "distinct_types": 116
+  },
+  "method_files_sha256": {
+    "BENCHMARK_PROTOCOL.md": "bb2cd4159cecbfd59c364898ce7191ceaeffc38b3f0df733b06be6108558deb4",
+    "FORMAL_PROBLEM_SPECIFICATION.md": "e7f750b002ddd71c832f1169e3c36ad91f0e04d2d615b27d92d4d19c4643ce4b",
+    "BASELINE_SPECIFICATION.md": "13e84532fffa0b78bf02a8f96dae914a36a77964e8165e801eca026743fd2589",
+    "FEASIBILITY_GATE.md": "08161f52ca2f53e1649533d75e2679ff7b85ee2024e0b898d262b9205698e41a"
+  },
+  "cases": [
+    {
+      "case_sha256": "007aa307c6007810c23d61a47a51c1e100b83322708605ee950167cb2eb05382",
+      "partition": "development",
+      "stratum": "repeated_type",
+      "design_sha256": "7277ee3145d0f38bd6470765c0b2db58416dd56302f132851c1efe1e408e9eff"
+    },
+    {
+      "case_sha256": "01f2190227a892a595a3ccb4b329500fe86f85e1d298cbcf57a1b3166cb8dbf7",
+      "partition": "development",
+      "stratum": "repeated_type",
+      "design_sha256": "edc71698de85cacab94b6957a8a3cc14d3eb560b09fea135d94ffdb16664054c"
+    },
+    {
+      "case_sha256": "01f38e2cd1585ea701f2ed4821b61bd965638b94f922a9adace03e77abfbd189",
+      "partition": "development",
+      "stratum": "repeated_type",
+      "design_sha256": "bfc7953d1abdaf5b7657b1045e9860265c746babe22413762ee6ade4ba479372"
+    },
+    {
+      "case_sha256": "02496c4ac42c54ae2617a18a10b22a83b225e5915022fd3887936c07f6ccc1bb",
+      "partition": "evaluation",
+      "stratum": "repeated_type",
+      "design_sha256": "50dc272c1a53217ffc65780f4e12f044783432bfda5124c962360d2f74d41a29"
+    },
+    {
+      "case_sha256": "037a9d0911fc85ad53873ae8e63851faa09353d5fb63909c9f496754c61c6da9",
+      "partition": "evaluation",
+      "stratum": "repeated_type",
+      "design_sha256": "172e25ace7f585c72f90e836ef15225fe0bdf0cffb5bdb9cd262264c58d957f4"
+    },
+    {
+      "case_sha256": "04b8bffbede1552894a87536732807cf66d86b8782b88342a24f10d96e28ae5a",
+      "partition": "evaluation",
+      "stratum": "repeated_type",
+      "design_sha256": "7ea19c7d00eef15ac3c143029bc13c1e9581b729bbf08bdc2658566b0ac99c56"
+    },
+    {
+      "case_sha256": "051a340ed47cf00148a88aa411a5b2688a941bd790dae58c655893b035a2a69c",
+      "partition": "evaluation",
+      "stratum": "repeated_type",
+      "design_sha256": "47bb17d3fd8df9f5717201f69bdb9ac54b2ae74ccaad673d42fa69e2b7a2ab6f"
+    },
+    {
+      "case_sha256": "0538bee98f10b56688a47d161aec4feed738af146ad0bb4384f653b290e1f17f",
+      "partition": "evaluation",
+      "stratum": "repeated_type",
+      "design_sha256": "103ed03206c0b0f0d03bed83f3571aa279e97cf4b32366137f8bbae89d92254e"
+    },
+    {
+      "case_sha256": "0563bb2b9b8f34f3162801a0c37047b9b680d2d14a0d482577c275ede2ec03d6",
+      "partition": "evaluation",
+      "stratum": "repeated_type",
+      "design_sha256": "8ae5e0da78c22f75c74de106c985aa6ecd381766c678acc12c47f29fb82e74dd"
+    },
+    {
+      "case_sha256": "05bb3475d65794ccf38a80f613aa34f98ced2ead663c3886973a952f36c5b28f",
+      "partition": "evaluation",
+      "stratum": "repeated_type",
+      "design_sha256": "e10685728e136fc9ae5c1bed92aae16eed06761698a40857db2f54aa0dab699e"
+    },
+    {
+      "case_sha256": "05e1a1917809ec257f6313f14a384640201a64500b4743f346efc2315ad7e107",
+      "partition": "evaluation",
+      "stratum": "repeated_type",
+      "design_sha256": "ea06b7a61f55f7e4b08567d373cb11bb570672b0a6fea25acbcb5bd54b310681"
+    },
+    {
+      "case_sha256": "0122469d70053ab0fa99a592c4acc90e671df1fc57368192b903efa09340565c",
+      "partition": "development",
+      "stratum": "distinct_types",
+      "design_sha256": "df16abcb3a822c730171de80586daa17e4e15ab5d126e3363adde1935a260a8d"
+    },
+    {
+      "case_sha256": "04a8298ee59b81367be2c3cb9fb4a2e53f19a55ffd8715aebd99f3ac541a0038",
+      "partition": "development",
+      "stratum": "distinct_types",
+      "design_sha256": "f4065303ed028944a06a21bc171bf8d3ce6ef7a1d76524740af32754e35e90ca"
+    },
+    {
+      "case_sha256": "053319859b4fae9b74b755749b13e41da0532b6002df4dd4c159b30e290a527f",
+      "partition": "development",
+      "stratum": "distinct_types",
+      "design_sha256": "3ffe4772559813ba5f66f97c80aed1ee8ad11dc26d2355af0d3e8d754fed1b7e"
+    },
+    {
+      "case_sha256": "0740c7f7b3372e15240d2a42720a67ff4dfe4b97608ece0426cc8d2809555d67",
+      "partition": "evaluation",
+      "stratum": "distinct_types",
+      "design_sha256": "2d6423335f4cfcffdc338139bb547f4ac130d08cf5f3c9e964f884e453bcae33"
+    },
+    {
+      "case_sha256": "07903e3bbda8d1e2d0cf7bba2cfbb5e38baff3ae55203c97edc47eebf0f6083f",
+      "partition": "evaluation",
+      "stratum": "distinct_types",
+      "design_sha256": "2a65d422290e24a37118eeec86047a459423799078b842eb6505cc89271d9021"
+    },
+    {
+      "case_sha256": "089d901c123954afebfed9e3134f02b686531efb64ea66d0fa9c474e8682b3a3",
+      "partition": "evaluation",
+      "stratum": "distinct_types",
+      "design_sha256": "c15a6acdcfb250f0b3b45f6d943f92540e589edc36c569920736ddd8c6930bae"
+    },
+    {
+      "case_sha256": "0ae30e02aa33862d5854d6c25020b03ed3ecee2a7bf624767c0f25ea996456fe",
+      "partition": "evaluation",
+      "stratum": "distinct_types",
+      "design_sha256": "5adb2e35789334ad3685efa8f61e0b1d59ea3140e0831ff4a21850f68620eb82"
+    },
+    {
+      "case_sha256": "0caf999667268a5ea0113ae701f494ba0387b0fb1712187e850ee401dd221e8c",
+      "partition": "evaluation",
+      "stratum": "distinct_types",
+      "design_sha256": "fbd08f9a4516a783856d807334dfc29ba3d83722e1bdcf17d824e5712485a85d"
+    },
+    {
+      "case_sha256": "0f413249a8546bcfb13b5c6c8a3d98551d9a4a6aec3c6b3cf7f2228e6601cb62",
+      "partition": "evaluation",
+      "stratum": "distinct_types",
+      "design_sha256": "a11ac173b47b6782838cd421c0484b73ab3a079072a1ecd1b9daab9ac981e765"
+    },
+    {
+      "case_sha256": "1240b357ac44bd56e25310347475c1bf1d303584049401c3b893f6fae5bc16dc",
+      "partition": "evaluation",
+      "stratum": "distinct_types",
+      "design_sha256": "1bbb26c25b1cbd19b4dc6f83d9b93d23b1086cbf874587a5aae5656b46002b98"
+    },
+    {
+      "case_sha256": "14581280210251a2e920a756a0c03709eea81539c359ab15c673eefea5f7237d",
+      "partition": "evaluation",
+      "stratum": "distinct_types",
+      "design_sha256": "eb58cb0c324d4c0f1eeee2ae40f883c40365a15820570c144a808313d91075ca"
+    }
+  ]
+}

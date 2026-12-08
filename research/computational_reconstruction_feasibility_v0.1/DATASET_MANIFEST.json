@@ -1,0 +1,116 @@
+{
+  "audit_date": "2026-12-08",
+  "storage_policy": "Third-party inputs and notices stay in ignored local outputs. Study output contains derived measurements only. No dataset bytes were added to the study tree.",
+  "datasets": [
+    {
+      "name": "MAVEN-ERE",
+      "version": "1.0",
+      "status": "validation bytes acquired and checked against pinned mirror manifest; upstream archive not acquired",
+      "paper": "https://aclanthology.org/2022.emnlp-main.60/",
+      "official_repository_revision": "ac81a9711a69f43f55bfbc50b3bb573fd11c64b0",
+      "official_distribution": "https://drive.google.com/file/d/1fxomYO6zPl5DDrDr_HeWFK14s8BpW1z-/view",
+      "download_host": "https://huggingface.co/datasets/MaYiding/MAVEN-ERE/resolve/682fb313d7bec8c0db71715f0d59cd1b7dfa2e2e/",
+      "mirror_revision": "682fb313d7bec8c0db71715f0d59cd1b7dfa2e2e",
+      "license": "GPLv3 MAVEN-ERE annotation/code per upstream notices; inherited MAVEN CC BY-SA 4.0 and Wikipedia CC BY-SA 3.0, with attribution requirements",
+      "local_ignored_directory": "outputs/recovery-batch04/data/maven-ere",
+      "files": [
+        {
+          "name": "valid.jsonl",
+          "bytes": 24406071,
+          "sha256": "6faea0e4e16b4a2d5d9631e09ef6e1c6bac6e3f912490bfc48eeaceaf98c6153"
+        },
+        {
+          "name": "data_manifest.json",
+          "sha256": "6342067a8c8cb570ee010ec263a898241643b639c35532a47895ce027a4c455f"
+        },
+        {
+          "name": "UPSTREAM_LICENSES.md",
+          "sha256": "c64466fe4daabba6300f99a51edfb121c8ad185432e850cf284aeb863f2240c2"
+        }
+      ]
+    },
+    {
+      "name": "MATRES",
+      "revision": "ccac302b546401a1e55f2bd6097913083b5cd8d6",
+      "paper": "https://aclanthology.org/P18-1122/",
+      "status": "author repository and paper inspected, data not acquired",
+      "license": "blanket redistribution terms for paired TempEval-3 materials unverified",
+      "files": []
+    },
+    {
+      "name": "AnnoCTR",
+      "revision": "d510b6949e1938d47c93a43eedd562dc538439dc",
+      "paper": "https://aclanthology.org/2024.lrec-main.103/",
+      "status": "metadata and upstream annotation scope reviewed, no acquisition this batch",
+      "license": "CC BY-SA 4.0 author corpus release",
+      "files": []
+    },
+    {
+      "name": "ChronoCTI",
+      "record": "10.6084/m9.figshare.26039518.v3",
+      "paper": "https://link.springer.com/article/10.1007/s10115-025-02491-6",
+      "status": "prior local ZIP rehashed; not used as occurrence ground truth",
+      "license": "Apache-2.0 code notice in deposit; publisher-text redistribution not established",
+      "files": [
+        {
+          "name": "outputs/external-reproduction/ChronoCTI-v3-verified.zip",
+          "sha256": "74ac4d12aa723887225b7815f90c8aae87d8ef1a43edbfd435ca8a54e9dc8237"
+        }
+      ]
+    },
+    {
+      "name": "SMAH-CTI",
+      "revision": "25b9e6e0946b2b47b4a4a43d05de1f2b0960b157",
+      "paper": "https://aclanthology.org/2026.findings-emnlp.1180/",
+      "status": "three metadata files retrieved from pinned GitHub contents API; corpus not acquired",
+      "license": "CC BY-NC 4.0 data; MIT code",
+      "local_ignored_directory": "outputs/recovery-batch04/data/metadata",
+      "published_unchecked_corpus_sha256": "c32bd166e893683800121ae9e13197770a345987912dc9dc31f0be19d9693b5a",
+      "files": [
+        {
+          "name": "schema.json",
+          "repo_path": "schema/schema.json",
+          "sha256": "636b7b241e158bad083b3c539808f185c4669d54207f998b8edc742e238bbb9d"
+        },
+        {
+          "name": "LICENSE-DATA",
+          "sha256": "bf8114181a4e79b74a3ce4ec0b49824ec5e01191282b83dc4a02dac8b908c9b7"
+        },
+        {
+          "name": "LICENSE-CODE",
+          "sha256": "7847af26e72a8d3daa4d4fc990e121f2750c1b32e6254aa498ef2945c53b8b21"
+        }
+      ]
+    },
+    {
+      "name": "Event StoryLine Corpus",
+      "revision": "715932bdd4d6c9fbf9b5a248006ab216502eecc3",
+      "paper": "https://aclanthology.org/W17-2711/",
+      "status": "paper and repository metadata inspected, corpus not acquired",
+      "license": "repository CC BY 3.0 notice; verify third-party text and ECB+ terms before redistribution",
+      "files": []
+    },
+    {
+      "name": "Richer Event Description",
+      "catalog": "LDC2016T23",
+      "paper": "https://aclanthology.org/W16-5706/",
+      "status": "LDC catalog and annotation paper reviewed, no corpus access",
+      "license": "LDC distribution and source copyright terms",
+      "files": []
+    },
+    {
+      "name": "AttackSeqBench",
+      "revision": "arXiv:2503.03170v3",
+      "paper": "https://arxiv.org/abs/2503.03170v3",
+      "status": "preprint scope reviewed; no benchmark files acquired",
+      "license": "benchmark file terms unverified",
+      "files": []
+    }
+  ],
+  "solver": {
+    "name": "z3-solver",
+    "version": "4.13.3.0",
+    "mode": "reused isolated local environment; CPU, one thread, no training",
+    "existing_wheel_sha256": "d55e4793fa48230af766c7f6f7f033198b2d9df150d89ec65b07fd7b87998897"
+  }
+}

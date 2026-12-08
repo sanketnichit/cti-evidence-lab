@@ -1,0 +1,60 @@
+{
+  "exhaustive": {
+    "hint_edge_designs": 6750,
+    "fixed_anchor_validations": 6750,
+    "feasible_bound_comparisons": 1232,
+    "identifiable_probe_nonunique_partition": 64
+  },
+  "synthetic_scaling": [
+    {
+      "mentions": 3,
+      "rows": 2,
+      "enum_seconds": 0.0004523999996308703,
+      "smt_seconds": 0.08453080000072077,
+      "examined": 130,
+      "enum": "ambiguous",
+      "smt": "ambiguous",
+      "minimum_smt": "excluded"
+    },
+    {
+      "mentions": 4,
+      "rows": 2,
+      "enum_seconds": 0.0037485000011656666,
+      "smt_seconds": 0.009979500000554253,
+      "examined": 855,
+      "enum": "ambiguous",
+      "smt": "ambiguous",
+      "minimum_smt": "excluded"
+    },
+    {
+      "mentions": 5,
+      "rows": 2,
+      "enum_seconds": 0.020789299998796196,
+      "smt_seconds": 0.013352199999644654,
+      "examined": 5451,
+      "enum": "ambiguous",
+      "smt": "ambiguous",
+      "minimum_smt": "excluded"
+    },
+    {
+      "mentions": 6,
+      "rows": 2,
+      "enum_seconds": 0.14464120000047842,
+      "smt_seconds": 0.019022700000277837,
+      "examined": 35098,
+      "enum": "ambiguous",
+      "smt": "ambiguous",
+      "minimum_smt": "excluded"
+    },
+    {
+      "mentions": 7,
+      "rows": 2,
+      "enum_seconds": 0.4487881999993988,
+      "smt_seconds": 0.027677399999447516,
+      "examined": 100001,
+      "enum": "unknown",
+      "smt": "ambiguous",
+      "minimum_smt": "excluded"
+    }
+  ]
+}

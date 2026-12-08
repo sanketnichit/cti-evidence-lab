@@ -1,0 +1,8 @@
+# Computational feasibility and stop rules
+
+The pilot is justified only as a bounded, general-domain check when a licensed or legitimately accessible annotation split supplies occurrence-cluster membership, event types and annotated temporal relations on the same documents. Provenance must bind the exact bytes, split and instance selection. Stop dataset evaluation if this fails; retain constructed formal checks. Absence of a CTI corpus with these fields rules out a cybersecurity effectiveness claim in this batch.
+
+Before running, freeze observable fields, reference isolation, outcomes and held-out partitions. Stop and correct the design if any hidden occurrence ID, undisclosed relation or held-out identity label is consumed by a method. Gold exposure in the full-evidence ceiling and deliberately retained hints must be explicit. Adapters that use annotated BEFORE rows to construct the perturbation are allowed; algorithms see only their masked observation.
+
+If standard constraint inference agrees with exhaustive enumeration and handles the instances within budget, treat it as a sufficient reference for this declared task. Do not introduce a new algorithm without a separate theorem, scalable structure, or demonstrated capability that the equivalent standard approach lacks. If limited visibility makes most probes ambiguous, or a minimum-slot score appears better only by manufacturing certainty, report that result and keep the uncertainty rather than attaching a novelty claim. If timeouts dominate, narrow the instance family with a recorded protocol amendment or leave the scalability question open. No new supervised training, Linux experiments or publishing.
+

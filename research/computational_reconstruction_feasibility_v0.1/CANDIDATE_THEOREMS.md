@@ -1,0 +1,29 @@
+# Mathematical investigation
+
+These are scoped propositions and falsification checks. The standard machinery is prior work. None is a claim of priority.
+
+## Fixed-anchor characterization
+
+**Assumptions.** Each temporal incidence is bound to one known mention token. Tokens may merge only within a type. Identity constraints are hard must-links and cannot-links. All timing constraints are strict BEFORE on specified rows. There is no minimization, bound on slot count beyond the token count, or coupled interpretation choice.
+
+Contract the must-link components. If a block mixes types, a cannot-link lies within a block, or the contracted strict digraph contains a directed cycle, the base model is inconsistent. Otherwise the singleton partition of the contracted blocks is feasible. Two different blocks can be joined in *some* feasible partition iff their types agree, they share no cannot-link, and neither reaches the other. Necessity follows since any path enforces strict order and cannot collapse to a self-order. For sufficiency, merge only the nominated two blocks. A new cycle must visit the merged block. Expanding its first departure and final return gives either a cycle already present or a path between the two old blocks. Both are ruled out. The resulting quotient still has an admissible strict rank.
+
+Thus the partition is unique iff there is no such compatible pair. On a feasible base, a two-row witness is necessary if its middle endpoints already belong to one must-link block, excluded if the two middle blocks are incompatible, and ambiguous otherwise. The singleton world refutes the join for distinct middle blocks. The merge construction supplies a positive world for compatible blocks. Strict order of both rows guarantees distinct outer blocks from each other and the middle. This gives a polynomial check using ordinary contraction and reachability. It fails as a generic procedure when endpoint domains are disjunctive or constraints couple worlds. With broad domains, a row may choose new endpoints without changing the partition. Some partition choices are also forced only by coupled edge constraints. [Fixed-anchor test](test_formal.py)
+
+## A stable query can coexist with several reconstructions
+
+In a graph with forced A→B→C and two unconstrained D mentions, D can be one or two occurrences without changing the nominated witness. More generally, identity uniqueness is equivalent to complete agreement on all pairwise co-membership Boolean tests across feasible worlds. The query needs only distinctions relevant to its nominated rows. Equal observation views admitting both a positive and negative counterworld cannot determine the answer. This is standard view determinacy and possible-world reasoning, applied to the pilot's inputs. [View determinacy](https://dbucsd.github.io/paperpdfs/2010_3.pdf)
+
+## Sound bounds and parsimony
+
+Fix the universe, the two nominated rows and the predicate. If W is a nonempty feasible family and weakening produces W′⊇W, possible answers can only increase and necessary answers can only decrease. This follows immediately by carrying existential witnesses forward and restricting universal statements back. If the bounded solve is incomplete, an exhibited positive world proves possibility and an exhibited negative world refutes necessity. A timeout can prove neither exclusion nor necessity. Do not apply the implication to a predicate whose evidence rows were themselves removed or to an inconsistent input treated as a reference world.
+
+An optimum family is a subset of feasible worlds. It may make a query look necessarily true or impossible even when both outcomes remain feasible. In the four-middle-token cannot-link path x–z–w–y, every two-block optimum separates x and y, excluding a join between A→x and y→C. One extra slot allows x and y to merge. Conversely, with two unconstrained middle mentions, one slot forces a join and two permit a counterworld. Both controls were independently replayed. The held-out corpus shows imposed necessity under some loss regimes, but no minimum-induced exclusion of a possible target.
+
+## Complexity boundary
+
+Under the full finite model, use the anchor/slot/rank encoding in the problem specification. Feasibility has a polynomial-size certificate consisting of partition, chosen endpoints and a topological ranking. With a slot budget, encode graph coloring using one type, one mention per vertex, cannot-link per undirected edge and no temporal rows. At most K blocks iff K-colorable. Thus bounded feasibility already contains established NP-complete decision instances. Classification via two SAT queries has the usual NP witness for possibility and counterexample to necessity conditional on feasibility. A base contradiction is an additional diagnostic; it must not discharge a universal claim by vacuity. Unrestricted endpoint splitting of strict type edges reduces exactly to directed feedback vertex set in the earlier study. Neither that result nor the coloring or SAT encoding supplies novelty. [Prior proof](../experiments/external_temporal_verification_v0.1/minimum_splits/README.md)
+
+## Attempted falsification
+
+The constructed reference swept 6,750 designs over five three-mention type patterns, ordered nominated row pairs, an optional third row and nine hard-hint combinations. It compared every fixed-anchor result and uniqueness flag against exhaustive partitions and bindings. For 1,232 feasible designs it also checked the bound under relaxing hints. Sixty-four designs had a nonunique partition and an identifiable query. No counterexample appeared **within that scope**. Separate tests exercised the parsimony failures, partition nonuniqueness, competing anchor domains, and inconsistent evidence. Enumeration is finite validation, while the propositions require their stated assumptions. [Machine-readable checks](FORMAL_CHECK_RESULTS.json)
