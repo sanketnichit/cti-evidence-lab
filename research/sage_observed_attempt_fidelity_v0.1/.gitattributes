@@ -1,0 +1,2 @@
+# Keep the audited Batch 06 source manifest byte-identical.
+SAGE_SOURCE_SHA256SUMS.txt -text

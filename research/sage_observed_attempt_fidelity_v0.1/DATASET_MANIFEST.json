@@ -1,0 +1,141 @@
+{
+  "cohort_gate": "historical files metadata-only; affiliation and content rights do not follow from the code license",
+  "historical": {
+    "bytes_downloaded": 0,
+    "inventory": [
+      {
+        "path": "alerts/ccdc/wrcddc-2018.json.gz",
+        "bytes": 42248208,
+        "git_blob_sha1": "60c57c3a12ea631c08909bfbaf1905598ad6fc8a",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam1.json__.gz",
+        "bytes": 556594,
+        "git_blob_sha1": "231cc6a951e798247a0eaa9370ea4c16bc8c670a",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam10.json.gz",
+        "bytes": 647112,
+        "git_blob_sha1": "c4189e897237524d58673b4dc4a8375e92d9a120",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam2.json.gz",
+        "bytes": 376314,
+        "git_blob_sha1": "67dc82441425aa11c6409cc6be2ed23c87a06553",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam3.json.gz",
+        "bytes": 521417,
+        "git_blob_sha1": "1d89e92533fc1b6eaa2205287b307fb1b3e08a9d",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam4.json.gz",
+        "bytes": 1545490,
+        "git_blob_sha1": "cdc849b6f1a012075d13efdd9dca67939c6724c5",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam5.json.gz",
+        "bytes": 244764,
+        "git_blob_sha1": "55fb9f05dce24234175024f3240562db04b8787f",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam6.json.gz",
+        "bytes": 1245273,
+        "git_blob_sha1": "dfe2c8fdf4c04bbe8db543f53742fd613d1dccb5",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam7.json.gz",
+        "bytes": 579694,
+        "git_blob_sha1": "595400929ab04583287df505f24920f19111ef16",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam8.json.gz",
+        "bytes": 926616,
+        "git_blob_sha1": "c57afa45a12afcaae12f5d1a04e2ab49b411df1d",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2017/NationalTeam9.json.gz",
+        "bytes": 380264,
+        "git_blob_sha1": "5e176582c4c4cc7702d5463bbfada5f455e94a6e",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2018/suricata_alert_t1.json.gz",
+        "bytes": 9754369,
+        "git_blob_sha1": "a671020381269e1a700b1536b3ff6837cf08fc01",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2018/suricata_alert_t2.json.gz",
+        "bytes": 5350388,
+        "git_blob_sha1": "7b3809b66fc7926f5d3626543f526975e5f15df4",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2018/suricata_alert_t5.json.gz",
+        "bytes": 6826875,
+        "git_blob_sha1": "cad377a8eaac6a2925d46432274bebf438e8de74",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2018/suricata_alert_t7.json.gz",
+        "bytes": 6029733,
+        "git_blob_sha1": "713c57a22d3b58fba17ec43ca2bc5332f3b6786d",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2018/suricata_alert_t8.json.gz",
+        "bytes": 7239213,
+        "git_blob_sha1": "12597e3ae3c277f0c4829fa0ac20f8413e57d5a4",
+        "sha256": null
+      },
+      {
+        "path": "alerts/cptc-2018/suricata_alert_t9.json.gz",
+        "bytes": 6607770,
+        "git_blob_sha1": "79659fd656c64da5a868a399734d8222b97594de",
+        "sha256": null
+      }
+    ],
+    "source": "https://github.com/tudelft-cda-lab/SAGE/tree/707a190e7ace8ebbe0800c68f3bd934e58006b50/alerts",
+    "scope": "CPTC-2018 six deposits candidate for a later cohort; CPTC-2017 and CCDC-2018 inventory only",
+    "underlying_attack_ground_truth": false
+  },
+  "synthetic_alerts": {
+    "generator": "synthetic_alerts.py",
+    "seed": "deterministic formula; no random sampling",
+    "records": {
+      "constructed-team-0.json": 108,
+      "constructed-team-1.json": 108
+    },
+    "sha256": {
+      "constructed-team-0.json": "39f228729390746fa45931a72071275b4dcae3ef165e082b2f895c58d3c8a7ce",
+      "constructed-team-1.json": "5011151c7fb5640ecb9d405ddcb3274ee29add097c9f5f5ffd06afde71764d25"
+    },
+    "line_endings": {
+      "constructed-team-0.json": {
+        "CRLF": 1298,
+        "LF": 1298
+      },
+      "constructed-team-1.json": {
+        "CRLF": 1298,
+        "LF": 1298
+      }
+    },
+    "source_scope": "reserved documentation addresses and synthetic historical-format JSON"
+  },
+  "constructed_pre_encoded": {
+    "file": "FIXTURES.json",
+    "sha256": "47e58e72927f034c896803cbfc22a556d05e312ac92bd275ae29b6084d432595",
+    "scope": "six synthetic state-stream captures; no historical records"
+  }
+}

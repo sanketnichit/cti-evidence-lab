@@ -1,0 +1,113 @@
+{
+  "scope": "Constructed pre-encoded state streams. No competition alert data.",
+  "archive": "CONSTRUCTED_EXPORTS.zip",
+  "archive_sha256": "231bd1bd38a8e1ccd5505ac7f7d88d0e63c48035e34ea95c5364366845227cab",
+  "members": {
+    "collision/attempts.json": "731c94e873136409790ffd2abdf65df5b393408d2f7fd561192f0b10f318ff90",
+    "collision/observed/graph-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "eaf567a235a9e109aa2555d08d028259ef92b403a89259be95b6366d2c32a3b3",
+    "collision/observed/graph-attack-graph-for-victim-192.0.2.2-DATAEXFILTRATIONhttp.dot": "30d098049852fbe011460a2e08e509312d15f94da4e7f3dfbfe01169cc927680",
+    "overlap/attempts.json": "a37f1e0f31b609d2ee57b12e7dd1a2e0f399a6552787512241172a47ffb1e904",
+    "overlap/observed/graph-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "6736f264b20a39e962e51ba41697c81d0b60314cbacea71840f6e51b08250608",
+    "paired/attempts.json": "c4a6a96659e5156dbac98630449eabab23dc43ed5a7a7aba40119eb01439bcff",
+    "paired/observed/graph-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "3dd365032ccec9cf2afb803b4d6682ffca29d7f0268e4e5369359fec739632de",
+    "paired/observed/graph-attack-graph-for-victim-192.0.2.2-DATAEXFILTRATIONhttp.dot": "30d098049852fbe011460a2e08e509312d15f94da4e7f3dfbfe01169cc927680",
+    "repeat/attempts.json": "c93777e3aeeca29ec82261dde5fffc834de4048e174622274f94d1f4c7c45023",
+    "repeat/observed/graph-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "7557fc5d99d46fb966c50ddfde681ab07dc1378a27bf3c34967f2b89a296ecd3",
+    "short/attempts.json": "3b1fdb0c13e9f551f04efe51b3a377fd6aed274cd6e03c28f7e8133692bbd000",
+    "short/observed/graph-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "3bc1ac382ef3fbb9fab32bcacbea1d6a832d40c14f88c6adc45a01175a77d056",
+    "timed/attempts.json": "5213cf4bfb18d94e3f5878cd4cef551f6a2f3010a808321b73ba9a09a8006ad4",
+    "timed/observed/graph-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "035243dafc3dd728fdbbaa09b223edd08b716899c29c34d78b89d1ff63476d6f"
+  },
+  "study_results_sha256": "9385ff353f733e6e5a0929abc2ad957e568d7c96b6f3636f913babaa22afb6b2",
+  "full_cli_local_hash_index": {
+    "implementation-control": {
+      "graph.txt": "aa0023b72c4e3b6d5d5c55257c1ec948ad847772e4e06430d10f871f9f7d4de1",
+      "graph.txt.ff.final.dot": "6bca99fcdd06ca1e248471a39172bdba0dd10d143e81e84575c53b7679a2fa81",
+      "graph.txt.ff.final.json": "4b9b4232b15249b8e92c366f0c10215f045c85f2502bd9afd6a92e6ca4d8a7de",
+      "graph.txt.ff.final.json.before-sage-json-cleanup": "4b9b4232b15249b8e92c366f0c10215f045c85f2502bd9afd6a92e6ca4d8a7de",
+      "graph.txt.ff.finalsinks.dot": "7888690437de8b59d0aa600ee4748dd4ea0549c81af38851fea56b790fa62bf4",
+      "graph.txt.ff.finalsinks.json": "66e9e4c2bf8b5b846e6df36b47ebce499688fbb60302b8fda528638cd6afb5da",
+      "graph.txt.ff.finalsinks.json.before-sage-json-cleanup": "66e9e4c2bf8b5b846e6df36b47ebce499688fbb60302b8fda528638cd6afb5da",
+      "graph.txt.ff.init.dot": "7872f0b0d28ad8b2c77c19d2bb9f1d4b16ba86065da41c6212a6b7813a63c9cd",
+      "graph.txt.ff.init.json": "f15d00dbd7d4299f52e695040030f09c021cb9372abfbf9963ea9a0891a61efd",
+      "graph.txt.ff.initsinks.dot": "a586700bf1d3a77f0ad62bd67c0c63cdb8bf704f8f79e0cf9c0d7c87436ac1b7",
+      "graph.txt.ff.initsinks.json": "abae46590f1228f20bc1091e8e8756614d98ae3b273ffc36db435a201873d1f4",
+      "graph.txt.png": "336532139bf01ef0a55c57759272b516d66da7fac232b456630047ae0e078bdf",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "e9578463d1441721f10c1289d40bc8f732a4cf3167e938f7528c02c62641c771",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.png": "e57321373406409c03351fdb89b7d0ba9456a1903b30cd4d33054dea1ac2871e",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.svg": "4246ffee17e1a987960215fa26103c5b7fc2c45c017fa99b1dcc6c944f456fb1"
+    },
+    "implementation-capture": {
+      "attempts.json": "1bc8f304405aea7d40ae8a309efe7fc498aa6fa23aad3170b1ce51ec78aa313e",
+      "graph.txt": "aa0023b72c4e3b6d5d5c55257c1ec948ad847772e4e06430d10f871f9f7d4de1",
+      "graph.txt.ff.final.dot": "6bca99fcdd06ca1e248471a39172bdba0dd10d143e81e84575c53b7679a2fa81",
+      "graph.txt.ff.final.json": "4b9b4232b15249b8e92c366f0c10215f045c85f2502bd9afd6a92e6ca4d8a7de",
+      "graph.txt.ff.final.json.before-sage-json-cleanup": "4b9b4232b15249b8e92c366f0c10215f045c85f2502bd9afd6a92e6ca4d8a7de",
+      "graph.txt.ff.finalsinks.dot": "7888690437de8b59d0aa600ee4748dd4ea0549c81af38851fea56b790fa62bf4",
+      "graph.txt.ff.finalsinks.json": "66e9e4c2bf8b5b846e6df36b47ebce499688fbb60302b8fda528638cd6afb5da",
+      "graph.txt.ff.finalsinks.json.before-sage-json-cleanup": "66e9e4c2bf8b5b846e6df36b47ebce499688fbb60302b8fda528638cd6afb5da",
+      "graph.txt.ff.init.dot": "7872f0b0d28ad8b2c77c19d2bb9f1d4b16ba86065da41c6212a6b7813a63c9cd",
+      "graph.txt.ff.init.json": "f15d00dbd7d4299f52e695040030f09c021cb9372abfbf9963ea9a0891a61efd",
+      "graph.txt.ff.initsinks.dot": "a586700bf1d3a77f0ad62bd67c0c63cdb8bf704f8f79e0cf9c0d7c87436ac1b7",
+      "graph.txt.ff.initsinks.json": "abae46590f1228f20bc1091e8e8756614d98ae3b273ffc36db435a201873d1f4",
+      "graph.txt.png": "336532139bf01ef0a55c57759272b516d66da7fac232b456630047ae0e078bdf",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "e9578463d1441721f10c1289d40bc8f732a4cf3167e938f7528c02c62641c771",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.png": "e57321373406409c03351fdb89b7d0ba9456a1903b30cd4d33054dea1ac2871e",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.svg": "4246ffee17e1a987960215fa26103c5b7fc2c45c017fa99b1dcc6c944f456fb1",
+      "intermediates.json": "b6f9f1bca41d9c594e4f15289963cd7a9a4688642ed9c63e52687a5a4cbf3e61"
+    },
+    "paper-control": {
+      "graph.txt": "aa0023b72c4e3b6d5d5c55257c1ec948ad847772e4e06430d10f871f9f7d4de1",
+      "graph.txt.ff.final.dot": "6bca99fcdd06ca1e248471a39172bdba0dd10d143e81e84575c53b7679a2fa81",
+      "graph.txt.ff.final.json": "4b9b4232b15249b8e92c366f0c10215f045c85f2502bd9afd6a92e6ca4d8a7de",
+      "graph.txt.ff.final.json.before-sage-json-cleanup": "4b9b4232b15249b8e92c366f0c10215f045c85f2502bd9afd6a92e6ca4d8a7de",
+      "graph.txt.ff.finalsinks.dot": "7888690437de8b59d0aa600ee4748dd4ea0549c81af38851fea56b790fa62bf4",
+      "graph.txt.ff.finalsinks.json": "66e9e4c2bf8b5b846e6df36b47ebce499688fbb60302b8fda528638cd6afb5da",
+      "graph.txt.ff.finalsinks.json.before-sage-json-cleanup": "66e9e4c2bf8b5b846e6df36b47ebce499688fbb60302b8fda528638cd6afb5da",
+      "graph.txt.ff.init.dot": "7872f0b0d28ad8b2c77c19d2bb9f1d4b16ba86065da41c6212a6b7813a63c9cd",
+      "graph.txt.ff.init.json": "f15d00dbd7d4299f52e695040030f09c021cb9372abfbf9963ea9a0891a61efd",
+      "graph.txt.ff.initsinks.dot": "a586700bf1d3a77f0ad62bd67c0c63cdb8bf704f8f79e0cf9c0d7c87436ac1b7",
+      "graph.txt.ff.initsinks.json": "abae46590f1228f20bc1091e8e8756614d98ae3b273ffc36db435a201873d1f4",
+      "graph.txt.png": "336532139bf01ef0a55c57759272b516d66da7fac232b456630047ae0e078bdf",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "e9578463d1441721f10c1289d40bc8f732a4cf3167e938f7528c02c62641c771",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.png": "e57321373406409c03351fdb89b7d0ba9456a1903b30cd4d33054dea1ac2871e",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.svg": "4246ffee17e1a987960215fa26103c5b7fc2c45c017fa99b1dcc6c944f456fb1"
+    },
+    "paper-capture": {
+      "attempts.json": "1bc8f304405aea7d40ae8a309efe7fc498aa6fa23aad3170b1ce51ec78aa313e",
+      "graph.txt": "aa0023b72c4e3b6d5d5c55257c1ec948ad847772e4e06430d10f871f9f7d4de1",
+      "graph.txt.ff.final.dot": "6bca99fcdd06ca1e248471a39172bdba0dd10d143e81e84575c53b7679a2fa81",
+      "graph.txt.ff.final.json": "4b9b4232b15249b8e92c366f0c10215f045c85f2502bd9afd6a92e6ca4d8a7de",
+      "graph.txt.ff.final.json.before-sage-json-cleanup": "4b9b4232b15249b8e92c366f0c10215f045c85f2502bd9afd6a92e6ca4d8a7de",
+      "graph.txt.ff.finalsinks.dot": "7888690437de8b59d0aa600ee4748dd4ea0549c81af38851fea56b790fa62bf4",
+      "graph.txt.ff.finalsinks.json": "66e9e4c2bf8b5b846e6df36b47ebce499688fbb60302b8fda528638cd6afb5da",
+      "graph.txt.ff.finalsinks.json.before-sage-json-cleanup": "66e9e4c2bf8b5b846e6df36b47ebce499688fbb60302b8fda528638cd6afb5da",
+      "graph.txt.ff.init.dot": "7872f0b0d28ad8b2c77c19d2bb9f1d4b16ba86065da41c6212a6b7813a63c9cd",
+      "graph.txt.ff.init.json": "f15d00dbd7d4299f52e695040030f09c021cb9372abfbf9963ea9a0891a61efd",
+      "graph.txt.ff.initsinks.dot": "a586700bf1d3a77f0ad62bd67c0c63cdb8bf704f8f79e0cf9c0d7c87436ac1b7",
+      "graph.txt.ff.initsinks.json": "abae46590f1228f20bc1091e8e8756614d98ae3b273ffc36db435a201873d1f4",
+      "graph.txt.png": "336532139bf01ef0a55c57759272b516d66da7fac232b456630047ae0e078bdf",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.dot": "e9578463d1441721f10c1289d40bc8f732a4cf3167e938f7528c02c62641c771",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.png": "e57321373406409c03351fdb89b7d0ba9456a1903b30cd4d33054dea1ac2871e",
+      "graphAGs/graph.txt-attack-graph-for-victim-192.0.2.1-DATAEXFILTRATIONhttp.svg": "4246ffee17e1a987960215fa26103c5b7fc2c45c017fa99b1dcc6c944f456fb1",
+      "intermediates.json": "b6f9f1bca41d9c594e4f15289963cd7a9a4688642ed9c63e52687a5a4cbf3e61"
+    }
+  },
+  "local_hash_index_note": "Hashes identify the synthetic CLI observations kept outside public Git. Replay generates them using independently obtained upstream code and inputs; the generic verifier ZIP is self-contained.",
+  "source_attribution": [
+    {
+      "project": "SAGE",
+      "revision": "707a190e7ace8ebbe0800c68f3bd934e58006b50",
+      "license": "MIT",
+      "notice": "Copyright (c) 2020 Cyber Analytics Lab",
+      "url": "https://github.com/tudelft-cda-lab/SAGE/blob/707a190e7ace8ebbe0800c68f3bd934e58006b50/LICENSE"
+    },
+    {
+      "project": "FlexFringe",
+      "revision": "1a87e3b90d8fa48efd452e01bad541cfd99c5fbb",
+      "license": "GPL-3.0 license text",
+      "url": "https://github.com/tudelft-cda-lab/FlexFringe/blob/1a87e3b90d8fa48efd452e01bad541cfd99c5fbb/LICENSE"
+    }
+  ],
+  "excluded": "Upstream source and binaries, learned CLI models and raw alert records, IANA data snapshot, literature PDFs, private correspondence, private protocol and coordination materials, and local logs with machine paths."
+}

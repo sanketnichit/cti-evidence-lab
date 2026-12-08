@@ -17,6 +17,7 @@ on:
       - "research/experiments/**"
       - "research/computational_reconstruction_feasibility_v0.1/**"
       - "research/reconstruction_consolidation_v0.1/**"
+      - "research/sage_observed_attempt_fidelity_v0.1/**"
       - "research/case_studies/**"
       - "research/PROFILE_COHERENCE_REPORT_v0.2.md"
       - "research/reviewer_kit/**"
@@ -39,6 +40,7 @@ on:
       - "research/experiments/**"
       - "research/computational_reconstruction_feasibility_v0.1/**"
       - "research/reconstruction_consolidation_v0.1/**"
+      - "research/sage_observed_attempt_fidelity_v0.1/**"
       - "research/case_studies/**"
       - "research/PROFILE_COHERENCE_REPORT_v0.2.md"
       - "research/reviewer_kit/**"
@@ -51,6 +53,7 @@ on:
 jobs:
   unit-tests:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -66,6 +69,11 @@ jobs:
         run: python -m unittest discover -s research/experiments/external_temporal_verification_v0.1/minimum_splits -v
       - name: Check bounded reconstruction properties without dataset downloads
         run: python -m unittest discover -s research/computational_reconstruction_feasibility_v0.1 -v
+      - name: Check the SAGE decoder on public synthetic evidence
+        run: |
+          python -m unittest discover -s research/sage_observed_attempt_fidelity_v0.1 -v
+          python -m zipfile -e research/sage_observed_attempt_fidelity_v0.1/CONSTRUCTED_EXPORTS.zip "$RUNNER_TEMP/sage-fixtures"
+          python research/sage_observed_attempt_fidelity_v0.1/verify_attempts.py "$RUNNER_TEMP/sage-fixtures" "$RUNNER_TEMP/sage-results.json"
       - name: Smoke-test synthetic projection demo
         run: python -m examples.toy_projection_demo
       - name: Reproduce the frozen five-publisher evaluation
@@ -113,9 +121,19 @@ jobs:
         run: |
           python scripts/investigate_sequence.py --verify outputs/investigation/ui-export.json
           python scripts/compare_sequence_profiles.py --verify outputs/investigation/ui-comparison-negative.json
-      - name: Install Chromium test browser
-        run: node "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright/cli.js" install --with-deps --only-shell chromium
+      - name: Install browser system dependencies
+        timeout-minutes: 8
+        run: |
+          date -u
+          node "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright/cli.js" install-deps chromium firefox webkit
+      - name: Download Chromium test browser
+        timeout-minutes: 8
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "45000"
+          DEBUG: pw:install
+        run: node "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Check offline investigator in Chromium
+        timeout-minutes: 4
         run: |
           node scripts/test_investigation_browser.cjs "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright"
           python scripts/investigate_sequence.py --verify outputs/investigation/browser-export.json
@@ -124,10 +142,24 @@ jobs:
           python scripts/compare_sequence_profiles.py --verify outputs/investigation/browser-bounded-export.json
           python scripts/compare_sequence_profiles.py --verify outputs/investigation/browser-withdrawal-export.json
           python scripts/compare_sequence_profiles.py --verify outputs/investigation/browser-rdp-withdrawal-export.json
+      - name: Download Firefox test browser
+        timeout-minutes: 8
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "45000"
+          DEBUG: pw:install
+        run: node "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright/cli.js" install firefox
+      - name: Download WebKit test browser
+        timeout-minutes: 8
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "45000"
+          DEBUG: pw:install
+        run: node "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright/cli.js" install webkit
       - name: Check offline investigator in Firefox and WebKit
+        timeout-minutes: 8
         run: |
-          node "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright/cli.js" install --with-deps firefox webkit
           for engine in firefox webkit; do
+            echo "::group::Offline investigator in $engine"
+            date -u
             CTI_BROWSER_ENGINE="$engine" node scripts/test_investigation_browser.cjs "$RUNNER_TEMP/cti-ui-tests/node_modules/playwright"
             python scripts/investigate_sequence.py --verify "outputs/investigation/browser-${engine}-export.json"
             python scripts/investigate_sequence.py --verify "outputs/investigation/browser-${engine}-cisa-export.json"
@@ -135,6 +167,7 @@ jobs:
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-bounded-export.json"
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-withdrawal-export.json"
             python scripts/compare_sequence_profiles.py --verify "outputs/investigation/browser-${engine}-rdp-withdrawal-export.json"
+            echo "::endgroup::"
           done
       - name: Install the pinned Tectonic manuscript renderer
         run: |
