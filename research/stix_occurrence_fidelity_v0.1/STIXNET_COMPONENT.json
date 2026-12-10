@@ -1,0 +1,1254 @@
+{
+  "cases": [
+    {
+      "full_component_error": null,
+      "id": "repeat",
+      "input_sha256": "b34ba05491f293ef5cd9dcc61e3e69f48f629c0730c94573c50bccd378098dd0",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {
+              "T1059": [
+                [
+                  31,
+                  36
+                ],
+                [
+                  95,
+                  100
+                ]
+              ],
+              "T1105": [
+                [
+                  159,
+                  164
+                ]
+              ]
+            },
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [
+              "T1059",
+              "T1105"
+            ],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.26045410000006086,
+      "technique_ids": [
+        "T1059",
+        "T1105"
+      ],
+      "technique_positions": {
+        "T1059": [
+          [
+            31,
+            36
+          ],
+          [
+            95,
+            100
+          ]
+        ],
+        "T1105": [
+          [
+            159,
+            164
+          ]
+        ]
+      }
+    },
+    {
+      "full_component_error": null,
+      "id": "split-middle",
+      "input_sha256": "93514cb333f8c28155aaf9607300af7222eef75aafda59cecc50faa8a481cb11",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {
+              "T1059": [
+                [
+                  31,
+                  36
+                ]
+              ],
+              "T1082": [
+                [
+                  95,
+                  100
+                ],
+                [
+                  159,
+                  164
+                ]
+              ],
+              "T1105": [
+                [
+                  223,
+                  228
+                ]
+              ]
+            },
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [
+              "T1059",
+              "T1082",
+              "T1105"
+            ],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.2548643999998603,
+      "technique_ids": [
+        "T1059",
+        "T1082",
+        "T1105"
+      ],
+      "technique_positions": {
+        "T1059": [
+          [
+            31,
+            36
+          ]
+        ],
+        "T1082": [
+          [
+            95,
+            100
+          ],
+          [
+            159,
+            164
+          ]
+        ],
+        "T1105": [
+          [
+            223,
+            228
+          ]
+        ]
+      }
+    },
+    {
+      "full_component_error": null,
+      "id": "different-actors-victims",
+      "input_sha256": "87b7d16934f3ca8f27cefacf679ddde128132d88d2ff612a6dfedea4a3af340e",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {
+              "T1059": [
+                [
+                  31,
+                  36
+                ]
+              ],
+              "T1082": [
+                [
+                  95,
+                  100
+                ],
+                [
+                  160,
+                  165
+                ]
+              ],
+              "T1105": [
+                [
+                  226,
+                  231
+                ]
+              ]
+            },
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [
+              "T1059",
+              "T1082",
+              "T1105"
+            ],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.28541440000003604,
+      "technique_ids": [
+        "T1059",
+        "T1082",
+        "T1105"
+      ],
+      "technique_positions": {
+        "T1059": [
+          [
+            31,
+            36
+          ]
+        ],
+        "T1082": [
+          [
+            95,
+            100
+          ],
+          [
+            160,
+            165
+          ]
+        ],
+        "T1105": [
+          [
+            226,
+            231
+          ]
+        ]
+      }
+    },
+    {
+      "full_component_error": null,
+      "id": "different-incidents",
+      "input_sha256": "f2ffb05d78a4418b7530537ba8abb64fb547474e393081e1604cd031f9765f26",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {
+              "T1059": [
+                [
+                  31,
+                  36
+                ]
+              ],
+              "T1082": [
+                [
+                  95,
+                  100
+                ],
+                [
+                  159,
+                  164
+                ]
+              ],
+              "T1105": [
+                [
+                  223,
+                  228
+                ]
+              ]
+            },
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [
+              "T1059",
+              "T1082",
+              "T1105"
+            ],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.2989606000001004,
+      "technique_ids": [
+        "T1059",
+        "T1082",
+        "T1105"
+      ],
+      "technique_positions": {
+        "T1059": [
+          [
+            31,
+            36
+          ]
+        ],
+        "T1082": [
+          [
+            95,
+            100
+          ],
+          [
+            159,
+            164
+          ]
+        ],
+        "T1105": [
+          [
+            223,
+            228
+          ]
+        ]
+      }
+    },
+    {
+      "full_component_error": null,
+      "id": "overlap",
+      "input_sha256": "45ba6985616127594bbbde51435bb0d22be3f06bb138e3fa1eec55e3e8128d0a",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {
+              "T1059": [
+                [
+                  31,
+                  36
+                ]
+              ],
+              "T1082": [
+                [
+                  132,
+                  137
+                ]
+              ],
+              "T1105": [
+                [
+                  233,
+                  238
+                ]
+              ]
+            },
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [
+              "T1059",
+              "T1082",
+              "T1105"
+            ],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.23940129999982673,
+      "technique_ids": [
+        "T1059",
+        "T1082",
+        "T1105"
+      ],
+      "technique_positions": {
+        "T1059": [
+          [
+            31,
+            36
+          ]
+        ],
+        "T1082": [
+          [
+            132,
+            137
+          ]
+        ],
+        "T1105": [
+          [
+            233,
+            238
+          ]
+        ]
+      }
+    },
+    {
+      "full_component_error": null,
+      "id": "unknown",
+      "input_sha256": "19245db24977757776fa8e4a3340493dd48e2c9762f36005c97f91b4e25da546",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {
+              "T1059": [
+                [
+                  31,
+                  36
+                ]
+              ],
+              "T1082": [
+                [
+                  95,
+                  100
+                ]
+              ],
+              "T1105": [
+                [
+                  159,
+                  164
+                ]
+              ]
+            },
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [
+              "T1059",
+              "T1082",
+              "T1105"
+            ],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.18761019999988093,
+      "technique_ids": [
+        "T1059",
+        "T1082",
+        "T1105"
+      ],
+      "technique_positions": {
+        "T1059": [
+          [
+            31,
+            36
+          ]
+        ],
+        "T1082": [
+          [
+            95,
+            100
+          ]
+        ],
+        "T1105": [
+          [
+            159,
+            164
+          ]
+        ]
+      }
+    },
+    {
+      "full_component_error": null,
+      "id": "contradictory",
+      "input_sha256": "104418ba589f87364fd1c0e37bbf748fa0510598af122f1dab5c6d5b6c9db229",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {
+              "T1059": [
+                [
+                  31,
+                  36
+                ]
+              ],
+              "T1082": [
+                [
+                  95,
+                  100
+                ]
+              ],
+              "T1105": [
+                [
+                  159,
+                  164
+                ]
+              ]
+            },
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [
+              "T1059",
+              "T1082",
+              "T1105"
+            ],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.2705743999999868,
+      "technique_ids": [
+        "T1059",
+        "T1082",
+        "T1105"
+      ],
+      "technique_positions": {
+        "T1059": [
+          [
+            31,
+            36
+          ]
+        ],
+        "T1082": [
+          [
+            95,
+            100
+          ]
+        ],
+        "T1105": [
+          [
+            159,
+            164
+          ]
+        ]
+      }
+    },
+    {
+      "full_component_error": null,
+      "id": "mixed-case",
+      "input_sha256": "2a1c4d70515f5ea21023feac21a5f232e554d6f5af026599bc82eab981c98110",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {
+              "T1059.001": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  15,
+                  24
+                ]
+              ]
+            },
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [
+              "T1059.001"
+            ],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.060024500000054104,
+      "technique_ids": [
+        "T1059.001"
+      ],
+      "technique_positions": {
+        "T1059.001": [
+          [
+            0,
+            9
+          ],
+          [
+            15,
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "full_component_error": null,
+      "id": "published-example-paraphrase",
+      "input_sha256": "cdbc020feb43631b5aeb4f396f460ac91f6ae77a895fe510a5984e63dc18e391",
+      "native_output": {
+        "positions": {
+          "asns": {},
+          "attack_mitigations": {
+            "enterprise": {},
+            "mobile": {}
+          },
+          "attack_tactics": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "attack_techniques": {
+            "enterprise": {},
+            "mobile": {},
+            "pre_attack": {}
+          },
+          "authentihashes": {},
+          "bitcoin_addresses": {},
+          "credit-cards": {},
+          "cves": {},
+          "domains": {},
+          "email_addresses": {},
+          "email_addresses_complete": {},
+          "file_paths": {},
+          "google_adsense_publisher_ids": {},
+          "google_analytics_tracker_ids": {},
+          "imphashes": {},
+          "ipv4s": {},
+          "ipv6s": {},
+          "mac_addresses": {},
+          "md5s": {},
+          "monero_addresses": {},
+          "registry_key_paths": {},
+          "sha1s": {},
+          "sha256s": {},
+          "sha512s": {},
+          "ssdeeps": {},
+          "tlp_labels": {},
+          "urls": {},
+          "user_agents": {},
+          "xmpp_addresses": {}
+        },
+        "values": {
+          "asns": [],
+          "attack_mitigations": {
+            "enterprise": [],
+            "mobile": []
+          },
+          "attack_tactics": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "attack_techniques": {
+            "enterprise": [],
+            "mobile": [],
+            "pre_attack": []
+          },
+          "authentihashes": [],
+          "bitcoin_addresses": [],
+          "credit-cards": [],
+          "cves": [],
+          "domains": [],
+          "email_addresses": [],
+          "email_addresses_complete": [],
+          "file_paths": [],
+          "google_adsense_publisher_ids": [],
+          "google_analytics_tracker_ids": [],
+          "imphashes": [],
+          "ipv4_cidrs": [],
+          "ipv4s": [],
+          "ipv6s": [],
+          "mac_addresses": [],
+          "md5s": [],
+          "monero_addresses": [],
+          "registry_key_paths": [],
+          "sha1s": [],
+          "sha256s": [],
+          "sha512s": [],
+          "ssdeeps": [],
+          "tlp_labels": [],
+          "urls": [],
+          "user_agents": [],
+          "xmpp_addresses": []
+        }
+      },
+      "seconds": 0.044348000000127286,
+      "technique_ids": [],
+      "technique_positions": {}
+    }
+  ],
+  "packages": {
+    "click": "8.5.1",
+    "d8s_dicts": "0.7.0",
+    "d8s_hypothesis": "0.7.0",
+    "d8s_lists": "0.9.0",
+    "d8s_math": "0.8.0",
+    "d8s_strings": "0.6.0",
+    "d8s_uuids": "0.7.0",
+    "dictdiffer": "0.10.0",
+    "hypothesis": "6.170.36",
+    "inflect": "7.6.0",
+    "ioc-fanger": "3.4.1",
+    "jaraco.functools": "4.6.0",
+    "more-itertools": "11.2.1",
+    "mpmath": "1.3.0",
+    "number-tools": "0.1.0",
+    "pyparsing": "3.0.7",
+    "sortedcontainers": "2.4.0",
+    "sympy": "1.14.0",
+    "typeguard": "4.7.0",
+    "typing_extensions": "4.16.0"
+  },
+  "python": "3.13.9",
+  "upstream_files": {
+    "__init__.py": "3bce1a937c2a12615b97660d794b419fd5fc0e9c4122fe4e32a1dfeac9c69a21",
+    "data.py": "78e55373bfc77581c2450a87a805b4632983fa107b811704462c623e41b40bae",
+    "ioc_finder.py": "c3bedc221b0942224dc3830b20d69153576a5f7f935b1cbc58e02ae54abbc3cf",
+    "ioc_grammars.py": "1a7785261713e75802d683020b67c91854f427eee5518534ba9b977b67569ff1"
+  }
+}

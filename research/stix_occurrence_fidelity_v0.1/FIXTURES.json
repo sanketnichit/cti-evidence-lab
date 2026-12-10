@@ -1,0 +1,374 @@
+[
+  {
+    "id": "repeat",
+    "query": [
+      "T1059",
+      "T1059",
+      "T1105"
+    ],
+    "events": [
+      {
+        "id": "a",
+        "technique": "T1059",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "b",
+        "technique": "T1059",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "c",
+        "technique": "T1105",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "b",
+        "kind": "before"
+      },
+      {
+        "source": "b",
+        "target": "c",
+        "kind": "before"
+      }
+    ],
+    "expected": "supported"
+  },
+  {
+    "id": "split-middle",
+    "query": [
+      "T1059",
+      "T1082",
+      "T1105"
+    ],
+    "events": [
+      {
+        "id": "a",
+        "technique": "T1059",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "b",
+        "technique": "T1082",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "c",
+        "technique": "T1082",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "d",
+        "technique": "T1105",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "b",
+        "kind": "before"
+      },
+      {
+        "source": "c",
+        "target": "d",
+        "kind": "before"
+      }
+    ],
+    "expected": "no-witness"
+  },
+  {
+    "id": "different-actors-victims",
+    "query": [
+      "T1059",
+      "T1082",
+      "T1105"
+    ],
+    "events": [
+      {
+        "id": "a",
+        "technique": "T1059",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "b",
+        "technique": "T1082",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "c",
+        "technique": "T1082",
+        "incident": "i",
+        "actor": "actor2",
+        "victim": "victim2",
+        "interval": null
+      },
+      {
+        "id": "d",
+        "technique": "T1105",
+        "incident": "i",
+        "actor": "actor2",
+        "victim": "victim2",
+        "interval": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "b",
+        "kind": "before"
+      },
+      {
+        "source": "c",
+        "target": "d",
+        "kind": "before"
+      }
+    ],
+    "expected": "no-witness"
+  },
+  {
+    "id": "different-incidents",
+    "query": [
+      "T1059",
+      "T1082",
+      "T1105"
+    ],
+    "events": [
+      {
+        "id": "a",
+        "technique": "T1059",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "b",
+        "technique": "T1082",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "c",
+        "technique": "T1082",
+        "incident": "j",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "d",
+        "technique": "T1105",
+        "incident": "j",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "b",
+        "kind": "before"
+      },
+      {
+        "source": "c",
+        "target": "d",
+        "kind": "before"
+      },
+      {
+        "source": "b",
+        "target": "c",
+        "kind": "before"
+      }
+    ],
+    "expected": "no-witness"
+  },
+  {
+    "id": "overlap",
+    "query": [
+      "T1059",
+      "T1082",
+      "T1105"
+    ],
+    "events": [
+      {
+        "id": "a",
+        "technique": "T1059",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": [
+          0,
+          5
+        ]
+      },
+      {
+        "id": "b",
+        "technique": "T1082",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": [
+          2,
+          6
+        ]
+      },
+      {
+        "id": "c",
+        "technique": "T1105",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": [
+          8,
+          9
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "b",
+        "kind": "overlap"
+      },
+      {
+        "source": "b",
+        "target": "c",
+        "kind": "before"
+      }
+    ],
+    "expected": "unresolved"
+  },
+  {
+    "id": "unknown",
+    "query": [
+      "T1059",
+      "T1082",
+      "T1105"
+    ],
+    "events": [
+      {
+        "id": "a",
+        "technique": "T1059",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "b",
+        "technique": "T1082",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "c",
+        "technique": "T1105",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "b",
+        "kind": "unknown"
+      },
+      {
+        "source": "b",
+        "target": "c",
+        "kind": "before"
+      }
+    ],
+    "expected": "unresolved"
+  },
+  {
+    "id": "contradictory",
+    "query": [
+      "T1059",
+      "T1082",
+      "T1105"
+    ],
+    "events": [
+      {
+        "id": "a",
+        "technique": "T1059",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "b",
+        "technique": "T1082",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      },
+      {
+        "id": "c",
+        "technique": "T1105",
+        "incident": "i",
+        "actor": "actor",
+        "victim": "victim",
+        "interval": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "b",
+        "kind": "before"
+      },
+      {
+        "source": "b",
+        "target": "a",
+        "kind": "before"
+      },
+      {
+        "source": "b",
+        "target": "c",
+        "kind": "before"
+      }
+    ],
+    "expected": "unresolved"
+  }
+]

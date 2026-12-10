@@ -28,7 +28,7 @@ The v0.2 deposit contains the standalone LaTeX manuscript PDF, its source ZIP, a
 
 The `preprint-v0.2` GitHub release targets the published research commit. All four uploaded files, including `SHA256SUMS.txt`, match the Zenodo copies by SHA-256. [GitHub release and downloads](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.2)
 
-The repository specifies CC BY 4.0 for the manuscript and LaTeX source. Zenodo's v0.2 record metadata listed MIT when checked on 6 December 2026. The author needs to reconcile the record metadata with the intended license. [Repository license statement](../README.md#citation-and-license) · [Zenodo metadata](https://zenodo.org/records/24886125)
+The repository specifies CC BY 4.0 for the manuscript and LaTeX source. A 6 December 2026 Zenodo check listed MIT. On 10 December, DataCite returned MIT, CC BY-SA 4.0, CC BY 4.0 and an In Copyright rights statement on the v0.2 DOI. These are record-level entries. The repository and artifact notices identify the terms for each component. [Repository license statement](../README.md#citation-and-license) · [DataCite DOI metadata](https://api.datacite.org/dois/10.5281/zenodo.24886125)
 
 ## Complete reproduction
 

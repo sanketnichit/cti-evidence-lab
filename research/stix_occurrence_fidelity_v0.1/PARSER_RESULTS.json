@@ -1,0 +1,678 @@
+{
+  "checks": {
+    "contradictory-attack_flow.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 3,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "contradictory-attack_flow_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 3,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "contradictory-incident_event.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 3
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "contradictory-incident_event_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 3
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "contradictory-stix_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "contradictory-stix_semantic.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "different-actors-victims-attack_flow.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 4,
+          "attack-asset": 2,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "different-actors-victims-attack_flow_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 4,
+          "attack-asset": 2,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "different-actors-victims-incident_event.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 4
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "different-actors-victims-incident_event_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 4
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "different-actors-victims-stix_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "different-actors-victims-stix_semantic.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "different-incidents-attack_flow.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 4,
+          "attack-asset": 1,
+          "attack-flow": 2
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "different-incidents-attack_flow_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 4,
+          "attack-asset": 1,
+          "attack-flow": 2
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "different-incidents-incident_event.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 4
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "different-incidents-incident_event_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 4
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "different-incidents-stix_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "different-incidents-stix_semantic.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "example_2.1.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Incident"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Incident"
+      }
+    },
+    "example_2.2.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "dict"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "dict"
+      }
+    },
+    "overlap-attack_flow.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 3,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "overlap-attack_flow_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 3,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "overlap-incident_event.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 3
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "overlap-incident_event_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 3
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "overlap-stix_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "overlap-stix_semantic.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "repeat-attack_flow.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 3,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "repeat-attack_flow_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 3,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "repeat-incident_event.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 3
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "repeat-incident_event_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 3
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "repeat-stix_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "repeat-stix_semantic.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "split-middle-attack_flow.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 4,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "split-middle-attack_flow_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 4,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "split-middle-incident_event.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 4
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "split-middle-incident_event_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 4
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "split-middle-stix_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "split-middle-stix_semantic.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "unknown-attack_flow.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 3,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "unknown-attack_flow_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "attack-action": 3,
+          "attack-asset": 1,
+          "attack-flow": 1
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized attack-asset object found"
+      }
+    },
+    "unknown-incident_event.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 3
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "unknown-incident_event_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {
+          "event": 3
+        },
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": false,
+        "error": "InvalidValueError",
+        "message": "Invalid value for Bundle 'objects': customized event object found"
+      }
+    },
+    "unknown-stix_profile.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    },
+    "unknown-stix_semantic.json": {
+      "allow_custom": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      },
+      "strict": {
+        "accepted": true,
+        "exact_json": true,
+        "raw_members": {},
+        "type": "Bundle"
+      }
+    }
+  },
+  "parser": "stix2",
+  "version": "3.0.1"
+}

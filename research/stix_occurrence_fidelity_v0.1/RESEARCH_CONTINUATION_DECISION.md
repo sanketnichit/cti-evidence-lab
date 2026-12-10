@@ -1,0 +1,7 @@
+# Research continuation decision
+
+Close Batch 08 as a bounded external component reproduction and standards interoperability study. The appropriate artifact is a local, reproducible record of the mappings, positive controls, information losses and validation findings. The strongest result is negative for a new representation. Existing objects and a small declarative crosswalk preserve the tested historical query semantics when occurrence identities and source links are available. The same fixtures are insufficient for claiming real-world reliability, estimating failure prevalence, or justifying a new benchmark paper.
+
+The Bundle schema ambiguity is a distinct compatibility issue. Before elevating it beyond this report, confirm it with current validators and an independently maintained importer using approved public inputs. Reopen interoperability development only if at least two independently maintained consumers disagree on a documented scope or provenance contract, the discrepancy changes a concrete analyst answer, and a simple existing extension or documented mapping fails to resolve it. Treat that rule as a future decision criterion. The current experiment did not exercise third-party consumer behavior.
+
+Reopen full STIXnet reproduction only if the published knowledge base, integrated runner and compatible model configuration are obtainable with appropriate terms. The native IOC results are complete for the component under test. A replacement knowledge base or a reimplemented relation model would constitute a different experiment.

@@ -1,0 +1,418 @@
+{
+  "experiment_base_revision": "e01ac8f568eeed5374bd721a28ebec79b771958d",
+  "offline_validation_packages": {
+    "attrs": "26.1.0",
+    "jsonschema": "4.25.1",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1"
+  },
+  "parser_packages": {
+    "antlr4-python3-runtime": "4.13.2",
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "idna": "3.21",
+    "pytz": "2026.6",
+    "requests": "2.34.2",
+    "simplejson": "4.3.0",
+    "stix2": "3.0.1",
+    "stix2-patterns": "2.1.2",
+    "urllib3": "2.8.0"
+  },
+  "public_files": [
+    {
+      "file": "ATTACK_FLOW_COMPATIBILITY.md",
+      "sha256": "9d44dcd2eaea8df9152b51273a35931b9a8339189d66f6530a50b75876563707"
+    },
+    {
+      "file": "BATCH08_REPORT.md",
+      "sha256": "6dd48150d439f3f691e2001d878369c579efb96780528908b2ec1cdce330b3ff"
+    },
+    {
+      "file": "check_parser.py",
+      "sha256": "cb7f742b7a00e4bad73a857061ea8df19a5a21fbb5948f74658911b98e0e03b6"
+    },
+    {
+      "file": "compare.py",
+      "sha256": "8fc70406ab870e6aea2416ac99fbea1aa51d6e4fdbc7d82574e1382fd2483353"
+    },
+    {
+      "file": "FIXTURES.json",
+      "sha256": "51e41052c5a9a411eadb82d119eac0807d3a2e50092177ca095e0d6884bf113a"
+    },
+    {
+      "file": "FROZEN_SHA256SUMS.txt",
+      "sha256": "309f38589fd468df9f7a335f68dc7f33a9b6a55e51a83a9851f67712372bbca2"
+    },
+    {
+      "file": "INCIDENT_EXTENSION_ANALYSIS.md",
+      "sha256": "a23742d908ca901fc3451f780b2942c362b2976510a1b65357377c03baba442c"
+    },
+    {
+      "file": "IOC_REQUIREMENTS.txt",
+      "sha256": "98ce0cf6dd13c17366a69df2ccf4cbc2f026c720181883e0a4c4d1a03d8381c6"
+    },
+    {
+      "file": "NOVELTY_ASSESSMENT.md",
+      "sha256": "90cfa321dfa00a708dff31aba61cbded879c270672e1692bd6548b2ce7ec69a9"
+    },
+    {
+      "file": "PARSER_RESULTS.json",
+      "sha256": "c81a28e31cc299ce4eda3150bd64b346f90ae2ed363335bb13f79a9661b87107"
+    },
+    {
+      "file": "PROTOCOL.md",
+      "sha256": "9964d5742b2beb453a2e276d442c153a941f83b96247f501b04ab9bb52feb5b2"
+    },
+    {
+      "file": "RESEARCH_CONTINUATION_DECISION.md",
+      "sha256": "7390433fa56cc3764a8fce4db84c1e76d52424416c36f8404b2cbbf513f778d4"
+    },
+    {
+      "file": "RESULTS.json",
+      "sha256": "9e22a26f6dde505392d25c17922ae588113e75df6e535ea154fe4e7ed95d21bd"
+    },
+    {
+      "file": "STIX_REPRESENTATION_COMPARISON.md",
+      "sha256": "3537e07151b95ef12d9f9b9ebc1b338787aa731e1854570d238645ed053883a4"
+    },
+    {
+      "file": "STIXNET_COMPONENT.json",
+      "sha256": "48ae50c39df4793eceeea940c2f9993e10d018c1a365c3ee685829338f6df45a"
+    },
+    {
+      "file": "stixnet_component.py",
+      "sha256": "fbdc5df239d245a4456dd3c28a6a6f7f56d5f5dd9d473092ac46659edfc2421f"
+    },
+    {
+      "file": "STIXNET_TECHNICAL_AUDIT.md",
+      "sha256": "9bc603415bdb57a0b5d24e544e7687b5201e16492f23ac036cb503080cc1474f"
+    },
+    {
+      "file": "test_compare.py",
+      "sha256": "0ef08f5e302ad79fa4bcd8795fd06e62e8daf6522b57a8160f81b8422d74bdc3"
+    }
+  ],
+  "python": "3.13.9",
+  "replay_files": [
+    {
+      "file": "contradictory-attack_flow.json",
+      "sha256": "4a2a90754820820f014be03fccd5066a27b9daaf10d9085bdae86a353c1fddfb"
+    },
+    {
+      "file": "contradictory-attack_flow_profile.json",
+      "sha256": "454acd1bca1af6bb8fcd38e098dc54f39b0c3f9bfa8c4eae50f605ed6dd22ab7"
+    },
+    {
+      "file": "contradictory-incident_event.json",
+      "sha256": "d09255be5d82cbdbd2c433b7f3301b3fa05a1e3cec9a0263709a2f088ba5c0d2"
+    },
+    {
+      "file": "contradictory-incident_event_profile.json",
+      "sha256": "65cd4d8dd63e3582575e1dc7ab7a33833ed5dff0cc4d98d38371fc802d0612ec"
+    },
+    {
+      "file": "contradictory-source.json",
+      "sha256": "1cda6277957f382ce50ddcde317a734ef924f7d3ea84439fe048e54b09982d8a"
+    },
+    {
+      "file": "contradictory-stix_profile.json",
+      "sha256": "d861536231df5ed978cab2ed8f7dff7db2f376e9ca539e2e66f65d769c2c9dff"
+    },
+    {
+      "file": "contradictory-stix_semantic.json",
+      "sha256": "e6438030f96ad907a00ad56772bd56b6fb3b985fe0031e2d7952d578a269fc15"
+    },
+    {
+      "file": "different-actors-victims-attack_flow.json",
+      "sha256": "5367d17dcb311407135e6e1faa897dbcd4d0301460759f51d8c52d7d025beb87"
+    },
+    {
+      "file": "different-actors-victims-attack_flow_profile.json",
+      "sha256": "c448ee58f0e17e2774f59e6e7722b2fef2578d056fcc0aa57960821e73ba7098"
+    },
+    {
+      "file": "different-actors-victims-incident_event.json",
+      "sha256": "fbc4d607f490f3a5301d9b8be496049ff58e77dca81e0887c4a4571ef11b8b8b"
+    },
+    {
+      "file": "different-actors-victims-incident_event_profile.json",
+      "sha256": "0135fbaba0bfe3dc968b768690157010d1f9390f2f000d032eb122fac69060f0"
+    },
+    {
+      "file": "different-actors-victims-source.json",
+      "sha256": "e1860f1345fbe1428dd627c8bee3895e1638b042c4b5395f7409547feb130738"
+    },
+    {
+      "file": "different-actors-victims-stix_profile.json",
+      "sha256": "0b3d528e639b4d4b0eddcdcc76aad6231fc04e360127bc931f91856e83494aac"
+    },
+    {
+      "file": "different-actors-victims-stix_semantic.json",
+      "sha256": "577bb83987f0fd20084d8c71020ca6791acb173be833dcce1dae151054d29db2"
+    },
+    {
+      "file": "different-incidents-attack_flow.json",
+      "sha256": "8ed18601e269297fe498001132bbff3bbc1dd84a117c33114e8dcf56c5715acd"
+    },
+    {
+      "file": "different-incidents-attack_flow_profile.json",
+      "sha256": "5a0097e37b1c118fec30c4924077a0c063681dca3de7d2a139d4e9713171f684"
+    },
+    {
+      "file": "different-incidents-incident_event.json",
+      "sha256": "38e001b9521a2d8b37f6db5f7932e09086e54ccfc0fe298cfc8f636fbf60f50a"
+    },
+    {
+      "file": "different-incidents-incident_event_profile.json",
+      "sha256": "17d39a3ca8bfe7f1d774d0ae5ee0d2c0272da948f8d87bc26509df6c81420a9f"
+    },
+    {
+      "file": "different-incidents-source.json",
+      "sha256": "9d5c69ff51837cacefe3617ea775fd186c0f3a026fed5155a255709e0c900e37"
+    },
+    {
+      "file": "different-incidents-stix_profile.json",
+      "sha256": "71ebc36da026b879ef47c67e7776e4654055c79ebca59b80f1396851d716061e"
+    },
+    {
+      "file": "different-incidents-stix_semantic.json",
+      "sha256": "fc7ff907c5977d21a12f3ad2d4e23d4677071bd8b4f3b55afa8524be569fe2be"
+    },
+    {
+      "file": "overlap-attack_flow.json",
+      "sha256": "2fde429969885d5e3145e9d45d905e3478903c056b0629495b2b7aa0dcee902b"
+    },
+    {
+      "file": "overlap-attack_flow_profile.json",
+      "sha256": "2501e49605cab6b9a07c7ee0980a3c1c430f3fc5403a60a61f31a5803af3cb97"
+    },
+    {
+      "file": "overlap-incident_event.json",
+      "sha256": "1879697d96025c50ac68d2f65d9493fa5a6ff3fdde14160f444bd26c0309f181"
+    },
+    {
+      "file": "overlap-incident_event_profile.json",
+      "sha256": "a211de80a3d035b4d9df633ca8cbb4aca538d14f082f3a6a22b503b077a949a6"
+    },
+    {
+      "file": "overlap-source.json",
+      "sha256": "8effcf1835c50455f8752f6625307f7fded25f9d38926a445345bddd2e9fb194"
+    },
+    {
+      "file": "overlap-stix_profile.json",
+      "sha256": "9f5f52e00833dd99ff181ea4ad4faabc350892d87cb0a6174a7cefba3b661f00"
+    },
+    {
+      "file": "overlap-stix_semantic.json",
+      "sha256": "af2ee3f8348db13352b4127b25d316e18c29e157bdb693a5f84fe6685eb6a96e"
+    },
+    {
+      "file": "repeat-attack_flow.json",
+      "sha256": "452dcb5a7a6498a76d8dd884b9e9e0fc088fbb679cf89ad2f1b4a218272edd19"
+    },
+    {
+      "file": "repeat-attack_flow_profile.json",
+      "sha256": "9631115881167cd8592ca1403a6e3bc93e663ba8d3589dc0dfae0f618b353e2a"
+    },
+    {
+      "file": "repeat-incident_event.json",
+      "sha256": "c0ff2fda87a7feef6d12d7aac94d7420ab7c56045c6dd6d0577f25aa1c4c0a74"
+    },
+    {
+      "file": "repeat-incident_event_profile.json",
+      "sha256": "199a22210a1c439180d393adb9a8550898d1f3d116854cbe72b97accae00c135"
+    },
+    {
+      "file": "repeat-source.json",
+      "sha256": "a9e0f7c40b82d4e53a0c405ec58c51730cf299c9fa7ddb833659609acace6186"
+    },
+    {
+      "file": "repeat-stix_profile.json",
+      "sha256": "1b275a85875365380c7dfcfa8ee92e3f9f8069ebcd7a7d3a43306da75531ea75"
+    },
+    {
+      "file": "repeat-stix_semantic.json",
+      "sha256": "da3e01a9db47ac37116752fdfef8570a3cc54c84e8bd108507fed77a2f9029f6"
+    },
+    {
+      "file": "split-middle-attack_flow.json",
+      "sha256": "9f5b7ec0ffb34a58d2aaf24c3faebc839254eed0cd517a23f4c5c3a214d1ab7a"
+    },
+    {
+      "file": "split-middle-attack_flow_profile.json",
+      "sha256": "695c9370f1c439b1971a0add821528611c297378245089e91dee6783b5c14f3e"
+    },
+    {
+      "file": "split-middle-incident_event.json",
+      "sha256": "a14d7f1687c504bfbfc76cf44178002edd29fe0e0d2415a7d7df782e7ea133a0"
+    },
+    {
+      "file": "split-middle-incident_event_profile.json",
+      "sha256": "44cbfc4a4237825c112e7ff53efd6d82e4a718ccc137da47f7a7b33b9dd028d0"
+    },
+    {
+      "file": "split-middle-source.json",
+      "sha256": "95ae0b4267915917518cd516896a9672af06cf27b647c2d776523dfaa6f103ca"
+    },
+    {
+      "file": "split-middle-stix_profile.json",
+      "sha256": "28f40789776499496a010f8cbb8e40c6c47b4d4fef909c233892d2056a401ef7"
+    },
+    {
+      "file": "split-middle-stix_semantic.json",
+      "sha256": "df8cd774f8e7492ffd5afdc9941bebd6fe078fe5c6419899ed49b5f635fe0e9e"
+    },
+    {
+      "file": "unknown-attack_flow.json",
+      "sha256": "261eae03f9c4ca372ec6bd6ec7d041389228653d6f5bf8fb93e956d3d65af700"
+    },
+    {
+      "file": "unknown-attack_flow_profile.json",
+      "sha256": "e84fee2badd5d22d664e5e93e61ae81c7cad814860365d86fe6cff42cca12d20"
+    },
+    {
+      "file": "unknown-incident_event.json",
+      "sha256": "d97fad2761c5c06d1d8553673f38401173cb39277309cea31f39539ec0ac31b7"
+    },
+    {
+      "file": "unknown-incident_event_profile.json",
+      "sha256": "fe5abea8cba0871703f3cea0d2cc259d013a245eb4cef64bb870997f888b29c0"
+    },
+    {
+      "file": "unknown-source.json",
+      "sha256": "5a1f4eb707463071206fc2847a632715e94b5771822ba3bb5694e9e6fdd56961"
+    },
+    {
+      "file": "unknown-stix_profile.json",
+      "sha256": "b98f9182c030e64e1bc84376d2d83a9a2f0271d0357cd11725b44605d9203023"
+    },
+    {
+      "file": "unknown-stix_semantic.json",
+      "sha256": "5ab1cff806f33a765f4139f15acc9eb8b3bfa3ff85e15e7c0bca4b7692b17a91"
+    }
+  ],
+  "stix_schema_archive": {
+    "filename": "stix.tar.gz",
+    "sha256": "84986d65312b28427fbacdd38854dda91ec1f5a729e728dd7fee38e2be8533ac",
+    "url": "https://codeload.github.com/oasis-open/cti-stix2-json-schemas/tar.gz/9af1db41b7b86c06324f899649ae83480134f66e",
+    "verified_schema_git_blobs": 57
+  },
+  "upstream": {
+    "flow": {
+      "repo": "center-for-threat-informed-defense/attack-flow",
+      "rev": "5f904bb759786d57268e0517a360add8a8c50243"
+    },
+    "incident": {
+      "repo": "oasis-open/cti-stix-common-objects",
+      "rev": "248eaa31b9ffdf114fde8039518facdc384636ef"
+    },
+    "stix": {
+      "repo": "oasis-open/cti-stix2-json-schemas",
+      "rev": "9af1db41b7b86c06324f899649ae83480134f66e"
+    },
+    "stixnet": {
+      "repo": "Mhackiori/STIXnet",
+      "rev": "6722cc7123b6f822538b0c80edc8da6666c34e32"
+    }
+  },
+  "upstream_files": [
+    {
+      "filename": "attack-flow.json",
+      "sha256": "fff896f5e1bdc39d9b387c0d3571307037cf9be1059de9cd94d066d1da2997cc",
+      "upstream_git_blob_sha1": "b6c7897e72be614e63350701a8621dc91ce40c67",
+      "upstream_path": "stix/attack-flow-schema-2.0.0.json",
+      "url": "https://raw.githubusercontent.com/center-for-threat-informed-defense/attack-flow/5f904bb759786d57268e0517a360add8a8c50243/stix/attack-flow-schema-2.0.0.json"
+    },
+    {
+      "filename": "extension-definition--4ca6de00-5b0d-45ef-a1dc-ea7279ea910e.json",
+      "sha256": "1ad9759631f2b5c41ef070b01a156698cf01b996af8f3c7121e537543b8e95f0",
+      "upstream_git_blob_sha1": "5717bd4603cc9d09ecf8ee43c016426899ffd1a1",
+      "upstream_path": "extension-definition-specifications/incident-ef7/event/extension-definition--4ca6de00-5b0d-45ef-a1dc-ea7279ea910e.json",
+      "url": "https://raw.githubusercontent.com/oasis-open/cti-stix-common-objects/248eaa31b9ffdf114fde8039518facdc384636ef/extension-definition-specifications/incident-ef7/event/extension-definition--4ca6de00-5b0d-45ef-a1dc-ea7279ea910e.json"
+    },
+    {
+      "filename": "extension-definition--ef765651-680c-498d-9894-99799f2fa126.json",
+      "sha256": "b6ead4cb1bba397a7da5c9d1e62c6bd0321b88ebdcc9675c971bdf4361f9d42a",
+      "upstream_git_blob_sha1": "a72f36bab0eb08d255aa7a8dfe2a622ae0bda4b5",
+      "upstream_path": "extension-definition-specifications/incident-ef7/extension-definition--ef765651-680c-498d-9894-99799f2fa126.json",
+      "url": "https://raw.githubusercontent.com/oasis-open/cti-stix-common-objects/248eaa31b9ffdf114fde8039518facdc384636ef/extension-definition-specifications/incident-ef7/extension-definition--ef765651-680c-498d-9894-99799f2fa126.json"
+    },
+    {
+      "filename": "example_2.1.json",
+      "sha256": "b22b666ef67c3e16dc0c1feb01736b738c3fbb6e66b901fafb8277c92b83cacb",
+      "upstream_git_blob_sha1": "7671828e23cd476924187c778375e07fd7363673",
+      "upstream_path": "extension-definition-specifications/incident-ef7/examples/example_2.1.json",
+      "url": "https://raw.githubusercontent.com/oasis-open/cti-stix-common-objects/248eaa31b9ffdf114fde8039518facdc384636ef/extension-definition-specifications/incident-ef7/examples/example_2.1.json"
+    },
+    {
+      "filename": "example_2.2.json",
+      "sha256": "d89434c475182dbdfd28f82438bbf9c7cdd0c08126f97fe17909dee21d29ab58",
+      "upstream_git_blob_sha1": "61aa31afb9e90e0eefed8e39ebdacc8a688a010c",
+      "upstream_path": "extension-definition-specifications/incident-ef7/examples/example_2.2.json",
+      "url": "https://raw.githubusercontent.com/oasis-open/cti-stix-common-objects/248eaa31b9ffdf114fde8039518facdc384636ef/extension-definition-specifications/incident-ef7/examples/example_2.2.json"
+    },
+    {
+      "filename": "__init__.py",
+      "sha256": "3bce1a937c2a12615b97660d794b419fd5fc0e9c4122fe4e32a1dfeac9c69a21",
+      "upstream_git_blob_sha1": "0c6194bd53e113840dd8669ed31027ceda6a6a1d",
+      "upstream_path": "Entity-Extraction/IOC-Finder/ioc_finder/__init__.py",
+      "url": "https://raw.githubusercontent.com/Mhackiori/STIXnet/6722cc7123b6f822538b0c80edc8da6666c34e32/Entity-Extraction/IOC-Finder/ioc_finder/__init__.py"
+    },
+    {
+      "filename": "data.py",
+      "sha256": "78e55373bfc77581c2450a87a805b4632983fa107b811704462c623e41b40bae",
+      "upstream_git_blob_sha1": "f7e266da33bd60c2823f476804da78c8400b19e4",
+      "upstream_path": "Entity-Extraction/IOC-Finder/ioc_finder/data.py",
+      "url": "https://raw.githubusercontent.com/Mhackiori/STIXnet/6722cc7123b6f822538b0c80edc8da6666c34e32/Entity-Extraction/IOC-Finder/ioc_finder/data.py"
+    },
+    {
+      "filename": "ioc_finder.py",
+      "sha256": "c3bedc221b0942224dc3830b20d69153576a5f7f935b1cbc58e02ae54abbc3cf",
+      "upstream_git_blob_sha1": "5c3821b02d94cf6b5b638bab26c145cbf0b34780",
+      "upstream_path": "Entity-Extraction/IOC-Finder/ioc_finder/ioc_finder.py",
+      "url": "https://raw.githubusercontent.com/Mhackiori/STIXnet/6722cc7123b6f822538b0c80edc8da6666c34e32/Entity-Extraction/IOC-Finder/ioc_finder/ioc_finder.py"
+    },
+    {
+      "filename": "ioc_grammars.py",
+      "sha256": "1a7785261713e75802d683020b67c91854f427eee5518534ba9b977b67569ff1",
+      "upstream_git_blob_sha1": "4233032fd7eb1cd71d477109fa6c3ae3349e7a83",
+      "upstream_path": "Entity-Extraction/IOC-Finder/ioc_finder/ioc_grammars.py",
+      "url": "https://raw.githubusercontent.com/Mhackiori/STIXnet/6722cc7123b6f822538b0c80edc8da6666c34e32/Entity-Extraction/IOC-Finder/ioc_finder/ioc_grammars.py"
+    },
+    {
+      "filename": "relationsConversion.py",
+      "sha256": "6635f7ff0a03a14eacab9d1fd03ec56b36c3e900f72f36310762fc538d2fef2b",
+      "upstream_git_blob_sha1": "0f313f88d7b8a85c282263cc028eb8a8b1dcd84b",
+      "upstream_path": "Relation-Extraction/relationsConversion.py",
+      "url": "https://raw.githubusercontent.com/Mhackiori/STIXnet/6722cc7123b6f822538b0c80edc8da6666c34e32/Relation-Extraction/relationsConversion.py"
+    },
+    {
+      "filename": "README.md",
+      "sha256": "90b0dc873a60f5a1f53cbe42fa35fe3bf63c33aa2432f1543f01975b00b62c7a",
+      "upstream_git_blob_sha1": "15ea10e1e9d1b2e985d127f90275e7d7e02b5797",
+      "upstream_path": "README.md",
+      "url": "https://raw.githubusercontent.com/Mhackiori/STIXnet/6722cc7123b6f822538b0c80edc8da6666c34e32/README.md"
+    },
+    {
+      "filename": "requirements.txt",
+      "sha256": "2d27c0bb5808c5239a2d7eaaeb898d6b2c764845cba5c25ff5746a4fe948efc1",
+      "upstream_git_blob_sha1": "c18595195943c2577161f2ad1d7fc2d2c1a80e1a",
+      "upstream_path": "requirements.txt",
+      "url": "https://raw.githubusercontent.com/Mhackiori/STIXnet/6722cc7123b6f822538b0c80edc8da6666c34e32/requirements.txt"
+    },
+    {
+      "filename": "Entity-Extraction__rcATT__training.ipynb",
+      "sha256": "a084a080e56a2e8f19dba83e36e0848b681a951f2d26b4b2c86d0ea7eef4a613",
+      "upstream_git_blob_sha1": "04f407ab7420adbc5f8f283f59b4d3faa8296a7d",
+      "upstream_path": "Entity-Extraction/rcATT/training.ipynb",
+      "url": "https://raw.githubusercontent.com/Mhackiori/STIXnet/6722cc7123b6f822538b0c80edc8da6666c34e32/Entity-Extraction/rcATT/training.ipynb"
+    }
+  ],
+  "verification": {
+    "byte_identical_source_and_export_files": 49,
+    "legacy_evidence_hashes": 90,
+    "native_ioc_replays": 9,
+    "oracle_cases": 7
+  }
+}

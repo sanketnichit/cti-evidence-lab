@@ -1,16 +1,18 @@
 # CTI Evidence Lab
 
-Can two ordering links in an incident report establish a three-step attack sequence? CTI Evidence Lab checks whether both links refer to the same intermediate action. The offline investigator shows the actions, passages and interpretations behind its answers.
+CTI Evidence Lab studies when a cyber threat intelligence report supports an attack sequence. To support a three-step sequence, both ordering links must identify the same middle action in a compatible reading of the report. The project includes controlled experiments, recorded report interpretations and an offline investigator that shows the passages behind each answer.
 
 [Preprint v0.2 · Interpretation coherence](https://doi.org/10.5281/zenodo.24886125) · [Preprint v0.1 · Technique projection](https://doi.org/10.5281/zenodo.24533052) · [Research results](research/README.md)
 
 ## Findings
 
-- **Occurrence identity matters.** Projecting actions to ATT&CK technique labels can remove genuine links and create paths that join different occurrences. The controlled study gives counterexamples and checks when a query survives projection. [Query-fidelity study](research/QUERY_FIDELITY_STUDY_v0.1.md)
-- **Pooling can create unsupported sequences.** Controlled examples and subsets of recorded readings exhibit the effect. The three full recorded groups produced zero pooled-only witnesses across 3,508 queries. That is a bounded negative finding. [Interpretation results](research/PROFILE_COHERENCE_REPORT_v0.2.md) · [Consolidation](research/reconstruction_consolidation_v0.1/CONSOLIDATION_REPORT.md)
-- **Original SAGE exports preserved the synthetic attempts tested.** The native DOT order distinguished paths that became ambiguous when reduced to unordered edges. An ordinary attempt index resolved the tested task. [External SAGE audit and replay](research/sage_observed_attempt_fidelity_v0.1/REPORT.md)
+- **Technique labels can hide distinct actions.** The controlled experiments show how merging action occurrences can create or remove sequence witnesses. [Query-fidelity study](research/QUERY_FIDELITY_STUDY_v0.1.md)
+- **The pooling result depends on the readings included.** Controlled examples and selected subsets exhibit unsupported combinations. The three full recorded groups yielded zero pooled-only witnesses across 3,508 queries. [Interpretation results](research/PROFILE_COHERENCE_REPORT_v0.2.md) · [Consolidation](research/reconstruction_consolidation_v0.1/CONSOLIDATION_REPORT.md)
+- **Existing methods handled the tested tasks.** Standard constraint solving and graph operations handled the bounded reconstruction problem. An attempt index verified the SAGE synthetic traces. Existing STIX objects preserved the seven occurrence-query answers when the mapping carried explicit identities and evidence links. [Research results and baselines](research/README.md)
 
-The evidence includes constructed graphs, recorded report interpretations and a synthetic external replay. These studies do not estimate error rates on real incidents. The separate Unit 42 comparison reports two reviewer returns. [Evidence scope and limitations](research/README.md#limits-of-the-evidence)
+These findings describe the tested inputs and assumptions. Incident-wide error rates and analyst performance remain unmeasured. The separate Unit 42 comparison reports two reviewer returns. The two publications are Zenodo preprints. [Evidence scope and limitations](research/README.md#limits-of-the-evidence)
+
+[Technical summary](docs/TECHNICAL_SUMMARY.md) · [Presentation and viva guide](docs/PRESENTATION_AND_VIVA.md) · [Final verification](FINAL_CLOSEOUT_REPORT.md)
 
 ## Try the investigator
 
@@ -28,7 +30,7 @@ Open `outputs/investigation/index.html`. Choose **NetSupport intrusion**, then *
 python scripts/reproduce_study.py
 ```
 
-Run this from a clean Git checkout. The command regenerates the study results and writes a reproduction ZIP with hashes. The [reproduction guide](docs/REPRODUCIBILITY.md) distinguishes local source verification, the published artifacts and the open replay. [GitHub Actions](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml)
+Run this from a clean Git checkout. It regenerates the preprint study results and writes a reproduction ZIP with hashes. The research index links the separate external replays. [Reproduction guide](docs/REPRODUCIBILITY.md) · [GitHub Actions](https://github.com/sanketnichit/cti-evidence-lab/actions/workflows/projection-tests.yml)
 
 ## Citation and license
 

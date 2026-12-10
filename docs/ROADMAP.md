@@ -2,7 +2,7 @@
 
 **Updated: 18 November 2026.**
 
-The current study combines controlled representation analysis with exploratory source evidence. The [study status](PROJECT_STATE.md) separates available results from unestablished claims.
+This is the November 2026 planning record. See the [final closeout](../FINAL_CLOSEOUT_REPORT.md) and [research index](../research/README.md) for the disposition of the work.
 
 ## Source-backed query evaluation
 

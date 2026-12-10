@@ -1,5 +1,7 @@
 # Study status
 
+The recovery program is closed. Standard methods sufficed for the tested reconstruction and trace tasks. The final STIX comparison supports an explicit mapping for the tested evidence. The [research index](../research/README.md) and [final closeout](../FINAL_CLOSEOUT_REPORT.md) cover the later batches.
+
 The v0.1 methods preprint covers what technique graphs lose when they merge incident actions. The v0.2 preprint studies what can go wrong when facts from several readings of one report are combined. [v0.1 preprint](https://doi.org/10.5281/zenodo.24533052) · [v0.2 preprint](https://doi.org/10.5281/zenodo.24886125)
 
 ## Results
@@ -17,6 +19,6 @@ The ChronoCTI v3 deposit has 18 graphs with 308 vertices and 156 unique NEXT edg
 
 The investigator includes four DFIR reports and two CISA advisories. Five have query results. Separate AnnoCTR and Microsoft studies record what evidence the selected reports supplied, including cases where a sequence could not be assessed. The study uses Enterprise ATT&CK v12.1 for its parent-technique comparisons. [Study and case index](../research/README.md)
 
-Two separately completed Unit 42 reviews agreed on coverage for two of three eligible posts. On the aligned evidence of the one post both found assessable, they shared three action sequences and zero fully mapped witnesses. Independent review of the primary incident groups and analyst performance testing remain pending. How often the representation failures occur across incident reports remains open. [Unit 42 review results](../research/PROFILE_COHERENCE_REPORT_v0.2.md#separately-completed-unit-42-source-reviews) · [Analyst pilot](../research/ANALYST_PILOT_v0.1.md)
+Two separately completed Unit 42 reviews agreed on coverage for two of three eligible posts. On the aligned evidence of the one post both found assessable, they shared three action sequences and zero fully mapped witnesses. Independent review of the primary incident groups and analyst performance tests were not completed. How often the representation failures occur across incident reports remains open. [Unit 42 review results](../research/PROFILE_COHERENCE_REPORT_v0.2.md#separately-completed-unit-42-source-reviews) · [Analyst pilot design](../research/ANALYST_PILOT_v0.1.md)
 
 The reproduction command reruns the analyses and verifies the packaged files. Earlier audits, draft protocols and schema versions document the development history. [Reproduction guide](REPRODUCIBILITY.md)
