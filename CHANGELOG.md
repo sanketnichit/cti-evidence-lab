@@ -8,4 +8,4 @@
 - Removed crosswalk writeback in CI. Pinned actions and verification dependencies. Required both formal suites to execute without skips.
 - Added a draft research correction and a separately generated manuscript candidate. Preserved both preprints, the submitted manuscript and frozen research packages.
 
-CTI Evidence Lab is in maintenance-only status. This is a software release. The manuscript correction remains a separate candidate for author review.
+CTI Evidence Lab is in maintenance-only status. This is a software release. The manuscript correction was published separately as [v0.2.1](https://doi.org/10.5281/zenodo.25050409) on 10 December 2026.

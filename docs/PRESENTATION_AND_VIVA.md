@@ -29,9 +29,9 @@
 
 **What would count as stronger evidence?** Independent source review of the primary cases, enough reports to characterize selection and coverage, and an analyst study with a defined task and outcome. The frozen human study was suspended before enrollment.
 
-**How should the Unit 42 returns be described?** The author reports separate completion, Claude assistance and consent. The records do not establish independent human reasoning, the exact assistance or individual declarations. Results describe the returned assessments. Shared tools could correlate errors.
+**How should the Unit 42 returns be described?** My understanding is that both reviewers completed their assessments separately, used Claude and consented to the use of their results. The records do not establish independent human reasoning, the exact assistance or individual declarations. Results describe the returned assessments. Shared tools could correlate errors.
 
-**What changed in the maintenance candidate?** CSV checks now enforce exact register layout and annotator scope. The installed CLI reports exact counts with bounded diagnostics. Directed and symmetric projection keys are separated. The old checksummed packages remain replayable within their original input contracts. [Compatibility and migration](../COMPATIBILITY_AND_MIGRATION.md)
+**What changed in software release v0.1.1?** CSV checks now enforce exact register layout and annotator scope. The installed CLI reports exact counts with bounded diagnostics. Directed and symmetric projection keys are separated. The old checksummed packages remain replayable within their original input contracts. [Compatibility and migration](../COMPATIBILITY_AND_MIGRATION.md)
 
 **What did you personally do?** State the work you actually performed, how you verified it and where reviewers or tools assisted. Attribute pre-existing methods and external artifacts. [Author contribution declaration template](CONTRIBUTION_DECLARATION_TEMPLATE.md)
 
