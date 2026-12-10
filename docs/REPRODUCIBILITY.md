@@ -209,3 +209,9 @@ The command checks the study archive against Git and copies the draft PDF from t
 ## Explicit mapping bounds
 
 The [bounded-mapping example](../research/experiments/bounded_mapping_v0.1/README.md) demonstrates `--mapping-constraints` and version 2 answer verification. Full reproduction adds `bounded_mapping_checks.json` and `bounded_mapping_assumption_example.json`. Bounds are explicit sensitivity assumptions, not newly accepted annotations. Existing unrestricted outputs remain unchanged.
+
+## Corrected interpretation coherence preprint v0.2.1
+
+The 10 December 2026 corrected deposit provides the manuscript, editable LaTeX source, reproduction archive and SHA-256 manifest. It clarifies the recorded pooling result and reviewer provenance without changing the original numerical findings. Use the corrected version DOI when citing the revised manuscript. [Corrected record](https://doi.org/10.5281/zenodo.25050409) · [Correction notice](../RESEARCH_CORRECTION_NOTICE.md) · [Original v0.2](https://doi.org/10.5281/zenodo.24886125)
+
+The software maintenance release is [v0.1.1](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/v0.1.1), targeting `7afaf862f3c6bea357039ad38064ba1da15fa462`. It is separate from the preprint version.

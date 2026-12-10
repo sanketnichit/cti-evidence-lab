@@ -2,7 +2,7 @@
 
 The recovery program is closed. Standard methods sufficed for the tested reconstruction and trace tasks. The final STIX comparison supports an explicit mapping for the tested evidence. The [research index](../research/README.md) and [final closeout](../FINAL_CLOSEOUT_REPORT.md) cover the later batches.
 
-The v0.1 methods preprint covers what technique graphs lose when they merge incident actions. The v0.2 preprint studies what can go wrong when facts from several readings of one report are combined. [v0.1 preprint](https://doi.org/10.5281/zenodo.24533052) · [v0.2 preprint](https://doi.org/10.5281/zenodo.24886125)
+The v0.1 methods preprint covers what technique graphs lose when they merge incident actions. The v0.2 preprint studies what can go wrong when facts from several readings of one report are combined. [v0.1 preprint](https://doi.org/10.5281/zenodo.24533052) · [Corrected v0.2.1 preprint](https://doi.org/10.5281/zenodo.25050409) · [Original v0.2](https://doi.org/10.5281/zenodo.24886125)
 
 ## Results
 

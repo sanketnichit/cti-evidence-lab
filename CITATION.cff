@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the v0.2 interpretation study using preferred-citation. CITATION.bib also lists the v0.1 methods preprint. The top-level metadata identifies the software."
+message: "Cite the corrected v0.2.1 interpretation study using preferred-citation. CITATION.bib also lists the v0.1 methods preprint. The top-level metadata identifies the software."
 title: "CTI Evidence Lab"
 authors:
   - family-names: Nichit
@@ -16,9 +16,9 @@ preferred-citation:
       given-names: Sanket
       orcid: "https://orcid.org/0009-0000-6993-7561"
   year: 2026
-  date-released: 2026-12-06
-  version: "0.2"
-  doi: "10.5281/zenodo.24886125"
-  url: "https://zenodo.org/records/24886125"
+  date-released: 2026-12-10
+  version: "0.2.1"
+  doi: "10.5281/zenodo.25050409"
+  url: "https://zenodo.org/records/25050409"
   publisher:
     name: Zenodo

@@ -1,12 +1,12 @@
-# Draft correction to the CTI Evidence Lab v0.2 preprint
+# Correction to the CTI Evidence Lab v0.2 preprint
 
-This notice accompanies a candidate revision for author review. The original Zenodo deposit and submitted journal manuscript remain part of the historical record. [Original preprint](https://doi.org/10.5281/zenodo.24886125)
+The corrected preprint v0.2.1 was published on 10 December 2026. [Corrected preprint](https://doi.org/10.5281/zenodo.25050409) The original Zenodo deposit and submitted journal manuscript remain part of the historical record. [Original preprint](https://doi.org/10.5281/zenodo.24886125)
 
 ## Unit 42 assessment provenance
 
 The author reports that two reviewers returned the same assessment instrument separately, used Claude during their assessments, and consented to use of the results. The available records establish the instrument and the reported aggregate analysis. They do not independently establish how each reviewer used Claude, what each reviewer checked or changed, the conditions of separate completion, or the scope of each reviewer's consent. Individual declarations were not available for verification. Separate completion therefore supplies two descriptive returns. Independence of human reasoning remains unestablished. Shared model or prompt conventions could induce correlated action, mapping, or ordering errors.
 
-The corrected candidate replaces the preprint's unspecified assistance statement with this qualified disclosure. It preserves the original coverage and alignment counts. To strengthen the provenance record, the author should obtain one private declaration per reviewer confirming the scope of consent, whether they saw the other return or a project reading, which tasks Claude assisted, what they independently checked against the cited source, and whether any generated assessment remained unverified. Reviewer identity and private returns stay outside the publication package.
+The corrected version replaces the preprint's unspecified assistance statement with this qualified disclosure. It preserves the original coverage and alignment counts. To strengthen the provenance record, the author should obtain one private declaration per reviewer confirming the scope of consent, whether they saw the other return or a project reading, which tasks Claude assisted, what they independently checked against the cited source, and whether any generated assessment remained unverified. Reviewer identity and private returns stay outside the publication package.
 
 ## Interpretation of the pooling result
 

@@ -1,10 +1,10 @@
 # CTI Evidence Lab
 
-**Status: Maintenance only.** Software version 0.1.1 records the corrective changes, verification, and research limitations. [Final maintenance report](FINAL_MAINTENANCE_REPORT.md) · [Software changelog](CHANGELOG.md)
+**Status: Maintenance only.** Software version 0.1.1 records the corrective changes, verification, and research limitations. [Final maintenance report](FINAL_MAINTENANCE_REPORT.md) · [Software changelog](CHANGELOG.md) · [Software release v0.1.1](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/v0.1.1)
 
 CTI Evidence Lab studies when a cyber threat intelligence report supports an attack sequence. To support a three-step sequence, both ordering links must identify the same middle action in a compatible reading of the report. The project includes controlled experiments, recorded report interpretations and an offline investigator that shows the passages behind each answer.
 
-[Preprint v0.2 · Interpretation coherence](https://doi.org/10.5281/zenodo.24886125) · [Preprint v0.1 · Technique projection](https://doi.org/10.5281/zenodo.24533052) · [Research results](research/README.md)
+[Corrected preprint v0.2.1 · Interpretation coherence](https://doi.org/10.5281/zenodo.25050409) · [Preprint v0.1 · Technique projection](https://doi.org/10.5281/zenodo.24533052) · [Research results](research/README.md)
 
 ## Findings
 
@@ -36,7 +36,8 @@ Run this from a clean Git checkout. It regenerates the preprint study results an
 
 ## Citation and license
 
-- **v0.2.** Nichit, S. (2026). *When pooled incident interpretations create unsupported sequence witnesses*. Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24886125) · [GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.2) · [Published source revision](https://github.com/sanketnichit/cti-evidence-lab/tree/3843ed909c90d3e6193c446ac9b3803f8172f63a)
+- **v0.2.1 (corrected, 10 December 2026).** Nichit, S. (2026). *When pooled incident interpretations create unsupported sequence witnesses*. Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.25050409) · [Correction notice](RESEARCH_CORRECTION_NOTICE.md)
+- **v0.2 (historical).** Nichit, S. (2026). *When pooled incident interpretations create unsupported sequence witnesses*. Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24886125) · [GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.2) · [Published source revision](https://github.com/sanketnichit/cti-evidence-lab/tree/3843ed909c90d3e6193c446ac9b3803f8172f63a)
 - **v0.1.** Nichit, S. (2026). *When technique graphs lose incident sequence evidence*. Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24533052) · [GitHub release](https://github.com/sanketnichit/cti-evidence-lab/releases/tag/preprint-v0.1)
 
 Use the version DOI when citing a specific paper. The repository specifies CC BY 4.0 for the v0.2 manuscript and LaTeX source. Original project software is MIT. Adapted AnnoCTR material retains CC BY-SA 4.0 terms. [All versions](https://doi.org/10.5281/zenodo.24533051) · [CITATION.cff](CITATION.cff) · [CITATION.bib](CITATION.bib) · [License and attribution](docs/REPRODUCIBILITY.md#interpretation-coherence-preprint-v02)
