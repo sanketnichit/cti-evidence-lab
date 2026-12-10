@@ -3,9 +3,13 @@
 Empty mapping sets mean unknown labels, not confirmed absence of a technique.
 All conclusions are relative to retained occurrences and explicit BEFORE edges.
 """
+import json
 from collections import Counter, defaultdict
+from itertools import islice
 
 from src.occurrence_queries import validate
+
+DIAGNOSTIC_BYTES_PER_GROUP = 64 * 1024
 
 
 def _count_paths(edges, candidates):
@@ -17,7 +21,38 @@ def _count_paths(edges, candidates):
     return sum(count * outgoing[node] for node, count in incoming.items())
 
 
-def investigate(mappings, relations, query, *, mapping_domains=None, summary_only=False):
+def _paths(edges, candidates):
+    first, middle, last = candidates
+    successors = defaultdict(list)
+    for u, v in edges:
+        if u in middle and v in last:
+            successors[u].append(v)
+    for u, v in edges:
+        if u in first and v in middle:
+            for w in successors.get(v, ()):
+                yield u, v, w
+
+
+def _difference_paths(edges, wider, narrower):
+    # Partition by the first position outside the narrower domain.
+    for i in range(3):
+        yield from _paths(edges, narrower[:i] + [wider[i] - narrower[i]] + wider[i + 1:])
+
+
+def _join_sample(left, right):
+    groups = defaultdict(list)
+    for edge in right:
+        groups[edge[0]].append(edge)
+    for a in left:
+        # Keep canonical right-edge ordering and skip the compatible block.
+        for middle, edges in groups.items():
+            if a[1] != middle:
+                for b in edges:
+                    yield a, b
+
+
+def investigate(mappings, relations, query, *, mapping_domains=None, summary_only=False,
+                diagnostic_limit=None):
     """Return inspectable evidence, or exact counts without listing its members."""
     if not isinstance(query, (list, tuple)) or len(query) != 3 or any(not isinstance(t, str) or not t.strip() for t in query):
         raise ValueError("A query requires three nonempty technique identifiers")
@@ -48,7 +83,9 @@ def investigate(mappings, relations, query, *, mapping_domains=None, summary_onl
         {node for node, labels in mappings.items() if not labels or technique in labels}
         for technique in query
     ]
-    if summary_only:
+    if diagnostic_limit is not None and (type(diagnostic_limit) is not int or diagnostic_limit < 0):
+        raise ValueError("Diagnostic limit must be a nonnegative integer")
+    if summary_only or diagnostic_limit is not None:
         mapped = {node for node, labels in mappings.items() if labels}
         known = [nodes & mapped for nodes in possible_nodes]
         feasible = [{node for node in nodes if node not in domains or technique in domains[node]}
@@ -60,8 +97,12 @@ def investigate(mappings, relations, query, *, mapping_domains=None, summary_onl
         left = sum(u in first and v in middle for u, v in edges)
         right = sum(u in middle and v in last for u, v in edges)
         # Every compatible pair of known edge images yields one known witness.
-        return _answer_record(query, witnesses, possible - witnesses, left, right,
-                              left * right - witnesses, domains, excluded, summary_only=True)
+        counts = _answer_record(query, witnesses, possible - witnesses, left, right,
+                                left * right - witnesses, domains, excluded, summary_only=True)
+        if summary_only:
+            return counts
+        return _bounded_answer(counts, by_edge, query, possible_nodes, feasible,
+                               known, mappings, domains, diagnostic_limit)
 
     ordered_edges = sorted(edges)
     successors = defaultdict(list)
@@ -102,6 +143,73 @@ def investigate(mappings, relations, query, *, mapping_domains=None, summary_onl
                           "left_relation_ids": sorted(by_edge[a]), "right_relation_ids": sorted(by_edge[b]),
                           "reasons": reasons})
     return _answer_record(query, witnesses, unresolved, len(left), len(right), joins, domains, excluded)
+
+
+def _bounded_answer(counts, by_edge, query, possible, feasible, known, mappings, domains, limit):
+    edges = sorted(by_edge)
+    diagnostics = {}
+
+    def attach(target, count_field, field, records, label):
+        total = target[count_field]
+        emitted = []
+        remaining = DIAGNOSTIC_BYTES_PER_GROUP
+        if total:
+            for record in islice(records, limit):
+                size = len(json.dumps(record, separators=(",", ":")))
+                if size > remaining:
+                    break
+                emitted.append(record)
+                remaining -= size
+        target[field] = emitted
+        diagnostics[label] = {"total": total, "emitted": len(emitted), "truncated": len(emitted) < total}
+
+    def path_record(path, kind):
+        u, v, w = path
+        item = {"occurrence_ids": list(path), "relation_ids": sorted(by_edge[u, v] + by_edge[v, w])}
+        if kind == "unresolved":
+            item["required_mappings"] = [
+                {"occurrence_id": n, "required_technique": t}
+                for n, t in zip(path, query) if not mappings[n]
+            ]
+        elif kind == "excluded":
+            item["excluded_requirements"] = [
+                {"occurrence_id": n, "required_technique": t, "allowed_techniques": sorted(domains[n])}
+                for n, t in zip(path, query) if n in domains and t not in domains[n]
+            ]
+        return item
+
+    def join_record(a, b):
+        reasons = ["MIDDLE_OCCURRENCE_MISMATCH"]
+        if a == b:
+            reasons.append("REUSED_EDGE_IMAGE")
+        if len(set(a + b)) < 3:
+            reasons.append("FEWER_THAN_THREE_OCCURRENCES")
+        return {"left_occurrences": list(a), "right_occurrences": list(b),
+                "left_relation_ids": sorted(by_edge[a]), "right_relation_ids": sorted(by_edge[b]),
+                "reasons": reasons}
+
+    attach(counts, "known_witness_count", "known_witnesses",
+           (path_record(p, "known") for p in _paths(edges, known)), "known_witnesses")
+    attach(counts, "unresolved_witness_count", "unresolved_witnesses",
+           (path_record(p, "unresolved") for p in _difference_paths(edges, feasible, known)),
+           "unresolved_witnesses")
+    if domains:
+        attach(counts, "domain_excluded_witness_count", "domain_excluded_witnesses",
+               (path_record(p, "excluded") for p in _difference_paths(edges, possible, feasible)),
+               "domain_excluded_witnesses")
+    first, middle, last = known
+    left = [(a, b) for a, b in edges if a in first and b in middle]
+    right = [(a, b) for a, b in edges if a in middle and b in last]
+    comparisons = counts["projection_comparisons"]
+    loop = comparisons["loop_pairs"]
+    attach(loop, "incompatible_join_count", "incompatible_joins",
+           (join_record(a, b) for a, b in _join_sample(left, right)), "loop_pairs")
+    distinct = comparisons["distinct_pairs"]
+    attach(distinct, "incompatible_join_count", "incompatible_joins",
+           iter(loop["incompatible_joins"]), "distinct_pairs")
+    counts["diagnostics"] = {"limit_per_group": limit, "compact_bytes_per_group": DIAGNOSTIC_BYTES_PER_GROUP,
+                             "groups": diagnostics}
+    return counts
 
 
 def _answer_record(query, witnesses, unresolved, left, right, joins, domains, excluded, *, summary_only=False):

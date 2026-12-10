@@ -1,6 +1,7 @@
 """Tests for structural and offset validation of human annotation CSV rows."""
 
 import hashlib
+import csv
 import io
 import tempfile
 import unittest
@@ -8,8 +9,8 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
+from src.annotation_validation import HEADERS, _read_csv, validate_annotation_rows
 from src.annotation_validation import main as run_annotation_validation
-from src.annotation_validation import validate_annotation_rows
 
 
 class AnnotationValidationTests(unittest.TestCase):
@@ -59,6 +60,8 @@ class AnnotationValidationTests(unittest.TestCase):
         ]
 
     def validate(self):
+        for row in self.mentions + self.mappings + self.relations:
+            row.setdefault("annotator_id", "annotator1")
         return validate_annotation_rows(
             report_id="r1",
             report_text=self.text,
@@ -98,8 +101,14 @@ class AnnotationValidationTests(unittest.TestCase):
             mentions_path = root / "mentions.csv"
             mappings_path = root / "mappings.csv"
             relations_path = root / "relations.csv"
-            for path in (mentions_path, mappings_path, relations_path):
-                path.write_text("report_id\n", encoding="utf-8")
+            for path, name in zip((mentions_path, mappings_path, relations_path), HEADERS):
+                with path.open("w", newline="", encoding="utf-8") as file:
+                    writer = csv.DictWriter(file, HEADERS[name])
+                    writer.writeheader()
+                    if name == "event_mentions":
+                        writer.writerow(dict(report_id="r1", annotator_id="a1", mention_id="m1",
+                                             char_start="0", char_end="11", mention_text="alpha\r\nbeta",
+                                             instance_status="UNRESOLVED"))
 
             argv = [
                 "annotation_validation.py",
@@ -158,6 +167,59 @@ class AnnotationValidationTests(unittest.TestCase):
         result = self.validate()
         self.assertFalse(result["valid"])
         self.assertTrue(any("not a RESOLVED event instance" in e for e in result["errors"]))
+
+    def test_no_mentions_fails_and_optional_registers_can_be_empty(self):
+        self.mentions = [{**r, "report_id": "other"} for r in self.mentions]
+        self.mappings = self.relations = []
+        self.assertFalse(self.validate()["valid"])
+        self.mentions = [dict(self.mentions[0], report_id="r1", instance_status="UNRESOLVED",
+                              event_instance_id="")]
+        self.assertTrue(self.validate()["valid"])
+
+    def test_annotator_namespaces_and_after_cycle(self):
+        original = self.relations[0]
+        for rows in (self.mentions, self.mappings, self.relations):
+            rows.extend([{**r, "annotator_id": "annotator2"} for r in rows])
+        self.relations[1]["relation_label"] = "AFTER"
+        self.assertTrue(self.validate()["valid"])
+        self.relations.append(dict(original, relation_id="r2", evidence_span_id="re2",
+                                   relation_label="AFTER"))
+        self.assertTrue(any("strict temporal cycle" in x for x in self.validate()["errors"]))
+        self.relations.pop()
+        self.mentions.pop()
+        self.assertTrue(any("event_b_id" in x for x in self.validate()["errors"]))
+
+    def test_exact_header_row_width_and_malformed_csv(self):
+        fields = list(HEADERS["event_mentions"])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mentions.csv"
+            for header in (fields[1:], fields + ["extra"], fields + [fields[0]], fields[::-1]):
+                with self.subTest(header=header):
+                    path.write_text(",".join(header) + "\n", encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "exact"):
+                        _read_csv(path, "event_mentions")
+            for body, message in (("a,b", "cells"), ("," * len(fields), "cells"),
+                                  ('"unfinished', "malformed CSV")):
+                with self.subTest(body=body):
+                    path.write_text(",".join(fields) + "\n" + body + "\n", encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, message):
+                        _read_csv(path, "event_mentions")
+
+    def test_multiline_and_filtered_records_keep_physical_row(self):
+        fields = HEADERS["event_mentions"]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mentions.csv"
+            with path.open("w", newline="", encoding="utf-8") as file:
+                writer = csv.DictWriter(file, fields)
+                writer.writeheader()
+                writer.writerow({"report_id": "other", "mention_text": "first\nsecond"})
+                file.write("\n")
+                writer.writerow({"report_id": "r1", "annotator_id": "a1", "mention_id": "m",
+                                 "instance_status": "UNRESOLVED", "char_start": "bad"})
+            rows = _read_csv(path, "event_mentions")
+        result = validate_annotation_rows(report_id="r1", report_text=self.text,
+                                          mention_rows=rows, mapping_rows=[], relation_rows=[])
+        self.assertIn("event_mentions.csv row 5:", result["errors"][0])
 
 
 if __name__ == "__main__":

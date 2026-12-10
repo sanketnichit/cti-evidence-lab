@@ -14,7 +14,7 @@ from examples.profile_conflicts import explain
 from examples.profile_uncertainty import STATUSES, compare as compare_uncertainty, labels_for_action
 from scripts.audit_rdp_case import digest
 from scripts.investigate_sequence import load_case, profile_graph
-from src.record_json import load_object, same_record
+from src.record_json import load_object_file, same_record
 from src.sequence_investigation import investigate
 
 GROUPS = ("domain-controller", "rdp", "netsupport-identity")
@@ -182,7 +182,7 @@ def main():
         if args.group or args.output or args.summary_only or args.bound_withheld or args.scenario:
             parser.error("--verify uses only the exported record")
         try:
-            verify(load_object(args.verify.read_bytes()))
+            verify(load_object_file(args.verify))
         except (OSError, ValueError) as error:
             parser.exit(1, f"Profile comparison verification failed: {error}\n")
         print("Verified the profile comparison.")

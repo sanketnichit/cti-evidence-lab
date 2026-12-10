@@ -1,5 +1,7 @@
 # CTI Evidence Lab
 
+**Status: Maintenance only.** Software version 0.1.1 records the corrective changes, verification, and research limitations. [Final maintenance report](FINAL_MAINTENANCE_REPORT.md) · [Software changelog](CHANGELOG.md)
+
 CTI Evidence Lab studies when a cyber threat intelligence report supports an attack sequence. To support a three-step sequence, both ordering links must identify the same middle action in a compatible reading of the report. The project includes controlled experiments, recorded report interpretations and an offline investigator that shows the passages behind each answer.
 
 [Preprint v0.2 · Interpretation coherence](https://doi.org/10.5281/zenodo.24886125) · [Preprint v0.1 · Technique projection](https://doi.org/10.5281/zenodo.24533052) · [Research results](research/README.md)
@@ -7,10 +9,10 @@ CTI Evidence Lab studies when a cyber threat intelligence report supports an att
 ## Findings
 
 - **Technique labels can hide distinct actions.** The controlled experiments show how merging action occurrences can create or remove sequence witnesses. [Query-fidelity study](research/QUERY_FIDELITY_STUDY_v0.1.md)
-- **The pooling result depends on the readings included.** Controlled examples and selected subsets exhibit unsupported combinations. The three full recorded groups yielded zero pooled-only witnesses across 3,508 queries. [Interpretation results](research/PROFILE_COHERENCE_REPORT_v0.2.md) · [Consolidation](research/reconstruction_consolidation_v0.1/CONSOLIDATION_REPORT.md)
+- **The recorded pooling result has a structural limit.** The full groups yielded zero pooled-only witnesses across 3,508 queries, with 15 supported group/query instances. In two groups, one reading already contained every known pooled fact. The third had 19 two-edge occurrence paths and no covering reading. Controlled cases and selected subsets exhibited unsupported combinations. [Correction and precise scope](RESEARCH_CORRECTION_NOTICE.md)
 - **Existing methods handled the tested tasks.** Standard constraint solving and graph operations handled the bounded reconstruction problem. An attempt index verified the SAGE synthetic traces. Existing STIX objects preserved the seven occurrence-query answers when the mapping carried explicit identities and evidence links. [Research results and baselines](research/README.md)
 
-These findings describe the tested inputs and assumptions. Incident-wide error rates and analyst performance remain unmeasured. The separate Unit 42 comparison reports two reviewer returns. The two publications are Zenodo preprints. [Evidence scope and limitations](research/README.md#limits-of-the-evidence)
+These findings describe the tested inputs and assumptions. Incident-wide error rates and analyst performance remain unmeasured. The separate Unit 42 comparison reports two descriptive returns with author-reported Claude assistance and consent. Individual declarations and independent human reasoning remain unverified. The two publications are Zenodo preprints. [Evidence scope and limitations](research/README.md#limits-of-the-evidence)
 
 [Technical summary](docs/TECHNICAL_SUMMARY.md) · [Presentation and viva guide](docs/PRESENTATION_AND_VIVA.md) · [Final verification](FINAL_CLOSEOUT_REPORT.md)
 

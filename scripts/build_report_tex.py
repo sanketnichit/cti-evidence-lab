@@ -112,9 +112,43 @@ def markup(line, artifact_links):
 
 
 
-def render():
+def _corrected_lines(lines):
+    """Keep the historical Markdown unchanged and apply review-candidate errata."""
+    replacements = [
+        ("The three full recorded incident groups yield zero pooled-only witnesses across 3,508 queries.",
+         "The three full recorded groups yield zero pooled-only witnesses across 3,508 queries and "
+         "15 supported group/query instances. Two groups contain a reading with every known pooled fact."),
+        ("The table counts parent-level queries once per group. Each possible-witness count includes known witnesses.",
+         "The table counts parent-level queries once per group. Each possible-witness count includes known witnesses. "
+         "In the domain-controller and RDP groups, one reading contains every pooled ordering edge and known "
+         "label fact, so every known pooled witness is present in that reading. Possible witnesses require "
+         "coverage of the eligible facts under the completion rule. Different readings cover those facts under "
+         "the stated open completion policy. NetSupport has 19 two-edge occurrence paths and no covering reading. "
+         "Direct enumeration found support for each known and possible pooled witness."),
+        ("The coordinator confirmed separate completion of the same four-post instrument.",
+         "The author reports two separate returns of the same four-post instrument, use of Claude by both "
+         "reviewers, and consent to use the assessments. Individual declarations, exact assistance and "
+         "conditions of separate completion are unverified. Shared tooling may correlate errors. The "
+         "agreement measures therefore describe the returns and do not establish independent human corroboration."),
+        ("Snapshot equivalence, reviewer qualifications and tool assistance remain unverified.",
+         "Snapshot equivalence and reviewer qualifications remain unverified."),
+        ("The Unit 42 reviewer results are reported descriptively, and any tool assistance in those reviews remains unspecified.",
+         "The author reports Claude assistance in both Unit 42 assessments. The precise tasks performed with "
+         "Claude and the human checks applied to each return remain unverified. The results are descriptive."),
+    ]
+    text = "\n".join(lines)
+    for old, new in replacements:
+        if text.count(old) != 1:
+            raise ValueError(f"Corrective manuscript anchor did not match exactly once: {old}")
+        text = text.replace(old, new)
+    return text.splitlines()
+
+
+def render(*, correction_candidate=False):
     artifact_links = {}
     lines = SOURCE.read_text(encoding="utf8").splitlines()
+    if correction_candidate:
+        lines = _corrected_lines(lines)
     title = lines[0].removeprefix("# ")
     if not lines[2].startswith("Sanket Nichit") or lines[4] != "## Abstract":
         raise ValueError("Unexpected manuscript header")
@@ -122,7 +156,9 @@ def render():
         STYLE, r"\hypersetup{pdftitle={" + title.translate(ESCAPES) + "},pdfauthor={Sanket Nichit}}",
         r"\title{\parbox{0.8\textwidth}{\centering " + title.translate(ESCAPES) + "}}",
         r"\author{Sanket Nichit\\CTI Evidence Lab}",
-        r"\date{v0.2}", r"\begin{document}", r"\maketitle",
+        (r"\date{v0.2 correction candidate --- for author review}"
+         if correction_candidate else r"\date{v0.2}"),
+        r"\begin{document}", r"\maketitle",
         r"\begin{abstract}", markup(lines[6], artifact_links), r"\end{abstract}", "",
     ]
     is_table = is_code = is_math = False
@@ -203,8 +239,8 @@ def render():
         raise ValueError("The manuscript citations and reference list differ")
     return manuscript
 
-def build(destination):
-    source = render()
+def build(destination, *, correction_candidate=False):
+    source = render(correction_candidate=correction_candidate)
     destination.parent.mkdir(parents=True, exist_ok=True)
     # Fixed metadata and an uncompressed entry keep the ZIP bytes portable.
     member = ZipInfo("main.tex")
@@ -217,10 +253,15 @@ def build(destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "outputs/submission/CTI_Evidence_Lab_v0.2_TeX.zip")
+                        default=None)
+    parser.add_argument("--correction-candidate", action="store_true",
+                        help="Build a separately named research correction for author review")
     args = parser.parse_args()
-    build(args.output)
-    print(f"TeX source written to {args.output}")
+    default = ("outputs/corrective-reseal/CTI_Evidence_Lab_v0.2_Correction_TeX.zip"
+               if args.correction_candidate else "outputs/submission/CTI_Evidence_Lab_v0.2_TeX.zip")
+    destination = args.output or ROOT / default
+    build(destination, correction_candidate=args.correction_candidate)
+    print(f"TeX source written: {destination.name}")
 
 
 if __name__ == "__main__":

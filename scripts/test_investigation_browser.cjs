@@ -113,6 +113,9 @@ async function checkWidth(browser, width) {
         await liveComparison.getByText('1 of 3 profiles support this query with known mappings.', {exact: true}).waitFor();
         await liveComparison.getByText('0 fully mapped action sequences are shared by every profile.', {exact: true}).waitFor();
         assert.match(await comparison.locator('#profile-comparison h3').last().textContent(), /firewall_change.*payload_run.*persistence_task/);
+        if (width === 1280) {
+            await liveComparison.screenshot({path: path.join(output, `${prefix}-netsupport-wmi.png`)});
+        }
         if (width === 1280 && process.argv[4]) {
             await page.getByLabel('Matching publisher HTML').setInputFiles(path.resolve(process.argv[4]));
             await page.getByText(/Matching source loaded/).waitFor();

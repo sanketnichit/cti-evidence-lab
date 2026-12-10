@@ -5,8 +5,7 @@ authors:
   - family-names: Nichit
     given-names: Sanket
     orcid: "https://orcid.org/0009-0000-6993-7561"
-version: 0.1.0
-date-released: 2026-11-01
+version: 0.1.1
 license: MIT
 repository-code: "https://github.com/sanketnichit/cti-evidence-lab"
 preferred-citation:

@@ -1,0 +1,139 @@
+{
+  "baseline": "f69f94fec0502ff7fbe8a441d6fed78566bec8c7",
+  "python": "3.13.9",
+  "platform": "Windows x64",
+  "memory_limit_bytes": 335544320,
+  "timeout_seconds": 15,
+  "measure": "Windows Job Object PeakProcessMemoryUsed (peak committed memory)",
+  "workload": "Disjoint A-to-B and B-to-C edges, half of each. Exact incompatible joins are (relations/2)^2.",
+  "results": [
+    {
+      "relations": 1000,
+      "mode": "baseline",
+      "peak_committed_bytes": 317997056,
+      "wall_seconds": 1.0898,
+      "stdout_bytes": 0,
+      "return_code": 1,
+      "timed_out": false,
+      "memory_error": true,
+      "input_sha256": "c0eb36720c579b6bb5211f6f8940660a4975ace8a65800d453304ddf8da719c1"
+    },
+    {
+      "relations": 1000,
+      "mode": "bounded",
+      "peak_committed_bytes": 21798912,
+      "wall_seconds": 0.1567,
+      "stdout_bytes": 23114,
+      "return_code": 0,
+      "timed_out": false,
+      "memory_error": false,
+      "status": "NOT_SUPPORTED",
+      "incompatible_joins": 250000,
+      "diagnostics": {
+        "compact_bytes_per_group": 65536,
+        "groups": {
+          "distinct_pairs": {
+            "emitted": 25,
+            "total": 250000,
+            "truncated": true
+          },
+          "known_witnesses": {
+            "emitted": 0,
+            "total": 0,
+            "truncated": false
+          },
+          "loop_pairs": {
+            "emitted": 25,
+            "total": 250000,
+            "truncated": true
+          },
+          "unresolved_witnesses": {
+            "emitted": 0,
+            "total": 0,
+            "truncated": false
+          }
+        },
+        "limit_per_group": 25
+      },
+      "input_sha256": "c0eb36720c579b6bb5211f6f8940660a4975ace8a65800d453304ddf8da719c1"
+    },
+    {
+      "relations": 1000,
+      "mode": "summary",
+      "peak_committed_bytes": 22097920,
+      "wall_seconds": 0.1672,
+      "stdout_bytes": 912,
+      "return_code": 0,
+      "timed_out": false,
+      "memory_error": false,
+      "status": "NOT_SUPPORTED",
+      "incompatible_joins": 250000,
+      "diagnostics": null,
+      "input_sha256": "c0eb36720c579b6bb5211f6f8940660a4975ace8a65800d453304ddf8da719c1"
+    },
+    {
+      "relations": 2000,
+      "mode": "baseline",
+      "peak_committed_bytes": 335544320,
+      "wall_seconds": 1.183,
+      "stdout_bytes": 0,
+      "return_code": 1,
+      "timed_out": false,
+      "memory_error": true,
+      "input_sha256": "ba16a403abbadf6579a9c9f399b332f32a1cb6be6d02fe490591db525f7cf01b"
+    },
+    {
+      "relations": 2000,
+      "mode": "bounded",
+      "peak_committed_bytes": 21569536,
+      "wall_seconds": 0.1713,
+      "stdout_bytes": 23268,
+      "return_code": 0,
+      "timed_out": false,
+      "memory_error": false,
+      "status": "NOT_SUPPORTED",
+      "incompatible_joins": 1000000,
+      "diagnostics": {
+        "compact_bytes_per_group": 65536,
+        "groups": {
+          "distinct_pairs": {
+            "emitted": 25,
+            "total": 1000000,
+            "truncated": true
+          },
+          "known_witnesses": {
+            "emitted": 0,
+            "total": 0,
+            "truncated": false
+          },
+          "loop_pairs": {
+            "emitted": 25,
+            "total": 1000000,
+            "truncated": true
+          },
+          "unresolved_witnesses": {
+            "emitted": 0,
+            "total": 0,
+            "truncated": false
+          }
+        },
+        "limit_per_group": 25
+      },
+      "input_sha256": "ba16a403abbadf6579a9c9f399b332f32a1cb6be6d02fe490591db525f7cf01b"
+    },
+    {
+      "relations": 2000,
+      "mode": "summary",
+      "peak_committed_bytes": 21966848,
+      "wall_seconds": 0.1863,
+      "stdout_bytes": 914,
+      "return_code": 0,
+      "timed_out": false,
+      "memory_error": false,
+      "status": "NOT_SUPPORTED",
+      "incompatible_joins": 1000000,
+      "diagnostics": null,
+      "input_sha256": "ba16a403abbadf6579a9c9f399b332f32a1cb6be6d02fe490591db525f7cf01b"
+    }
+  ]
+}
