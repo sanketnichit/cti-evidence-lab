@@ -1,5 +1,7 @@
 # CTI Evidence Lab
 
+**Status: Maintenance only.** Software version 0.1.1 records the corrective changes, verification, and research limitations. [Final maintenance report](FINAL_MAINTENANCE_REPORT.md) · [Software changelog](CHANGELOG.md)
+
 CTI Evidence Lab studies when a cyber threat intelligence report supports an attack sequence. To support a three-step sequence, both ordering links must identify the same middle action in a compatible reading of the report. The project includes controlled experiments, recorded report interpretations and an offline investigator that shows the passages behind each answer.
 
 [Preprint v0.2 · Interpretation coherence](https://doi.org/10.5281/zenodo.24886125) · [Preprint v0.1 · Technique projection](https://doi.org/10.5281/zenodo.24533052) · [Research results](research/README.md)

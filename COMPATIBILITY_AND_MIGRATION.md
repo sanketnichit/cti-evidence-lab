@@ -1,6 +1,6 @@
-# Compatibility and migration for 0.1.1rc1
+# Compatibility and migration for 0.1.1
 
-The corrective candidate keeps the `src` imports used by archived code and the installed `cti-lab` command. `src` is a generic top-level Python package name and can conflict with another installation. Use a clean virtual environment. A namespace change would require a major-version migration and a separate reproduction plan.
+The corrective release keeps the `src` imports used by archived code and the installed `cti-lab` command. `src` is a generic top-level Python package name and can conflict with another installation. Use a clean virtual environment. A namespace change would require a major-version migration and a separate reproduction plan.
 
 ## Query output
 
