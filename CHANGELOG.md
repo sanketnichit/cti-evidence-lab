@@ -1,0 +1,9 @@
+# Corrective release changelog
+
+## 0.1.1rc1 — review candidate
+
+- Bounded diagnostic output and JSON input for the installed query command. Added exact count-only mode and opt-in ATT&CK format validation.
+- Enforced exact CSV layout, physical row reporting, annotator-local references and strict temporal acyclicity in the maintained validator.
+- Separated directed and symmetric projection counts and replaced recursive component traversal.
+- Removed crosswalk writeback in CI. Pinned actions and verification dependencies. Required both formal suites to execute without skips.
+- Added a draft research correction and a separately generated manuscript candidate. Preserved both preprints, the submitted manuscript and frozen research packages.

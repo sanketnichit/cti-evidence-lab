@@ -52,25 +52,49 @@ on:
       - ".github/workflows/projection-tests.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   unit-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
+      - name: Check maintained Python syntax and references
+        run: |
+          python -m pip install ruff==0.11.13
+          python -m ruff check --select F63,F7,F82 src scripts tests
       - name: Run standard-library unit tests
         env:
           PYTHONPATH: .
         run: python -m unittest discover -s tests -v
       - name: Check exact split search against an exhaustive reference
         run: python -m unittest discover -s research/experiments/external_temporal_verification_v0.1/minimum_splits -v
-      - name: Check bounded reconstruction properties without dataset downloads
-        run: python -m unittest discover -s research/computational_reconstruction_feasibility_v0.1 -v
+      - name: Run both formal suites with pinned Z3 and require zero skips
+        run: |
+          python -m pip install z3-solver==4.13.3.0
+          for suite in research/computational_reconstruction_feasibility_v0.1:5 research/experiments/external_temporal_verification_v0.1:6; do
+          python - "${suite%:*}" "${suite##*:}" <<'PY'
+          import sys
+          import unittest
+          import z3
+
+          assert z3.get_version()[:3] == (4, 13, 3)
+          path, expected = sys.argv[1:]
+          suite = unittest.TestLoader().discover(path, pattern="test_formal.py")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if result.testsRun != int(expected) or result.skipped or not result.wasSuccessful():
+              raise SystemExit(f"Formal verification did not fully execute: {path}")
+          PY
+          done
       - name: Check STIX occurrence fixtures without external dependencies
         run: python -m unittest discover -s research/stix_occurrence_fidelity_v0.1 -v
       - name: Check the SAGE decoder on public synthetic evidence
@@ -112,7 +136,7 @@ jobs:
       - name: Validate blank activity-stratum extension and lock register
         run: python research/schema_reconstruction/CTI_Annotation_Schema_RECON_v0.4/validator/validate_activity_strata.py --base-bundle research/schema_reconstruction/CTI_Annotation_Schema_RECON_v0.1 --strata-file research/schema_reconstruction/CTI_Annotation_Schema_RECON_v0.4/registers/activity_unit_strata.csv --selection-file research/schema_reconstruction/CTI_Annotation_Schema_RECON_v0.2/registers/analysis_partition_selection.csv --lock-file research/schema_reconstruction/CTI_Annotation_Schema_RECON_v0.4/registers/activity_stratum_locks.csv
       - name: Set up Node for optional interface checks
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
       - name: Build the offline investigator
@@ -198,7 +222,7 @@ jobs:
           cp scripts/verify_study_archive.py outputs/ci-reproduction/verify_study_archive.py
           cp outputs/ci-tex/CTI_Evidence_Lab_v0.2_TeX.zip outputs/ci-reproduction/
       - name: Upload the v0.2 manuscript and reproduction package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cti-evidence-lab-v02-draft-${{ github.sha }}
           path: |
@@ -209,7 +233,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload the offline investigator
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: sequence-investigator-${{ github.sha }}
           path: |
@@ -220,7 +244,7 @@ jobs:
       - name: Package the tested source snapshot
         run: git archive --format=zip --prefix=cti-evidence-lab/ HEAD > cti-evidence-lab-main.zip
       - name: Upload source snapshot
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cti-evidence-lab-source-${{ github.sha }}
           path: cti-evidence-lab-main.zip

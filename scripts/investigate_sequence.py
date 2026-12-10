@@ -14,7 +14,7 @@ from scripts.analyze_incident_sequences import CASE as DC_CASE, analyze as analy
 from scripts.audit_rdp_case import digest
 from scripts.evaluate_incident_holdout import DIRECTORY as HOLDOUT, run as check_holdout
 from scripts.evaluate_cisa_extension import DIRECTORY as CISA, run as check_cisa
-from src.record_json import load_object, same_record
+from src.record_json import load_object_file, same_record
 from src.sequence_investigation import investigate
 
 CASES = {"rdp": RDP_CASE, "domain-controller": DC_CASE}
@@ -176,7 +176,7 @@ def main():
         if args.query or args.mapping_constraints or args.output:
             parser.error("--verify uses the exported record and cannot be combined with query, constraints or output")
         try:
-            verify_certificate(load_object(args.verify.read_text(encoding="utf-8")))
+            verify_certificate(load_object_file(args.verify))
         except (OSError, ValueError) as error:
             parser.exit(1, f"Certificate verification failed: {error}\n")
         print("PASS: certificate matches current case records; semantic correctness is not established by this check.")
@@ -186,7 +186,7 @@ def main():
     constraints = None
     if args.mapping_constraints:
         try:
-            constraints = load_object(args.mapping_constraints.read_text(encoding="utf-8"))
+            constraints = load_object_file(args.mapping_constraints)
         except (OSError, ValueError) as error:
             parser.exit(1, f"Could not read mapping constraints: {error}\n")
     case = load_case(args.case)

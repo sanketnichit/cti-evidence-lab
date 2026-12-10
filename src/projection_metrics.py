@@ -48,7 +48,7 @@ def _strongly_connected_components(
     lowlinks: dict[str, int] = {}
     components: list[tuple[str, ...]] = []
 
-    def visit(node: str) -> None:
+    def start(node):
         nonlocal index
         indices[node] = index
         lowlinks[node] = index
@@ -56,28 +56,41 @@ def _strongly_connected_components(
         stack.append(node)
         on_stack.add(node)
 
-        for neighbour in adjacency.get(node, []):
-            if neighbour not in indices:
-                visit(neighbour)
-                lowlinks[node] = min(lowlinks[node], lowlinks[neighbour])
-            elif neighbour in on_stack:
-                lowlinks[node] = min(lowlinks[node], indices[neighbour])
-
-        if lowlinks[node] == indices[node]:
-            component: list[str] = []
-            while True:
-                member = stack.pop()
-                on_stack.remove(member)
-                component.append(member)
-                if member == node:
-                    break
-            components.append(tuple(sorted(component)))
-
-    for node in sorted(adjacency):
-        if node not in indices:
-            visit(node)
+    for root in sorted(adjacency):
+        if root in indices:
+            continue
+        start(root)
+        frames = [(root, iter(adjacency[root]))]
+        while frames:
+            node, neighbours = frames[-1]
+            neighbour = next(neighbours, None)
+            if neighbour is not None:
+                if neighbour not in indices:
+                    start(neighbour)
+                    frames.append((neighbour, iter(adjacency[neighbour])))
+                elif neighbour in on_stack:
+                    lowlinks[node] = min(lowlinks[node], indices[neighbour])
+                continue
+            frames.pop()
+            if frames:
+                parent = frames[-1][0]
+                lowlinks[parent] = min(lowlinks[parent], lowlinks[node])
+            if lowlinks[node] == indices[node]:
+                component = []
+                while True:
+                    member = stack.pop()
+                    on_stack.remove(member)
+                    component.append(member)
+                    if member == node:
+                        break
+                components.append(tuple(sorted(component)))
 
     return components
+
+
+def _pair_key(source, target, orientation):
+    separator = "->" if orientation == "directed" else "--"
+    return f"{source} {separator} {target}"
 
 
 def _cyclic_components(
@@ -163,8 +176,7 @@ def project_report(
     mapped_events = {event for event, ids in normalized.items() if ids}
     techniques = sorted({t for ids in normalized.values() for t in ids})
 
-    projected_provenance: dict[tuple[str, str], set[str]] = defaultdict(set)
-    projected_labels: dict[tuple[str, str], set[str]] = defaultdict(set)
+    projected_provenance: dict[tuple[str, str, str], set[str]] = defaultdict(set)
     projected_label_sets_by_unordered_pair: dict[tuple[str, str], set[str]] = defaultdict(set)
     edge_to_pairs: dict[str, list[tuple[str, str]]] = {}
     edge_to_normalized_pairs: dict[str, list[tuple[str, str]]] = {}
@@ -224,9 +236,9 @@ def project_report(
             self_only_edge_ids.append(edge.edge_id)
 
         for pair in normalized_pairs:
-            projected_provenance[pair].add(edge.edge_id)
             relation_class = "STRICT_ORDER" if edge.relation in {"BEFORE", "AFTER"} else edge.relation
-            projected_labels[pair].add(relation_class)
+            orientation = "directed" if relation_class == "STRICT_ORDER" else "symmetric"
+            projected_provenance[(*pair, orientation)].add(edge.edge_id)
             if pair[0] != pair[1]:
                 projected_label_sets_by_unordered_pair[tuple(sorted(pair))].add(relation_class)
         total_pair_mappings += len(pairs)
@@ -420,13 +432,13 @@ def project_report(
         },
         "projection": {
             "technique_nodes": techniques,
-            "technique_pairs": [list(pair) for pair in projection_pairs],
+            "technique_pairs": [list(pair[:2]) for pair in projection_pairs],
             "distinct_technique_pairs": [
-                list(pair) for pair in distinct_technique_pairs
+                list(pair[:2]) for pair in distinct_technique_pairs
             ],
             "distinct_pair_provenance": {
-                f"{source} -> {target}": edge_ids
-                for (source, target), edge_ids in sorted(
+                _pair_key(*pair): edge_ids
+                for pair, edge_ids in sorted(
                     distinct_pair_provenance.items()
                 )
             },
@@ -441,12 +453,12 @@ def project_report(
                 for edge_id, pairs in sorted(edge_to_normalized_pairs.items())
             },
             "pair_provenance": {
-                f"{source} -> {target}": sorted(ids)
-                for (source, target), ids in sorted(projected_provenance.items())
+                _pair_key(*pair): sorted(ids)
+                for pair, ids in sorted(projected_provenance.items())
             },
             "collision_pairs": {
-                f"{source} -> {target}": ids
-                for (source, target), ids in sorted(collision_pairs.items())
+                _pair_key(*pair): ids
+                for pair, ids in sorted(collision_pairs.items())
             },
             "label_conflation": {
                 f"{source} -> {target}": labels

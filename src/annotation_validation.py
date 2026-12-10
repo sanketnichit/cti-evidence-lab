@@ -13,8 +13,10 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 try:
+    from src.occurrence_queries import validate as validate_order
     from src.source_text_integrity import frozen_source_sha256, read_frozen_source
 except ModuleNotFoundError:  # Also support direct execution from the src directory.
+    from occurrence_queries import validate as validate_order
     from source_text_integrity import frozen_source_sha256, read_frozen_source
 
 
@@ -33,22 +35,44 @@ NON_TEMPORAL_LABELS = {
 ALL_RELATION_LABELS = POSITIVE_TEMPORAL | ASSESSMENT_LABELS | NON_TEMPORAL_LABELS
 EVIDENCE_SCOPES = {"SENTENCE", "CROSS_SENTENCE", "DOCUMENT_CONTEXT"}
 
+HEADERS = {
+    'event_mentions': (
+        'report_id', 'annotator_id', 'mention_id', 'char_start',
+        'char_end', 'mention_text', 'sentence_id', 'instance_status',
+        'event_instance_id', 'event_type_text', 'actor_text', 'target_text',
+        'asset_or_host_text', 'time_expression', 'annotator_confidence', 'adjudication_status',
+        'annotator_note',
+    ),
+    'event_mappings': (
+        'report_id', 'annotator_id', 'event_instance_id', 'mapping_id',
+        'mapping_status', 'technique_id', 'technique_name', 'attack_version',
+        'evidence_span_id', 'evidence_start', 'evidence_end', 'evidence_text',
+        'mapping_confidence', 'annotator_note',
+    ),
+    'temporal_relations': (
+        'report_id', 'annotator_id', 'relation_id', 'event_a_id',
+        'event_b_id', 'relation_label', 'evidence_span_id', 'evidence_start',
+        'evidence_end', 'evidence_text', 'cue_text', 'argument_support',
+        'evidence_scope', 'annotator_confidence', 'adjudication_status', 'annotator_note',
+    ),
+}
+
 
 def _populated(row: Mapping[str, str]) -> bool:
     return any((value or "").strip() for value in row.values())
 
 
-def _for_report(rows: Iterable[Mapping[str, str]], report_id: str) -> list[dict[str, str]]:
+def _for_report(rows: Iterable[Mapping[str, str]], report_id: str) -> list[tuple[int, dict[str, str]]]:
     selected = []
     exact_source_text_fields = {"mention_text", "evidence_text"}
-    for row in rows:
+    for line, row in enumerate(rows, start=2):
         if not _populated(row):
             continue
         if (row.get("report_id") or "").strip() == report_id:
-            selected.append({
+            selected.append((getattr(row, 'line', line), {
                 key: (value or "") if key in exact_source_text_fields else (value or "").strip()
                 for key, value in row.items()
-            })
+            }))
     return selected
 
 
@@ -104,28 +128,33 @@ def validate_annotation_rows(
     mappings = _for_report(mapping_rows, report_id)
     relations = _for_report(relation_rows, report_id)
 
-    mention_ids: set[str] = set()
-    resolved_events: set[str] = set()
-    instance_mentions: dict[str, int] = defaultdict(int)
+    mention_ids = set()
+    resolved_events = set()
 
-    for row_number, row in enumerate(mentions, start=2):
+    def owner(row, prefix):
+        annotator = row.get('annotator_id', '')
+        if not annotator:
+            errors.append(f'{prefix}: annotator_id is required.')
+        return annotator
+
+    for row_number, row in mentions:
         prefix = f"event_mentions.csv row {row_number}"
+        annotator = owner(row, prefix)
         mention_id = row.get("mention_id", "")
         if not mention_id:
             errors.append(f"{prefix}: mention_id is required.")
-        elif mention_id in mention_ids:
+        elif (annotator, mention_id) in mention_ids:
             errors.append(f"{prefix}: duplicate mention_id {mention_id!r}.")
-        mention_ids.add(mention_id)
+        mention_ids.add((annotator, mention_id))
 
-        if not _check_span(
+        _check_span(
             text=report_text,
             start_value=row.get("char_start", ""),
             end_value=row.get("char_end", ""),
             expected_text=row.get("mention_text", ""),
             label=prefix,
             errors=errors,
-        ):
-            pass
+        )
 
         status = row.get("instance_status", "")
         if status not in INSTANCE_STATUSES:
@@ -140,8 +169,7 @@ def validate_annotation_rows(
             if not event_id:
                 errors.append(f"{prefix}: RESOLVED mention requires event_instance_id.")
             else:
-                resolved_events.add(event_id)
-                instance_mentions[event_id] += 1
+                resolved_events.add((annotator, event_id))
         elif event_id:
             errors.append(
                 f"{prefix}: {status} mention must not have a resolved "
@@ -150,19 +178,21 @@ def validate_annotation_rows(
 
     # A mapping record is either a MAPPED technique mapping (one row per
     # supporting evidence span) or an explicit UNMAPPED declaration.
-    mapping_groups: dict[str, list[dict[str, str]]] = defaultdict(list)
-    event_mapping_declarations: dict[str, set[str]] = defaultdict(set)
+    mapping_groups = defaultdict(list)
+    event_mapping_declarations = defaultdict(set)
 
-    for row_number, row in enumerate(mappings, start=2):
+    for row_number, row in mappings:
         prefix = f"event_mappings.csv row {row_number}"
+        annotator = owner(row, prefix)
         event_id = row.get("event_instance_id", "")
+        event_key = annotator, event_id
         mapping_id = row.get("mapping_id", "")
         status = row.get("mapping_status", "")
 
-        if event_id not in resolved_events:
+        if event_key not in resolved_events:
             errors.append(
                 f"{prefix}: event_instance_id {event_id!r} is not a RESOLVED "
-                "event instance in event_mentions.csv."
+                "event instance in event_mentions.csv for this annotator."
             )
         if not mapping_id:
             errors.append(f"{prefix}: mapping_id is required.")
@@ -170,7 +200,8 @@ def validate_annotation_rows(
             errors.append(f"{prefix}: mapping_status must be MAPPED or UNMAPPED.")
             continue
 
-        event_mapping_declarations[event_id].add(status)
+        event_mapping_declarations[event_key].add(status)
+        mapping_groups[annotator, mapping_id].append(row)
 
         if status == "UNMAPPED":
             if any(row.get(key, "") for key in (
@@ -201,22 +232,23 @@ def validate_annotation_rows(
             label=prefix + " mapping evidence",
             errors=errors,
         )
-        mapping_groups[mapping_id].append(row)
 
-    for event_id in sorted(resolved_events):
-        if not event_mapping_declarations.get(event_id):
+    for annotator, event_id in sorted(resolved_events):
+        event_key = annotator, event_id
+        if not event_mapping_declarations.get(event_key):
             errors.append(
                 f"Resolved event {event_id!r} needs at least one MAPPED or "
                 "UNMAPPED mapping declaration."
             )
-        elif len(event_mapping_declarations[event_id]) > 1:
+        elif len(event_mapping_declarations[event_key]) > 1:
             errors.append(
                 f"Resolved event {event_id!r} cannot be both MAPPED and UNMAPPED."
             )
 
-    for mapping_id, rows in mapping_groups.items():
+    for (annotator, mapping_id), rows in mapping_groups.items():
         signatures = {
             (
+                row.get("mapping_status", ""),
                 row.get("event_instance_id", ""),
                 row.get("technique_id", ""),
                 row.get("technique_name", ""),
@@ -229,7 +261,9 @@ def validate_annotation_rows(
                 f"mapping_id {mapping_id!r} has inconsistent event/technique/version "
                 "values across its evidence-span rows."
             )
-        span_ids = [row.get("evidence_span_id", "") for row in rows]
+        if len(rows) > 1 and all(row["mapping_status"] == "UNMAPPED" for row in rows):
+            errors.append(f"mapping_id {mapping_id!r} repeats an UNMAPPED declaration for {annotator!r}.")
+        span_ids = [row["evidence_span_id"] for row in rows if row.get("evidence_span_id")]
         if len(span_ids) != len(set(span_ids)):
             errors.append(
                 f"mapping_id {mapping_id!r} contains duplicate evidence_span_id values."
@@ -237,11 +271,13 @@ def validate_annotation_rows(
 
     # Temporal relation records are represented as one row per evidence span.
     # NO_TEMPORAL_CLAIM / NOT_ASSESSABLE can have no evidence text.
-    relation_groups: dict[str, list[dict[str, str]]] = defaultdict(list)
-    relation_span_ids: set[str] = set()
+    relation_groups = defaultdict(list)
+    relation_span_ids = set()
+    strict_edges = defaultdict(set)
 
-    for row_number, row in enumerate(relations, start=2):
+    for row_number, row in relations:
         prefix = f"temporal_relations.csv row {row_number}"
+        annotator = owner(row, prefix)
         relation_id = row.get("relation_id", "")
         event_a = row.get("event_a_id", "")
         event_b = row.get("event_b_id", "")
@@ -251,11 +287,11 @@ def validate_annotation_rows(
             errors.append(f"{prefix}: relation_id is required.")
         if label not in ALL_RELATION_LABELS:
             errors.append(f"{prefix}: unsupported relation_label {label!r}.")
-        if not event_a or event_a not in resolved_events:
+        if not event_a or (annotator, event_a) not in resolved_events:
             errors.append(
                 f"{prefix}: event_a_id {event_a!r} is not a RESOLVED event instance."
             )
-        if not event_b or event_b not in resolved_events:
+        if not event_b or (annotator, event_b) not in resolved_events:
             errors.append(
                 f"{prefix}: event_b_id {event_b!r} is not a RESOLVED event instance."
             )
@@ -285,11 +321,11 @@ def validate_annotation_rows(
         if has_any_evidence:
             if not evidence_span_id:
                 errors.append(f"{prefix}: evidence_span_id is required with evidence.")
-            elif evidence_span_id in relation_span_ids:
+            elif (annotator, evidence_span_id) in relation_span_ids:
                 errors.append(
                     f"{prefix}: duplicate evidence_span_id {evidence_span_id!r}."
                 )
-            relation_span_ids.add(evidence_span_id)
+            relation_span_ids.add((annotator, evidence_span_id))
             _check_span(
                 text=report_text,
                 start_value=row.get("evidence_start", ""),
@@ -304,9 +340,12 @@ def validate_annotation_rows(
             errors.append(
                 f"{prefix}: evidence_scope must be one of {sorted(EVIDENCE_SCOPES)}."
             )
-        relation_groups[relation_id].append(row)
+        relation_groups[annotator, relation_id].append(row)
+        if label in {'BEFORE', 'AFTER'} and {(annotator, event_a), (annotator, event_b)} <= resolved_events:
+            edge = (event_a, event_b) if label == 'BEFORE' else (event_b, event_a)
+            strict_edges[annotator].add(edge)
 
-    for relation_id, rows in relation_groups.items():
+    for (_, relation_id), rows in relation_groups.items():
         signatures = {
             (
                 row.get("event_a_id", ""),
@@ -321,8 +360,15 @@ def validate_annotation_rows(
                 "or relation labels across evidence-span rows."
             )
 
+    for annotator, edges in strict_edges.items():
+        endpoints = {event: () for u, v in edges for event in (u, v)}
+        try:
+            validate_order(endpoints, edges)
+        except ValueError as error:
+            errors.append(f"Annotator {annotator!r}: contradictory strict temporal cycle ({error}).")
+
     if not mentions:
-        warnings.append("No event mention rows were supplied for this report.")
+        errors.append("No event mention rows were supplied for this report.")
     if not relations:
         warnings.append(
             "No event-pair assessments were supplied; this is not evidence that "
@@ -345,9 +391,37 @@ def validate_annotation_rows(
     }
 
 
-def _read_csv(path: str | Path) -> list[dict[str, str]]:
+class _LocatedRow(dict):
+    def __init__(self, fields, values, line):
+        super().__init__(zip(fields, values))
+        self.line = line
+
+
+def read_exact_register(path: str | Path, fields: Sequence[str]):
+    """Read a register against an explicit column contract without rewriting it."""
+    rows = []
     with Path(path).open("r", encoding="utf-8-sig", newline="") as handle:
-        return list(csv.DictReader(handle))
+        reader = csv.reader(handle, strict=True)
+        line = 1
+        try:
+            if next(reader, None) != list(fields):
+                raise ValueError(f"{path} row 1: expected the exact register header")
+            while True:
+                line = reader.line_num + 1
+                values = next(reader, None)
+                if values is None:
+                    return rows
+                if not values:
+                    continue
+                if len(values) != len(fields):
+                    raise ValueError(f"{path} row {line}: expected {len(fields)} cells, got {len(values)}")
+                rows.append(_LocatedRow(fields, values, line))
+        except csv.Error as error:
+            raise ValueError(f"{path} row {line}: malformed CSV ({error})") from error
+
+
+def _read_csv(path: str | Path, register: str):
+    return read_exact_register(path, HEADERS[register])
 
 
 def main() -> int:
@@ -361,14 +435,18 @@ def main() -> int:
     parser.add_argument("--relations", required=True, help="temporal_relations.csv")
     args = parser.parse_args()
 
-    report_text = read_frozen_source(args.text)
-    result = validate_annotation_rows(
-        report_id=args.report_id,
-        report_text=report_text,
-        mention_rows=_read_csv(args.mentions),
-        mapping_rows=_read_csv(args.mappings),
-        relation_rows=_read_csv(args.relations),
-    )
+    try:
+        report_text = read_frozen_source(args.text)
+        result = validate_annotation_rows(
+            report_id=args.report_id,
+            report_text=report_text,
+            mention_rows=_read_csv(args.mentions, "event_mentions"),
+            mapping_rows=_read_csv(args.mappings, "event_mappings"),
+            relation_rows=_read_csv(args.relations, "temporal_relations"),
+        )
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {error}")
+        return 1
 
     print(f"Report: {result['report_id']}")
     print(f"Characters: {result['source_text_characters']}")
